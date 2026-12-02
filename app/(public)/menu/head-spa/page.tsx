@@ -32,9 +32,9 @@ export const revalidate = 3600;
 
 export async function generateMetadata() {
   return buildMetadata({
-    title: "前橋のメンズヘッドスパ",
+    title: "前橋のヘッドスパ｜男性専用サロン",
     description:
-      "前橋の男性専用サロンのメンズヘッドスパ。マイクロスコープでの頭皮確認から肩までのケアまで。頭浸浴付きの50分「浄」もご用意。",
+      "前橋でヘッドスパをお探しの男性へ。男性専用のサロンで、マイクロスコープでの頭皮確認から肩までのケアまで。頭浸浴付きの50分「浄」、ヘッドスパだけのご利用もOK。平日は23時まで。",
     path: "/menu/head-spa",
   });
 }
@@ -196,9 +196,9 @@ export default async function HeadSpaPage() {
       <JsonLd data={faqJsonLd(HEAD_SPA_FAQS)} />
       <PageHero
         en="Head Spa"
-        title="前橋のメンズヘッドスパ"
+        title="前橋のヘッドスパ（男性専用）"
         lead={
-          "前橋の男性専用サロンで受けられる、本格的なヘッドスパです。\n「気持ちよかった」で終わらせない。カウンセリングからマイクロスコープでの頭皮確認まで含めています。"
+          "前橋の男性専用サロンで受けられる、本格的なヘッドスパです。\n「気持ちよかった」で終わらせない。カウンセリングからマイクロスコープでの頭皮確認まで含めています。\n※男性専用のサロンです。"
         }
         imageUrl={images.head_spa_hero?.url}
         imageAlt={images.head_spa_hero?.alt}
