@@ -31,7 +31,11 @@ export default function Footer({ settings }: { settings: Settings }) {
               <br />
               {settings.business_hours_weekend}
             </p>
-            <p>{settings.closed_days}・完全予約制</p>
+            <p className="mt-3">
+              ※完全予約制
+              <br />
+              ※不定休
+            </p>
             <LineCtaLink
               href={settings.line_url}
               ctaType="line_footer"

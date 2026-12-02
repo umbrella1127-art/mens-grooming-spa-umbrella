@@ -56,14 +56,9 @@ export default async function AccessPage() {
                     {settings.business_hours_weekday}
                     <br />
                     {settings.business_hours_weekend}
-                  </dd>
-                </div>
-                <div>
-                  <dt className="mb-1 text-xs tracking-wider text-brown">
-                    定休日
-                  </dt>
-                  <dd className="text-charcoal">
-                    {settings.closed_days}・完全予約制
+                    <br />
+                    <span className="mt-3 block">※完全予約制</span>
+                    <span className="block">※不定休</span>
                   </dd>
                 </div>
                 <div>
