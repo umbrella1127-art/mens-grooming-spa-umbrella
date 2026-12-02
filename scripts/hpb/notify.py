@@ -22,7 +22,7 @@ DISCORD_API = "https://discord.com/api/v10"
 
 def report_url(month):
     base = (env("NEXT_PUBLIC_SITE_URL") or "").rstrip("/")
-    return f"{base}/admin/kpi/hpb/{month}" if base else None
+    return f"{base}/admin/hpb/{month}" if base else None
 
 
 def post_message(channel_id, content):
@@ -95,7 +95,7 @@ def main():
     s.add_argument("--month", required=True)
     s.add_argument("--message", required=True)
     s.add_argument("--run-id", type=int)
-    s.add_argument("--url", help="既定は NEXT_PUBLIC_SITE_URL/admin/kpi/hpb/<month>")
+    s.add_argument("--url", help="既定は NEXT_PUBLIC_SITE_URL/admin/hpb/<month>")
     s.set_defaults(func=cmd_send)
 
     st = sub.add_parser("status", help="通知の状況一覧")

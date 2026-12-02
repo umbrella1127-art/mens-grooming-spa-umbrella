@@ -21,11 +21,7 @@ export default async function HpbMonthReportPage({
     <div className="space-y-6">
       <div className="border-b border-beige pb-4">
         <p className="mb-1 text-[10px] tracking-[0.2em] text-greige">
-          <Link href="/admin/kpi" className="hover:underline">
-            KPI
-          </Link>{" "}
-          /{" "}
-          <Link href="/admin/kpi/hpb" className="hover:underline">
+          <Link href="/admin/hpb" className="hover:underline">
             HPB
           </Link>{" "}
           / {report.month}

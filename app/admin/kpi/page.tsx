@@ -117,7 +117,7 @@ export default async function KpiPage() {
         eyebrow="HPB"
         title="ホットペッパービューティー 新規獲得"
         aside={
-          <Link href="/admin/kpi/hpb" className="underline underline-offset-4">
+          <Link href="/admin/hpb" className="underline underline-offset-4">
             詳細を見る →
           </Link>
         }

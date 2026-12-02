@@ -101,7 +101,7 @@ Salon Report（＋四半期に1回はリボン）を inbox に入れて実行。
 Discordに新規数・CPA・課題・施策のサマリと管理画面のレポートURLが届く。
 
 **③ 確認**
-管理画面 `/admin/kpi`（集客KPIハブ）→ `/admin/kpi/hpb`（HPB詳細）→ `/admin/kpi/hpb/<月号>`（月次レポート）。
+管理画面 `/admin/kpi`（集客KPIハブ）→ `/admin/hpb`（HPB詳細）→ `/admin/hpb/<月号>`（月次レポート）。
 
 > 中間チェックの値は**確定値ではない**ので `hpb_kpi_snapshots` に入れ、`hpb_monthly_kpi` には混ぜない。
 > 締め前の部分データを確定月と直接比べると必ず読み違える（`scripts/hpb/pace.py` が同日数比較を行う）。

@@ -47,7 +47,7 @@
 - **エージェント**: `.claude/agents/hpb-*.md`（13体）と `.claude/skills/hpb-*`（`/hpb-run` 等）。
   全員が `python scripts/hpb/context.py` で読み、`db_put.py` / `query.py --write` で書く。
   `query.py` の更新系はKPI基盤のテーブルにしか効かない（CMSテーブルは書き換えられない）
-- **画面**: `/admin/kpi`（集客KPIハブ）と `/admin/kpi/hpb`（HPB詳細・月次レポート）が描画する。
+- **画面**: `/admin/kpi`（集客KPIハブ）と `/admin/hpb`（HPB：サロンレポート／リボンのタブ・月次レポート）が描画する。
   レポートはHTMLファイルではなく `analysis_reports`（Markdown＋JSON）として保存する
 - **通知**: `scripts/hpb/notify.py` がサイトと同じ Discord Bot で要約＋レポートURLを送る（`DISCORD_CHANNEL_KPI`）
 - **秘密情報**: `scripts/hpb/config.json`（店舗コード・掲載プラン月額。テンプレートは `config.example.json`）と
@@ -60,7 +60,7 @@
 担当は作業の最後、完了報告の直前に1回 `scripts/reflect/reflect.py add` で振り返りを書く（手順: `.claude/skills/run-reflection/SKILL.md`）。
 ①成果 ②やったこと＋自己診断 は `run_reflections`、③仕組みの改善案（kind=system）と ④事業の改善案（kind=business）は
 `improvement_proposals` に分けて入る（`0032_run_reflections.sql`）。③は点検担当（threads-caretaker）が毎朝、
-④は知識整理（threads-librarian・週1）と戦略担当（hpb-strategist・月1）が読んで仕分ける。管理画面は `/admin/kpi/threads`・`/admin/kpi/hpb`。
+④は知識整理（threads-librarian・週1）と戦略担当（hpb-strategist・月1）が読んで仕分ける。管理画面は `/admin/kpi/threads`・`/admin/hpb`。
 
 ## 自律改善（仕組みが自分を直す。でも安全に）
 

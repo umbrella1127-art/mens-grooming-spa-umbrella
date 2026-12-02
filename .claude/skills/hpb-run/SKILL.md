@@ -34,7 +34,7 @@ user-invocable: true
 3. オーケストレーターの報告を受け取ったら、ユーザーへ次を伝える:
    - 今月の**新規獲得数とCPA**
    - 最大の課題と筆頭施策
-   - レポートのURL（`/admin/kpi/hpb/<YYYY-MM>`）
+   - レポートのURL（`/admin/hpb/<YYYY-MM>`）
    - Discord通知の送信状況
 
 ## 注意

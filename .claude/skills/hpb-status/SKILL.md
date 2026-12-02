@@ -32,4 +32,4 @@ user-invocable: true
 
 ## 補足
 
-画面での確認は管理画面 `/admin/kpi`（集客KPIハブ）と `/admin/kpi/hpb`（HPB詳細・月次レポート）。
+画面での確認は管理画面 `/admin/kpi`（集客KPIハブ）と `/admin/hpb`（HPB詳細・月次レポート）。

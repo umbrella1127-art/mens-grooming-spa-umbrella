@@ -1,7 +1,8 @@
 import Link from "next/link";
 import { Badge, Card, Empty } from "@/components/admin/board";
 import RunReflections from "@/components/admin/RunReflections";
-import { getHpbData } from "@/lib/admin/hpb";
+import HpbTrends from "@/components/admin/HpbTrends";
+import { getHpbData, getHpbTrend, HPB_EVENTS } from "@/lib/admin/hpb";
 import { getReflections } from "@/lib/admin/reflections";
 
 const SEVERITY_TONE = {
@@ -10,6 +11,22 @@ const SEVERITY_TONE = {
   info: "info",
   good: "ok",
 } as const;
+
+const METRIC_LABEL: Record<string, string> = {
+  customers_new: "新規",
+  cpa: "新規1人あたりの掲載料",
+  acr: "予約率(ACR)",
+  review_posts: "口コミ数",
+  blog_posts: "ブログ本数",
+  style_photos_tagged: "名前付きのスタイル写真",
+};
+
+function fmtMetric(metric: string, v: number) {
+  if (metric === "cpa") return `¥${Math.round(v).toLocaleString()}`;
+  if (metric === "acr") return `${v}%`;
+  if (metric === "customers_new") return `${v}人`;
+  return `${v}`;
+}
 
 const STATUS_LABEL: Record<string, string> = {
   proposed: "提案中",
@@ -20,24 +37,10 @@ const STATUS_LABEL: Record<string, string> = {
 
 export default async function HpbPage() {
   const [hpb, reflections] = await Promise.all([getHpbData(), getReflections("hpb")]);
+  const trend = hpb.stores[0] ? await getHpbTrend(hpb.stores[0].code) : [];
 
   return (
     <div className="space-y-6">
-      <div className="border-b border-beige pb-4">
-        <p className="mb-1 text-[10px] tracking-[0.2em] text-greige">
-          <Link href="/admin/kpi" className="hover:underline">
-            KPI
-          </Link>{" "}
-          / HPB
-        </p>
-        <h1 className="font-serif-jp text-[20px] tracking-wide text-ink">
-          ホットペッパービューティー 分析
-        </h1>
-        <p className="mt-1 text-[12.5px] text-charcoal-light">
-          新規獲得を主軸に見る。運用ガイド: `scripts/hpb/GUIDE.md`
-        </p>
-      </div>
-
       {!hpb.available ? (
         <Card eyebrow="STATUS" title="準備中">
           <Empty>
@@ -53,6 +56,12 @@ export default async function HpbPage() {
         </Card>
       ) : (
         <>
+          {trend.length > 0 && (
+            <Card eyebrow="SALON REPORT" title="サロンレポートの推移と施策">
+              <HpbTrends rows={trend} events={HPB_EVENTS} />
+            </Card>
+          )}
+
           <Card eyebrow="MONTHLY" title="月次推移(新規獲得・CPA)">
             {hpb.monthlyKpi.length === 0 ? (
               <Empty>
@@ -80,7 +89,7 @@ export default async function HpbPage() {
                       >
                         <td className="py-2.5 pr-3 align-top">
                           <Link
-                            href={`/admin/kpi/hpb/${r.month}`}
+                            href={`/admin/hpb/${r.month}`}
                             className="text-brown underline underline-offset-4"
                           >
                             {r.month}
@@ -117,7 +126,11 @@ export default async function HpbPage() {
             {hpb.findings.length === 0 ? (
               <Empty>未確認の所見はありません。</Empty>
             ) : (
-              <ul className="divide-y divide-beige/60">
+              <details>
+                <summary className="cursor-pointer text-[12.5px] text-charcoal-light">
+                  分析担当の所見を全部見る（{hpb.findings.length}件・文章）
+                </summary>
+              <ul className="mt-2 divide-y divide-beige/60">
                 {hpb.findings.map((f) => (
                   <li key={f.id} className="py-2.5">
                     <div className="mb-1 flex flex-wrap items-baseline gap-2">
@@ -132,30 +145,47 @@ export default async function HpbPage() {
                   </li>
                 ))}
               </ul>
+              </details>
             )}
           </Card>
 
-          <Card eyebrow="STRATEGY" title="施策(提案中・採用中)">
+          <Card eyebrow="STRATEGY" title="次の打ち手(提案中・採用中)">
             {hpb.strategies.length === 0 ? (
               <Empty>提案中・採用中の施策はありません。</Empty>
             ) : (
-              <ul className="divide-y divide-beige/60">
+              <ol className="grid gap-3 lg:grid-cols-2">
                 {hpb.strategies.map((s) => (
-                  <li key={s.id} className="py-2.5">
-                    <div className="mb-1 flex flex-wrap items-baseline gap-2">
-                      <Badge tone={s.status === "adopted" ? "ok" : "info"}>
-                        {STATUS_LABEL[s.status] ?? s.status}
-                      </Badge>
-                      <span className="text-[12.5px] font-bold text-ink">
-                        {s.title}
+                  <li key={s.id} className="rounded-sm border border-beige bg-paper px-4 py-3">
+                    <div className="flex items-start gap-3">
+                      <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-brown text-[13px] font-bold text-paper">
+                        {s.priority}
                       </span>
+                      <div className="min-w-0">
+                        <div className="mb-1 flex flex-wrap items-center gap-2">
+                          <Badge tone={s.status === "adopted" ? "ok" : "info"}>
+                            {STATUS_LABEL[s.status] ?? s.status}
+                          </Badge>
+                          <span className="text-[11px] text-greige">{s.month}の分析から</span>
+                        </div>
+                        <div className="text-[12.5px] font-bold leading-snug text-ink">{s.title}</div>
+                        {s.targetMetric && s.baselineValue != null && s.targetValue != null && (
+                          <div className="mt-2 text-[12px] text-charcoal">
+                            <span className="text-greige">見る数字：</span>
+                            {METRIC_LABEL[s.targetMetric] ?? s.targetMetric}{" "}
+                            <span className="tabular-nums">{fmtMetric(s.targetMetric, s.baselineValue)}</span>
+                            <span className="mx-1 text-brown">→</span>
+                            <span className="tabular-nums font-bold">{fmtMetric(s.targetMetric, s.targetValue)}</span>
+                          </div>
+                        )}
+                        <details className="mt-1.5">
+                          <summary className="cursor-pointer text-[11.5px] text-charcoal-light">理由を見る</summary>
+                          <p className="mt-1 text-[12px] leading-relaxed text-charcoal-light">{s.rationale}</p>
+                        </details>
+                      </div>
                     </div>
-                    <p className="text-[12px] leading-relaxed text-charcoal-light">
-                      {s.rationale}
-                    </p>
                   </li>
                 ))}
-              </ul>
+              </ol>
             )}
           </Card>
 
@@ -167,7 +197,7 @@ export default async function HpbPage() {
                 {hpb.reports.map((r) => (
                   <li key={`${r.store}-${r.month}`}>
                     <Link
-                      href={`/admin/kpi/hpb/${r.month}`}
+                      href={`/admin/hpb/${r.month}`}
                       className="inline-block rounded-sm border border-beige px-3 py-1.5 text-[12.5px] text-charcoal hover:bg-paper-dark"
                     >
                       {r.month}

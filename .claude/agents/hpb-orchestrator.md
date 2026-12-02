@@ -27,7 +27,7 @@ color: red
 | `hpb-strategist-ops` | 現場の手順で取れるか（口コミ・継続） | findings → strategy_options（lens=ops） |
 | `hpb-strategist-page` | 実ページのどこを直せば取れるか | page_observations → strategy_options（lens=page） |
 | `hpb-strategist` | どれをやるか | strategy_options＋前回提案 → strategies（採点・採用・効果検証） |
-| `hpb-reporter` | 何が起きた月だったか | DB → analysis_reports（管理画面 /admin/kpi/hpb が描画） |
+| `hpb-reporter` | 何が起きた月だったか | DB → analysis_reports（管理画面 /admin/hpb が描画） |
 
 ## 大前提
 
@@ -147,6 +147,6 @@ python scripts/hpb/agent_checkin.py done --agent hpb-orchestrator --run-id <run_
 - 実行した工程と、各エージェントの成果（件数レベルで）
 - **今月の新規獲得数とCPA**
 - 最大の課題と筆頭施策
-- レポートのURL（`/admin/kpi/hpb/<YYYY-MM>`）
+- レポートのURL（`/admin/hpb/<YYYY-MM>`）
 - 通知の送信状況
 - 途中で発生した問題と、その対処

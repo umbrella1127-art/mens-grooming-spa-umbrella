@@ -234,7 +234,7 @@ def do_report(con, a):
         con.execute("UPDATE analysis_runs SET report_id=%s WHERE id=%s", (rid, a.run_id))
     con.commit()
     print(f"report #{rid} を保存しました: {rep['title']}（セクション {len(rep['sections'])}件）")
-    print(f"  管理画面: /admin/kpi/hpb/{a.month}")
+    print(f"  管理画面: /admin/hpb/{a.month}")
 
 
 def do_verify(con, a):

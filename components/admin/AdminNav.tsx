@@ -17,6 +17,7 @@ const TABS = [
   { href: "/admin/reports", label: "業務日報" },
   { href: "/admin/ga4", label: "GA4" },
   { href: "/admin/gbp", label: "GBP" },
+  { href: "/admin/hpb", label: "HPB" },
   { href: "/admin/kpi", label: "KPI" },
   { href: "/admin/seo", label: "SEO" },
   { href: "/admin/knowledge", label: "ナレッジ" },

@@ -48,6 +48,9 @@ export interface HpbStrategy {
   rationale: string;
   status: string;
   expectedEffect: string | null;
+  targetMetric: string | null;
+  baselineValue: number | null;
+  targetValue: number | null;
 }
 
 export interface HpbReportSummary {
@@ -94,7 +97,7 @@ export async function getHpbData(): Promise<HpbData> {
         .limit(20),
       supabase
         .from("strategies")
-        .select("id, store, month, priority, title, rationale, status, expected_effect")
+        .select("id, store, month, priority, title, rationale, status, expected_effect, target_metric, baseline_value, target_value")
         .eq("channel", "hpb")
         .in("status", ["proposed", "adopted"])
         .order("priority", { ascending: true })
@@ -154,6 +157,9 @@ export async function getHpbData(): Promise<HpbData> {
     rationale: s.rationale,
     status: s.status,
     expectedEffect: s.expected_effect,
+    targetMetric: s.target_metric,
+    baselineValue: s.baseline_value,
+    targetValue: s.target_value,
   }));
 
   const reports: HpbReportSummary[] = (reportsRes.data ?? []).map((r) => ({
@@ -165,6 +171,94 @@ export async function getHpbData(): Promise<HpbData> {
   }));
 
   return { available, stores, monthlyKpi, findings, strategies, reports };
+}
+
+// 月次推移グラフ用（管理画面 /admin/hpb）。古い月→新しい月の順。
+export interface HpbTrendRow {
+  month: string;
+  customersNew: number | null;
+  customersRepeat: number | null;
+  reservationsNew: number | null;
+  reservationsRepeat: number | null;
+  netReservations: number | null;
+  cpaYen: number | null;
+  pvTotal: number | null;
+  pvCouponMenu: number | null;
+  pvReserveDone: number | null;
+  acr: number | null;
+  acrAvg: number | null;
+  cvr: number | null;
+  cvrAvg: number | null;
+  salesManYen: number | null;
+  unitPriceYen: number | null;
+  reviewPosts: number | null;
+  blogPostsTotal: number | null;
+  blogPostsNew: number | null; // その月に増えたブログ本数（累計の差）
+  blogViews: number | null;
+  blogViewsAvg: number | null;
+  blogCouponClicks: number | null;
+}
+
+// 施策の年表（グラフの月ラベルの下に番号で印を付ける）。オーナー確認済みの事実だけを書く。
+export interface HpbEvent {
+  month: string;
+  label: string;
+}
+
+export const HPB_EVENTS: HpbEvent[] = [
+  { month: "2026-09", label: "営業枠を拡大（火・金の夜、土日）" },
+  { month: "2026-09", label: "新規キャンペーン8,800円（〜10月）" },
+  { month: "2026-09", label: "ブログ再開（9月7本・10月21本）" },
+  { month: "2026-10", label: "クーポン名を悩み型に変更" },
+  { month: "2026-11", label: "新規キャンペーン終了（10/31まで）" },
+  { month: "2026-12", label: "HPBページの表記・特集・クーポン整理" },
+];
+
+export async function getHpbTrend(
+  store: string,
+  months = 24,
+): Promise<HpbTrendRow[]> {
+  const supabase = await getServerClient();
+  const { data, error } = await supabase
+    .from("hpb_monthly_kpi")
+    .select(
+      "month, plan_cost_yen, customers_new, customers_repeat, reservations_new, reservations_repeat, net_reservations, pv_total, pv_coupon_menu, pv_reserve_done, acr, acr_avg, cvr, cvr_avg, sales_man_yen, unit_price_yen, review_posts, blog_posts, blog_views, blog_views_avg, blog_coupon_clicks",
+    )
+    .eq("store", store)
+    .order("month", { ascending: false })
+    // 投稿数の差分を出すため1ヶ月多く読み、最後に落とす
+    .limit(months + 1);
+  if (error || !data) return [];
+  const asc = [...data].reverse();
+  const rows = asc
+    .map((r, i) => ({
+      month: r.month,
+      customersNew: r.customers_new,
+      customersRepeat: r.customers_repeat,
+      reservationsNew: r.reservations_new,
+      reservationsRepeat: r.reservations_repeat,
+      netReservations: r.net_reservations,
+      cpaYen: cpa(r.plan_cost_yen, r.customers_new),
+      pvTotal: r.pv_total,
+      pvCouponMenu: r.pv_coupon_menu,
+      pvReserveDone: r.pv_reserve_done,
+      acr: r.acr,
+      acrAvg: r.acr_avg,
+      cvr: r.cvr,
+      cvrAvg: r.cvr_avg,
+      salesManYen: r.sales_man_yen,
+      unitPriceYen: r.unit_price_yen,
+      reviewPosts: r.review_posts,
+      blogPostsTotal: r.blog_posts,
+      blogPostsNew:
+        i > 0 && r.blog_posts != null && asc[i - 1].blog_posts != null
+          ? Math.max(r.blog_posts - asc[i - 1].blog_posts, 0)
+          : null,
+      blogViews: r.blog_views,
+      blogViewsAvg: r.blog_views_avg,
+      blogCouponClicks: r.blog_coupon_clicks,
+    }));
+  return asc.length > months ? rows.slice(1) : rows;
 }
 
 export interface HpbReportDetail {
@@ -201,5 +295,113 @@ export async function getHpbReport(
     sections: data.sections ?? [],
     kpi: data.kpi ?? {},
     createdAt: data.created_at,
+  };
+}
+
+// ---- リボン（担当者から届く比較資料）。/admin/hpb/ribbon ----
+export interface HpbRibbonMetric {
+  month: string;
+  metric: string;
+  own: number | null;
+  comp: number | null;
+  area: number | null;
+  unit: string | null;
+  note: string | null;
+}
+
+export interface HpbCompetitor {
+  month: string;
+  name: string;
+  isSelf: boolean;
+  seats: string | null;
+  reviews: number | null;
+  blogs: number | null;
+  styles: number | null;
+  coupons: number | null;
+  station: string | null;
+}
+
+export interface HpbSplitRow {
+  month: string;
+  reservationsNew: number | null;
+  reservationsRepeat: number | null;
+  unitPriceNew: number | null;
+  unitPriceRepeat: number | null;
+  salesNew: number | null;
+  salesRepeat: number | null;
+}
+
+export interface HpbRibbonData {
+  months: string[]; // リボン指標がある月（新しい順）
+  latestMonth: string | null;
+  metrics: HpbRibbonMetric[]; // latestMonth の分
+  competitors: HpbCompetitor[]; // latestMonth の分
+  split: HpbSplitRow[]; // 古い→新しい
+}
+
+export async function getHpbRibbon(store: string): Promise<HpbRibbonData> {
+  const supabase = await getServerClient();
+  const [mRes, cRes, sRes] = await Promise.all([
+    supabase
+      .from("hpb_ribbon_metrics")
+      .select("month, metric, own_value, comp_avg, area_avg, unit, note")
+      .eq("store", store)
+      .order("month", { ascending: false }),
+    supabase
+      .from("hpb_competitor_stats")
+      .select("month, salon_name, is_self, seats, reviews, blogs, styles, coupons, nearest_station")
+      .eq("store", store)
+      .order("month", { ascending: false }),
+    supabase
+      .from("hpb_monthly_kpi")
+      .select(
+        "month, reservations_new, reservations_repeat, unit_price_new_yen, unit_price_repeat_yen, sales_new_man_yen, sales_repeat_man_yen",
+      )
+      .eq("store", store)
+      .order("month", { ascending: false })
+      .limit(24),
+  ]);
+  const all = (mRes.data ?? []).map((r) => ({
+    month: r.month,
+    metric: r.metric,
+    own: r.own_value,
+    comp: r.comp_avg,
+    area: r.area_avg,
+    unit: r.unit,
+    note: r.note,
+  }));
+  const months = [...new Set(all.map((m) => m.month))];
+  const latestMonth = months[0] ?? null;
+  const competitors = (cRes.data ?? [])
+    .filter((c) => c.month === latestMonth)
+    .map((c) => ({
+      month: c.month,
+      name: c.salon_name,
+      isSelf: c.is_self,
+      seats: c.seats,
+      reviews: c.reviews,
+      blogs: c.blogs,
+      styles: c.styles,
+      coupons: c.coupons,
+      station: c.nearest_station,
+    }));
+  const split = (sRes.data ?? [])
+    .filter((r) => r.reservations_new != null || r.reservations_repeat != null)
+    .map((r) => ({
+      month: r.month,
+      reservationsNew: r.reservations_new,
+      reservationsRepeat: r.reservations_repeat,
+      unitPriceNew: r.unit_price_new_yen,
+      unitPriceRepeat: r.unit_price_repeat_yen,
+      salesNew: r.sales_new_man_yen,
+      salesRepeat: r.sales_repeat_man_yen,
+    }))
+    .reverse();
+  return {
+    months,
+    latestMonth,
+    metrics: all.filter((m) => m.month === latestMonth),
+    competitors,
+    split,
   };
 }
