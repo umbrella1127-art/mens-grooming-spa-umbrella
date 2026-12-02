@@ -1,4 +1,5 @@
 import Image from "next/image";
+import LineCtaLink from "@/components/analytics/LineCtaLink";
 import CertificateBadge from "@/components/sections/CertificateBadge";
 import CtaSection from "@/components/sections/CtaSection";
 import PageHero from "@/components/sections/PageHero";
@@ -212,6 +213,17 @@ export default async function AboutPage() {
                 月に一度、誰かのためではなく、自分自身を整える時間をつくる。
                 その時間が、明日からもう一度頑張るための力になれば嬉しく思います。
               </p>
+              <div className="pt-6 text-center">
+                <LineCtaLink
+                  href={settings.line_url}
+                  ctaType="line_inline"
+                  section="about_mid"
+                  className="inline-block rounded-sm bg-charcoal px-8 py-3 text-sm tracking-wider text-paper transition-opacity hover:opacity-85"
+                >
+                  {settings.cta_primary_label}
+                </LineCtaLink>
+                <p className="mt-3 text-xs text-greige">{settings.cta_sub_label}</p>
+              </div>
             </div>
           </FadeIn>
         </Container>
