@@ -246,7 +246,7 @@ export default function ReviewHelper() {
         <Question title="はじめに：投稿に表示されるお名前">
           <div className="flex flex-wrap gap-2">
             <Chip active={nickname === false} onClick={() => setNickname(false)}>
-              今のGoogleの名前でよい
+              今の名前のままでよい
             </Chip>
             <Chip active={nickname === true} onClick={() => setNickname(true)}>
               ニックネームにしたい
@@ -381,7 +381,7 @@ export default function ReviewHelper() {
           disabled={a.stars === 0}
           className="min-h-12 w-full rounded bg-charcoal px-6 py-3 text-sm text-white disabled:opacity-40"
         >
-          下書きを作る
+          文章を作る
         </button>
         {a.stars === 0 && <p className="mt-2 text-xs text-brown-light">星を選ぶと作れます。</p>}
       </div>
@@ -389,7 +389,7 @@ export default function ReviewHelper() {
       {draft !== null && (
         <section className="space-y-4 border-t border-beige pt-8">
           <label className="block">
-            <span className="mb-3 block text-sm font-medium">下書き（ご自身の言葉に直してください）</span>
+            <span className="mb-3 block text-sm font-medium">できた文章（ご自身の言葉に直してください）</span>
             <textarea
               value={draft}
               onChange={(e) => {
@@ -423,7 +423,7 @@ export default function ReviewHelper() {
             Googleの口コミ画面を開く
           </a>
           <p className="text-xs leading-relaxed text-brown">
-            Googleの画面でもう一度、星（{a.stars}つ）を選び、文章を貼り付けて投稿してください。投稿するかどうかは自由です。
+            Googleの画面でもう一度、星（{a.stars}つ）を選び、文章を貼り付けて投稿してください。投稿した内容は、誰でも見られます。投稿するかどうかは自由です。
             {nickname === true && " 投稿する前に、表示名がニックネームになっているかご確認ください。"}
           </p>
         </section>
