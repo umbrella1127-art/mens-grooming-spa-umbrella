@@ -189,9 +189,11 @@ export default async function ThreadsKpiPage() {
           / THREADS
         </p>
         <h1 className="font-serif-jp text-[20px] tracking-wide text-ink">
-          Threads検証 → 公式ブログ
+          Threads検証 → 公式ブログ（お店のアカウント）
         </h1>
         <p className="mt-1 text-[12.5px] text-charcoal-light">
+          対象はお店のアカウント @umbrella_men_salon です。井上さん個人の数字は{" "}
+          <Link href="/admin/threads" className="underline underline-offset-4">Threads</Link>（個人）。自動投稿は2026-11-20から停止中です。仕組みとしては、
           1日3投稿の反応を測り、いちばん良かったテーマだけを翌日ブログにします。記事は承認するまで公開されません。運用ガイド:
           `scripts/threads/GUIDE.md`
         </p>

@@ -56,14 +56,14 @@ function ViewsBars({ days }: { days: ThreadsAccountData["days"] }) {
 export default function ThreadsAccount({ d }: { d: ThreadsAccountData }) {
   if (!d.available) {
     return (
-      <Card eyebrow="ACCOUNT" title="アカウント全体の推移">
+      <Card eyebrow="お店 / ACCOUNT" title="お店のアカウント全体の推移">
         <Empty>テーブルが読み取れません。Supabaseでマイグレーション 0040 を実行してください。</Empty>
       </Card>
     );
   }
   if (d.days.length === 0) {
     return (
-      <Card eyebrow="ACCOUNT" title="アカウント全体の推移">
+      <Card eyebrow="お店 / ACCOUNT" title="お店のアカウント全体の推移">
         <Empty>まだ取り込まれていません。毎朝5:50に取り込みます。</Empty>
       </Card>
     );
@@ -83,8 +83,8 @@ export default function ThreadsAccount({ d }: { d: ThreadsAccountData }) {
 
   return (
     <Card
-      eyebrow="ACCOUNT"
-      title={`アカウント全体の推移（直近${n}日）`}
+      eyebrow="お店 / ACCOUNT"
+      title={`お店のアカウント @umbrella_men_salon の推移（直近${n}日）`}
       aside={fetched ? `取り込み ${fetched}` : undefined}
     >
       <div className="grid grid-cols-2 gap-2 lg:grid-cols-5">
