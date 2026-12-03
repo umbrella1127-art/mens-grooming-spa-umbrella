@@ -5,6 +5,7 @@ import CampaignBanner from "@/components/sections/CampaignBanner";
 import CampaignPriceCard from "@/components/sections/CampaignPriceCard";
 import CtaSection from "@/components/sections/CtaSection";
 import FaqList from "@/components/sections/FaqList";
+import GroomingFlow from "@/components/sections/GroomingFlow";
 import Container from "@/components/ui/Container";
 import FadeIn from "@/components/ui/FadeIn";
 import SectionHeading from "@/components/ui/SectionHeading";
@@ -353,6 +354,28 @@ export default async function TopPage() {
               >
                 初回グルーミングについて詳しく見る
               </Link>
+            </div>
+
+            <div className="mt-16 border-t border-beige pt-12">
+              <h3 className="mb-3 text-center text-xl text-ink md:text-2xl">
+                1回の来店で、
+                <br />
+                ここまで整える。
+              </h3>
+              <p className="mb-8 text-center text-sm leading-loose text-charcoal-light">
+                カット＋シェービング＋ヘッドスパ
+                <br />
+                「月」「浄」どちらも、この流れです。
+              </p>
+              <GroomingFlow compact />
+              <div className="mt-8 text-center">
+                <Link
+                  href="/menu/first-grooming#flow"
+                  className="border-b border-brown pb-0.5 text-sm text-brown transition-opacity hover:opacity-70"
+                >
+                  当日の流れを詳しく見る
+                </Link>
+              </div>
             </div>
           </FadeIn>
         </Container>
