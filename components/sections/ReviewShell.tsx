@@ -10,7 +10,7 @@ export default function ReviewShell() {
         <p className="text-sm leading-loose text-charcoal-light">
           ご来店ありがとうございました。質問に答えると、Googleの口コミの下書きができます。
           良かったことも、気になったことも、そのままお選びください。
-          お礼の特典はありません。この画面の回答は、お店には送られません。
+          この画面の回答は、お店には送られません。
         </p>
       </div>
       <ReviewHelper />
