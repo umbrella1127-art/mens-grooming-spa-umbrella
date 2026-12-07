@@ -55,9 +55,11 @@ python scripts/threads/tdb.py "UPDATE pipeline_issues SET status='fixed', resolv
 ③ 仕組みの改善案と ④ 事業の改善案は分けて書く。無ければ `--no-system` / `--no-business`。
 
 ## 3. 報告する
+**Discordに送る文は、先に `.claude/skills/plain-report/SKILL.md` を読み、専門用語なし・管理番号なしのやさしい言葉で書く。**
+英語の重要度（[warning]など）・管理番号（#102など）・種類名（no_draft_today など）は本文に書かない。【急ぎ】【確認してほしい】で書く。
 critical か warning が1件でもあるか、手順1.5で reported にした改善案があれば Discord に送る（info だけなら送らない）。改善案は「直したほうがいいところ:」として1件1行で書く:
 ```
-python scripts/threads/threads_notify.py --kind care --text "🩺 Threads基盤の点検 (MM/DD)\n・[critical] ...\n・[warning] ...\n直したこと: ...\nお願い: ..."
+python scripts/threads/threads_notify.py --kind care --text "🩺 Threads まわりの点検（MM/DD）\n【急ぎ】...\n【確認してほしい】...\n直したこと: ...\nお願い: ..."
 ```
 末尾のダッシュボードURLは `threads_notify.py` が自動で付ける（本文に書かない）。
 最後に、見つけた件数・直したこと・オーナーに頼むことを短く返す。異常なしなら「異常なし」と1行。

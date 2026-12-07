@@ -72,7 +72,7 @@ def main():
                         "where id=%s and channel='system' returning title", (a[2], int(a[1]))).fetchone()
         con.commit()
         if r:
-            notify(f"🛠️ 修復担当が直しました: {r['title']}\n{a[2]}", "care")
+            notify(f"🛠️ 直しました: {r['title']}\n{a[2]}", "care")
         print("解決にしました" if r else "該当なし")
     elif cmd == "escalate":
         r = con.execute("update pipeline_issues set severity='critical', evidence = evidence || %s::jsonb "
@@ -81,7 +81,7 @@ def main():
                          int(a[1]))).fetchone()
         con.commit()
         if r:
-            notify(f"🚨 人の確認が必要です: {r['title']}\n依頼: {a[2]}", "care")
+            notify(f"🚨 確認をお願いします: {r['title']}\nお願い: {a[2]}", "care")
         print("要確認として通知しました" if r else "該当なし")
     elif cmd == "rerun":
         if a[1] not in SAFE_RERUN:

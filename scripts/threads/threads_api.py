@@ -110,7 +110,7 @@ def cmd_post_due(a):
             con.execute("update threads_trials set status='failed', result_note=%s where id=%s",
                         (str(e)[:300], r["id"]))
             con.commit()
-            notify(f"⚠️ Threads slot{r['slot']} の投稿に失敗しました" + chr(10) + str(e)[:300], "care")
+            notify(f"⚠️ Threadsの{r['slot']}本目の投稿が出せませんでした。自動での再投稿はしていません" + chr(10) + str(e)[:300], "care")
             raise
         con.execute("update threads_trials set status='posted', threads_post_id=%s, posted_at=now() "
                     "where id=%s", (pid, r["id"]))
@@ -123,7 +123,7 @@ def cmd_post_due(a):
         except SystemExit:
             pass
         tag = f"（タグ: {r['topic_tag']}）" if r["topic_tag"] else ""
-        notify(f"✅ Threads slot{r['slot']} を投稿しました{tag}" + chr(10) + r["post_text"] + (chr(10) + link if link else ""), "post")
+        notify(f"✅ Threadsの{r['slot']}本目を投稿しました{tag}" + chr(10) + r["post_text"] + (chr(10) + link if link else ""), "post")
 
 
 def fetch_insights(tok, post_id):

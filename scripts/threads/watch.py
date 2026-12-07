@@ -86,11 +86,11 @@ def main():
     if new_np:
         lines.append("⚠️ Threadsの投稿が予定時刻を過ぎても出ていません")
         lines += [f"・{f['title']}" for f in new_np]
-        lines.append("PCが起動しているか、post ログ（scripts/threads/logs）をご確認ください。再投稿は自動ではしません。")
+        lines.append("パソコンが起動していたかご確認ください。自動での再投稿はしません。")
     if new_rm:
         lines.append("⚠️ 今日の朝の定期実行が走っていません（PCにログオンしていなかった可能性があります）")
         lines += [f"・{f['title']}" for f in new_rm]
-        lines.append("今日の3本・点検・記事化が出ていない恐れがあります。PCにログオンし、必要な工程（/threads-run validate など）を手動で実行してください。")
+        lines.append("今日の3本・点検・記事化が出ていない恐れがあります。PCにログオンし、必要な作業をClaudeに頼んでやり直してください。")
     notify(chr(10).join(lines), "care")
     print("RESULT: partial")
 

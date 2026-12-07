@@ -20,6 +20,7 @@ description: 監視が自動修復できなかった異常（pipeline_issues cha
 4. 直したら成功を確認 → `issues.py resolve <id> "直した内容と確認方法"`。直せなければ `escalate`。
 
 ## 通知
+- 依頼文・解決の説明は `.claude/skills/plain-report/SKILL.md` に従い、専門用語なしで書く。
 - 解決は `resolve`、要確認は `escalate` がDiscord（点検用チャンネル）に送る。ダッシュボードは `/admin/errors`。
 - 同じ件を連投しない（`note` で着手の印、24時間は再拾いしない）。
 
