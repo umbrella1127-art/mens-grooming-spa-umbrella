@@ -5,7 +5,7 @@ import { getServerClient } from "@/lib/supabase/server";
 
 export type Tone = "info" | "ok" | "warn" | "bad";
 
-export type ChannelType = "threads" | "blog" | "gbp";
+export type ChannelType = "threads" | "blog" | "gbp" | "instagram";
 export type DraftStatus = "pending" | "approved" | "rejected" | "editing";
 
 export interface ContentDraft {
@@ -18,6 +18,12 @@ export interface ContentDraft {
   post_id: string | null;
   /** Threadsの投稿案に紐づく下書きのとき、その threads_trials.id。承認すると予定時刻に自動投稿される */
   trial_id: number | null;
+  /** Instagram投稿に紐づく下書きのとき、その instagram_posts.id。承認すると approved になり、井上さんが手動で投稿する */
+  instagram_post_id: number | null;
+  /** 井上さんのメモ（owner_notes）から作った下書きのとき、そのid。0045 未適用の環境では undefined */
+  owner_note_id?: number | null;
+  /** 下書きに添える実写（GBP投稿に貼る写真）。0045 未適用の環境では undefined */
+  image_url?: string | null;
   created_at: string;
   updated_at: string;
 }
@@ -66,6 +72,7 @@ export const CHANNEL_LABEL: Record<ChannelType, string> = {
   threads: "Threads",
   blog: "ブログ",
   gbp: "GBP",
+  instagram: "Instagram",
 };
 
 export const STATUS_LABEL: Record<DraftStatus, string> = {

@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HP一本化後の集客 全体像</title>
+<style>
+  :root{--bg:#faf8f5;--ink:#2e2c2a;--sub:#6f675e;--line:#d9d2c8;--brown:#6b5545;--ok:#2f7d5b;--wip:#b7791f;--todo:#9b3b3b;--card:#fff}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Hiragino Sans","Yu Gothic","Meiryo",sans-serif;line-height:1.7}
+  .wrap{max-width:980px;margin:0 auto;padding:32px 20px 64px}
+  h1{font-size:22px;margin:0 0 4px;letter-spacing:.04em}
+  .lead{color:var(--sub);font-size:14px;margin:0 0 28px}
+  h2{font-size:15px;margin:36px 0 12px;padding-left:10px;border-left:3px solid var(--brown);letter-spacing:.04em}
+  .row{display:grid;gap:12px}
+  .c3{grid-template-columns:repeat(3,1fr)}
+  .c2{grid-template-columns:repeat(2,1fr)}
+  @media(max-width:720px){.c3,.c2{grid-template-columns:1fr}}
+  .box{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:14px 16px;font-size:13px}
+  .box b{display:block;font-size:14px;margin-bottom:4px}
+  .box small{color:var(--sub);display:block}
+  .goal{background:var(--ink);color:#faf8f5;border-radius:6px;padding:16px 20px;text-align:center;font-size:15px}
+  .goal small{display:block;color:#b8afa4;font-size:12px;margin-top:2px}
+  .arrow{text-align:center;color:var(--brown);font-size:20px;line-height:1;margin:8px 0}
+  .flow{display:flex;align-items:stretch;gap:8px;flex-wrap:wrap}
+  .flow .box{flex:1 1 150px}
+  .flow .ar{align-self:center;color:var(--brown);font-size:18px}
+  .tag{display:inline-block;font-size:11px;padding:1px 8px;border-radius:10px;color:#fff;margin-right:6px;vertical-align:1px}
+  .ok{background:var(--ok)}.wip{background:var(--wip)}.todo{background:var(--todo)}
+  .pillar{border-top:3px solid var(--brown)}
+  ul{margin:6px 0 0;padding-left:18px}
+  li{margin:2px 0}
+  .note{font-size:12px;color:var(--sub);margin-top:8px}
+  table{width:100%;border-collapse:collapse;font-size:13px;background:var(--card);border:1px solid var(--line)}
+  th,td{padding:8px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+  th{background:#f1ece5;font-weight:600}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>HP一本化後の集客　全体像</h1>
+  <p class="lead">ホットペッパーをやめて、公式サイトと公式LINEに一本化する。流入の柱はSNSではなく Google（検索とマップ）に置く。（2026-11-22）</p>
+
+  <div class="goal">ゴール：前橋・群馬の35〜50代男性の「新規予約」<small>導線は 検索・マップ → 公式サイト → 公式LINE（line_click が最重要の数字）</small></div>
+  <div class="arrow">▲</div>
+
+  <h2>① 流入の入口（人が見つける場所）</h2>
+  <div class="row c3">
+    <div class="box pillar"><b>Google マップ（GBP）<span class="tag wip">最優先</span></b>
+      店探しの入口。写真・週1〜2回の「最新情報」・口コミ返信を続ける。
+      <small>実績は /admin/gbp に手入力で記録</small></div>
+    <div class="box pillar"><b>Google 検索 → サイト<span class="tag ok">整備済み</span></b>
+      「前橋 メンズカット」等で見つかるページ。
+      <ul><li>メニュー別ページ（8ページ。増えるのはここまで）</li><li>ブログ（Threadsで反応が良かったテーマだけ）</li></ul></div>
+    <div class="box pillar"><b>SNS は名刺代わり</b>
+      検索して来た人が雰囲気を確かめる場所。伸ばす対象にしない。
+      <ul><li>Instagram：店舗アカウント1本</li><li>Threads：井上さん個人のまま</li></ul></div>
+  </div>
+
+  <h2>② ネタを作る流れ（今日の出来事を広げる）</h2>
+  <div class="flow">
+    <div class="box"><b>井上さんがメモ</b>Discord「#今日の店」に2〜3行＋写真があれば添付<small>写真はお客様が写らないもの</small></div>
+    <div class="ar">▶</div>
+    <div class="box"><b>取り込み</b>毎朝5:25 owner_notes.py fetch<small>写真はStorageに保存</small></div>
+    <div class="ar">▶</div>
+    <div class="box"><b>広げる <span class="tag wip">新規</span></b>owner-share 手順書<small>出せない内容は見送り。メモに無い事実は足さない</small></div>
+    <div class="ar">▶</div>
+    <div class="box"><b>文面チェック</b>禁止表現・個室・価格・他店の話を機械で確認<small>1つでもNGなら登録しない</small></div>
+  </div>
+  <div class="arrow">▼</div>
+  <div class="row c3">
+    <div class="box"><b>GBP「最新情報」</b>80〜400字＋写真（任意）<small>承認後、井上さんがGBPに貼る</small></div>
+    <div class="box"><b>Instagram</b>写真カード or 文字カード（墨色の背景に1フレーズ）<small>週2〜3本まで。承認後アプリから投稿</small></div>
+    <div class="box"><b>Threads</b>既存の流れ（種ネタ化 → 検証 → 投稿）<small>メモ由来は承認が必須</small></div>
+  </div>
+  <div class="arrow">▼</div>
+  <div class="flow">
+    <div class="box"><b>承認</b>Discord のボタン、または /admin/approvals<small>写真にお客様が写っていないか人が確認</small></div>
+    <div class="ar">▶</div>
+    <div class="box"><b>井上さんが投稿</b>自動投稿はしない<small>Instagram は「投稿済み」ボタンで記録</small></div>
+  </div>
+  <p class="note">サイトのページにはしない：2〜3行の薄いページが増えると検索の評価を下げるおそれがあるため。</p>
+
+  <h2>③ 検索語からのネタ（別ルート）</h2>
+  <div class="row c2">
+    <div class="box"><b>サーチコンソール → ブログ・メニューページ</b>「何を探されているか」を見て、記事や既存ページの題材にする。<small>今の自動処理には未接続（検索語の一覧は管理画面で見られる）</small></div>
+    <div class="box"><b>使い分け</b>
+      <ul><li>検索語 → 悩みの言葉・ブログの題材</li><li>メモ → 今日の出来事（GBP・Instagram）</li><li>近い悩みのメモを優先して広げることは可能</li></ul></div>
+  </div>
+
+  <h2>④ 測る</h2>
+  <div class="row c3">
+    <div class="box"><b>GA4：line_click</b>流入元別・ページ別。最重要KPI。毎朝4:30に取り込み</div>
+    <div class="box"><b>GBP の月次実績</b>閲覧・ルート検索・サイトクリック（手入力）</div>
+    <div class="box"><b>Instagram の流入</b>プロフィールのリンクを UTM 付きにして GA4 で追う</div>
+  </div>
+
+  <h2>⑤ HPB をやめる前にやること</h2>
+  <table>
+    <tr><th>やること</th><th>理由</th></tr>
+    <tr><td>既存のお客様を公式LINEへ案内（来店時に「次回からLINEで」）</td><td>やめたあとの再来店の入口を確保する</td></tr>
+    <tr><td>Googleの口コミをお願いする</td><td>HPBの口コミは持ち出せない。先に集めておく</td></tr>
+    <tr><td>HPB経由の新規が月に何人かを確認（/admin/kpi/hpb）</td><td>HPで埋めるべき穴の大きさがわかる</td></tr>
+    <tr><td>Instagram のプロフィールの HPB リンクを外す時期を決める</td><td>10月に「残す」と決めた判断を切り替えるため</td></tr>
+  </table>
+
+  <h2>⑥ 今の状況</h2>
+  <table>
+    <tr><th>項目</th><th>状況</th></tr>
+    <tr><td>メモの取り込み（#今日の店 → owner_notes）</td><td><span class="tag ok">稼働中</span>毎朝5:25</td></tr>
+    <tr><td>Instagram の画像づくりと承認</td><td><span class="tag ok">できている</span>投稿は手動（段階1）</td></tr>
+    <tr><td>メモ → GBP・Instagram に広げる処理</td><td><span class="tag wip">作成済み・未反映</span>DBの列追加（0045）と試運転がまだ</td></tr>
+    <tr><td>広げる処理の毎日の定期実行</td><td><span class="tag todo">未登録</span>試運転のあとに登録</td></tr>
+    <tr><td>サーチコンソールの語をネタ選びに使う</td><td><span class="tag todo">未接続</span>必要なら追加</td></tr>
+    <tr><td>Instagram の API 自動投稿・計測の自動化</td><td><span class="tag todo">先の段階</span>手動が4週続いてから</td></tr>
+  </table>
+</div>
+</body>
+</html>

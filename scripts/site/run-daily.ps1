@@ -19,6 +19,12 @@ $out = & python scripts/site/daily.py 2>&1
 $code = $LASTEXITCODE
 $out | Out-File $log -Encoding utf8 -Append
 "exit=$code" | Out-File $log -Encoding utf8 -Append
+# 検索データ（Search Console）も同じ朝に貯める。失敗したらこのジョブ全体を失敗にして監視に拾わせる
+$out2 = & python scripts/search/collect.py 2>&1
+$code2 = $LASTEXITCODE
+$out2 | Out-File $log -Encoding utf8 -Append
+"search exit=$code2" | Out-File $log -Encoding utf8 -Append
+if ($code -eq 0 -and $code2 -ne 0) { $code = $code2 }
 # 業務日報（agent_runs）に残す（/admin/activity の時間割がこれを読む）
 & python scripts/threads/run_log.py --routine site:daily --exit ([int]$code) --log $log 2>&1 | Out-File $log -Encoding utf8 -Append
 exit $code

@@ -59,7 +59,17 @@ export default function Footer({ settings }: { settings: Settings }) {
           </nav>
         </div>
 
-        <p className="mt-12 border-t border-charcoal pt-6 text-center text-[11px] text-greige">
+        <p className="mt-10 text-center text-[11px] text-greige">
+          同じビル内のサロン：
+          <a
+            href="https://naileye.umbrella1127.com/"
+            className="underline underline-offset-4 transition-colors hover:text-paper"
+          >
+            ネイル＆アイラッシュ Can I Dressy 前橋小相木店
+          </a>
+        </p>
+
+        <p className="mt-6 border-t border-charcoal pt-6 text-center text-[11px] text-greige">
           © {new Date().getFullYear()} MEN&apos;S GROOMING SPA umbrella
         </p>
       </div>

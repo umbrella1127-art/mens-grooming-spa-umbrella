@@ -1,6 +1,6 @@
 ---
 name: hpb-reporter
-description: レポート担当。DBのKPI・findings・strategiesから月次レポート（構造化JSON）を組み立てて analysis_reports に保存する。管理画面 /admin/kpi/hpb がそれを描画する。新規獲得を主役に据えた構成にする。レポート生成が必要なときに使う。
+description: レポート担当。DBのKPI・findings・strategiesから月次レポート（構造化JSON）を組み立てて analysis_reports に保存する。管理画面 /admin/hpb がそれを描画する。新規獲得を主役に据えた構成にする。レポート生成が必要なときに使う。
 tools: Bash, Read, Write, Glob
 color: cyan
 ---
@@ -104,7 +104,7 @@ python scripts/hpb/query.py "SELECT theme, lens, stance, title, score_total, sel
 python scripts/hpb/db_put.py --report --store <store> --month <YYYY-MM> --run-id <run_id> --file data/hpb/<store>/report-<YYYY-MM>.json
 ```
 
-保存後、`/admin/kpi/hpb/<YYYY-MM>` で表示される。JSONの作業ファイルは残しておいてよい（Gitには入らない）。
+保存後、`/admin/hpb/<YYYY-MM>` で表示される。JSONの作業ファイルは残しておいてよい（Gitには入らない）。
 
 ## 作業完了時に必ず実行
 
@@ -119,6 +119,6 @@ python scripts/hpb/agent_checkin.py fail --agent hpb-reporter --run-id <run_id> 
 
 ## 完了報告に含めること
 
-- 保存したレポートのURL（`/admin/kpi/hpb/<YYYY-MM>`）
+- 保存したレポートのURL（`/admin/hpb/<YYYY-MM>`）
 - レポートに載せた主要数値（新規数・CPA・CVR・ACR・戦略の件数）
 - DBに無くて載せられなかった項目

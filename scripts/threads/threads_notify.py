@@ -13,6 +13,7 @@
     care  点検・異常       DISCORD_CHANNEL_THREADS_CARE → DISCORD_CHANNEL_NOTICE(#お知らせ) → DISCORD_CHANNEL_KPI
     learn 週次の知識整理   DISCORD_CHANNEL_THREADS_LEARN → DISCORD_CHANNEL_NOTICE(#お知らせ) → DISCORD_CHANNEL_KPI
     blog  記事の承認依頼   DISCORD_CHANNEL_BLOG(#blog-ネタ帳)（save_blog.py が送る。ボタン付き）
+    instagram 承認依頼     DISCORD_CHANNEL_INSTAGRAM → DISCORD_CHANNEL_THREADS → DISCORD_CHANNEL_NOTICE（scripts/instagram/make_post.py が送る）
 ダッシュボード: NEXT_PUBLIC_SITE_URL + /admin/kpi/threads（承認依頼は /admin/approvals も添える）
 """
 import argparse
@@ -31,6 +32,7 @@ CHAINS = {
     "care": ("DISCORD_CHANNEL_THREADS_CARE", "DISCORD_CHANNEL_NOTICE", "DISCORD_CHANNEL_KPI"),
     "learn": ("DISCORD_CHANNEL_THREADS_LEARN", "DISCORD_CHANNEL_NOTICE", "DISCORD_CHANNEL_KPI"),
     "blog": ("DISCORD_CHANNEL_BLOG", "DISCORD_CHANNEL_NOTICE"),
+    "instagram": ("DISCORD_CHANNEL_INSTAGRAM", "DISCORD_CHANNEL_THREADS", "DISCORD_CHANNEL_NOTICE"),
 }
 DEFAULT_SITE = "https://mens.umbrella1127.com"
 
@@ -46,7 +48,7 @@ def dashboard_url():
 def footer(kind):
     """末尾の案内。承認依頼は承認画面も添える。"""
     lines = []
-    if kind in ("blog", "threads"):
+    if kind in ("blog", "threads", "instagram"):
         lines.append(f"✅ 承認・却下: {base_url()}/admin/approvals")
     lines.append(f"📊 ダッシュボード: {dashboard_url()}")
     return "\n".join(lines)
@@ -113,7 +115,7 @@ def plan_text():
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("cmd", nargs="?", choices=["plan"])
-    ap.add_argument("--kind", choices=[k for k in CHAINS if k not in ("plan", "blog")], default="care")
+    ap.add_argument("--kind", choices=[k for k in CHAINS if k not in ("plan", "blog", "instagram")], default="care")
     ap.add_argument("--text")
     ap.add_argument("--dry-run", action="store_true")
     a = ap.parse_args()

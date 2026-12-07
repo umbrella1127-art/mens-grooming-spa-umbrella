@@ -1,4 +1,4 @@
-# Instagram を「新規集客につながる発信」にする設計（設計・検証のみ。実装は未着手）
+# Instagram を「新規集客につながる発信」にする設計（段階1は実装済み → 末尾「実装メモ」）
 
 作成 2026-10-16。対象アカウント @umbrella_men_salon（2026-09-27時点でフォロワー23人・投稿は文字入り画像の広告風・
 プロフィールのリンクが `umbrella-no9.net/mens` でサイトと別ドメイン）。
@@ -247,3 +247,31 @@ Discord「#今日の店」の写真が `owner_notes.image_urls` に貯まる仕�
 関連ファイル: `scripts/threads/GUIDE.md`（Threads の運用。Instagram も同じ型で足す）／ `scripts/threads/owner_notes.py`（写真の供給）／
 `scripts/threads/threads_api.py`（`publish_text` の IMAGE 分岐が Instagram の2段階投稿とほぼ同形）／ `lib/admin/board.ts`・`app/admin/approvals/page.tsx`（承認画面）／
 `lib/admin/ga4.ts`・`scripts/site/ga4-daily.mjs`・`scripts/site/daily.py`（計測）
+
+---
+
+## 実装メモ（段階1・2026-10-16）
+
+オーナー判断で §2 の画像方針を更新: **画像はコードで固定テンプレート「墨」から自動生成**（Canva・生成AIの写真は使わない）。
+撮れた日だけ実写を同じ配置に差し込む。`image_source` は `template_only` / `owner_photo` の2つだけ（`ai_background` は作らない）。
+
+- 画像と登録: `scripts/instagram/make_post.py`（型は text / photo / list。使い方は冒頭の docstring。`--dry-run` は何も送らず保存せずJPEGだけ出す）。
+  見た目の定数（色・余白・書体・位置）は冒頭の定数ブロックにまとめてあり、1か所を変えれば全部の型が変わる
+- 書体: `scripts/instagram/fonts/ShipporiMincho-{Regular,Medium}.ttf`（Google Fonts・OFL。`OFL.txt` 同梱。
+  入手元 https://github.com/google/fonts/tree/main/ofl/shipporimincho ）
+- DB: `supabase/migrations/0042_instagram_posts.sql`（`instagram_posts`、`content_drafts.channel_type` に instagram、`content_drafts.instagram_post_id`）
+- 承認: Discord「承認／却下」→ 承認後に「投稿済み」ボタン（`posted:<id>`）。管理画面 `/admin/approvals` でも承認・却下でき、画像プレビューが出る。
+  台帳への反映は `lib/sync-linked-instagram.ts` に一本化（service_role。反映できなければ Discord に警告）
+- 文面チェック: `check_article.check()`（phrase・caption・list項目）＋ Instagram 追加の禁止語（限定・メンズエステ・高級・上質・特別・ご褒美・セール）。
+  NG なら何も登録しない。写真型の承認依頼には「お客様が写っていないか確認」を必ず入れる
+- 未実装（段階2以降）: API 自動投稿、計測の自動化、毎日の工程（勝者から `instagram_posts` を作る手順書）
+
+**オーナー判断（2026-11-27）**: 生成AIの画像（オーナーが ChatGPT で作るブログのカバー画像など）を、Instagram の写真カードにも使ってよい。
+写る対象に決まりは無い。使わないのは **「うちの店内」「当店の施術」「当店のお客様」として見せる投稿（店内紹介など）だけ**で、
+その場合は実際の写真を使う（店舗の事実の捏造になるため）。どちらに当たるかはその都度判断する。
+登録時の `image_source` は今のDBの制約上 `owner_photo` になる。生成AI由来かどうかは `source_image_url` が `site-images/blog/` を指していることで見分ける。
+
+**オーナー判断（2026-10-21）**: Instagramのプロフィールには、予約数を確保するため **ホットペッパービューティーのリンクを残す**（2本目のリンク）。
+サイト本体・投稿の画像・キャプション・ハッシュタグでは引き続きホットペッパーに触れない。リンクの1本目は必ずUTM付きサイト
+（`?utm_source=instagram&utm_medium=social&utm_campaign=profile`）にする。HPBへ流れた分はGA4では見えないので、§5 の判断は
+「IG経由のサイト訪問とLINEクリック」を下限として読む（HPB側の新規の流入元に Instagram が出るかも月1で確認する）。

@@ -51,7 +51,7 @@ python scripts/hpb/query.py "SELECT MAX(observed_at) 最終観察日, COUNT(*) �
 
 ### 4. 確認
 
-記録は管理画面 `/admin/kpi/hpb` の「実ページで見てきたこと」に反映される。
+記録は管理画面 `/admin/hpb` の「実ページで見てきたこと」に反映される。
 
 ## 報告に含めること
 

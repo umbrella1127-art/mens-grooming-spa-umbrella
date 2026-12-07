@@ -29,6 +29,7 @@ user-invocable: false
 | stock_low | 記録のみ（翌朝の research が補充する） | 種ネタの作成 |
 | draft_stale | 記録と報告のみ（承認はオーナー） | 承認・却下 |
 | run_error | ログを読んで原因を1行にまとめる。ワークスペース信頼の警告は無視 | スクリプトの修正 |
+| run_missing | 記録と報告のみ。`scripts/threads/logs/` の当日ログの有無と、Windowsのイベント（ログオン・Kernel-Power）で原因を1行にまとめる。watch.py が当日すでに記録していれば新規登録しない | タスクの登録変更、工程の手動実行（Claudeを呼ぶ工程はオーナーが実行） |
 | rule_violation | 該当の trial を記録し、報告で削除を提案 | Threads上の投稿削除 |
 
 ## 1.5 仕組みの改善案を読む（振り返り③）

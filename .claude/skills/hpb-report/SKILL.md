@@ -1,6 +1,6 @@
 ---
 name: hpb-report
-description: レポートだけを再生成する。DBのfindings・戦略・KPIから月次レポートを作り直して analysis_reports に保存する（管理画面 /admin/kpi/hpb に反映）。構成や文章を直したいときに使う。
+description: レポートだけを再生成する。DBのfindings・戦略・KPIから月次レポートを作り直して analysis_reports に保存する（管理画面 /admin/hpb に反映）。構成や文章を直したいときに使う。
 argument-hint: "[店舗コード] [月号 YYYY-MM]"
 user-invocable: true
 ---
@@ -24,7 +24,7 @@ user-invocable: true
    - 前回提案の検証結果セクションを入れること
    - `python scripts/hpb/db_put.py --report ...` で `analysis_reports` に保存すること
 
-3. 保存後、管理画面で確認する: `/admin/kpi/hpb/<YYYY-MM>`（開発中なら http://localhost:3000）
+3. 保存後、管理画面で確認する: `/admin/hpb/<YYYY-MM>`（開発中なら http://localhost:3000）
 
 4. **完了したら必ずDiscordに通知する**（レポート単独再生成でも省略しない）:
    ```bash
@@ -35,7 +35,7 @@ user-invocable: true
 
 ## 報告に含めること
 
-- レポートのURL（`/admin/kpi/hpb/<YYYY-MM>`）
+- レポートのURL（`/admin/hpb/<YYYY-MM>`）
 - レポートに載せた主要数値
 - DBに無くて載せられなかった項目
 - Discord通知の送信状況

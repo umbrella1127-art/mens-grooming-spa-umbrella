@@ -25,5 +25,5 @@ export async function resolveProposal(formData: FormData) {
   if (error) throw new Error(`更新に失敗しました (${error.message})`);
 
   revalidatePath("/admin/kpi/threads");
-  revalidatePath("/admin/kpi/hpb");
+  revalidatePath("/admin/hpb");
 }

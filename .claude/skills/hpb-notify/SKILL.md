@@ -35,7 +35,7 @@ python scripts/hpb/notify.py send --store <store> --month 2026-06 --message "...
 3. 最大の課題
 4. 筆頭施策
 
-レポートのURL（`/admin/kpi/hpb/<月号>`）は自動で末尾に付く。
+レポートのURL（`/admin/hpb/<月号>`）は自動で末尾に付く。
 
 ```bash
 python scripts/hpb/query.py "SELECT customers_new, plan_cost_yen, net_reservations, sales_man_yen, cvr, acr FROM hpb_monthly_kpi WHERE store='<store>' AND month='2026-06'"

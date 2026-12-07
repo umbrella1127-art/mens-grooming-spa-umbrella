@@ -4,6 +4,12 @@ import { verifyKey } from "discord-interactions";
 import { CACHE_TAGS } from "@/lib/cms";
 import { editDiscordMessage } from "@/lib/discord";
 import { publishLinkedPost } from "@/lib/publish-draft";
+import {
+  describeInstagramSync,
+  markInstagramPosted,
+  postedButton,
+  syncLinkedInstagram,
+} from "@/lib/sync-linked-instagram";
 import { describeTrialSync, syncLinkedTrial } from "@/lib/sync-linked-trial";
 import { getServiceClient } from "@/lib/supabase/service";
 import { SITE_URL } from "@/lib/seo";
@@ -76,7 +82,7 @@ export async function POST(req: Request) {
           .update({ status, updated_at: new Date().toISOString() })
           .eq("id", draftId)
           .eq("status", "pending")
-          .select("status, post_id, trial_id")
+          .select("status, post_id, trial_id, instagram_post_id")
           .maybeSingle();
 
         if (!updated) {
@@ -118,9 +124,45 @@ export async function POST(req: Request) {
           );
         }
 
+        // Instagram投稿に紐づく下書きは、承認/却下を台帳に反映する（lib/sync-linked-instagram.ts に一本化）。
+        // 段階1は手動投稿なので、承認したら「投稿済み」ボタンを出す。反映できなかったときは文面に警告を出す
+        let instagramNote = "";
+        let components: unknown[] = [];
+        if (updated.instagram_post_id) {
+          const result = await syncLinkedInstagram(
+            supabase,
+            updated.instagram_post_id,
+            status,
+          );
+          instagramNote = describeInstagramSync(result);
+          if (result.synced && result.status === "approved") {
+            components = postedButton(updated.instagram_post_id);
+          }
+        }
+
         await editOriginalInteractionResponse(interactionToken, {
-          content: `${STATUS_LABEL[status]}${published}${trialNote}\n\n${originalContent}`,
-          components: [],
+          content: `${STATUS_LABEL[status]}${published}${trialNote}${instagramNote}\n\n${originalContent}`,
+          components,
+        });
+      });
+
+      return Response.json({ type: 6 }); // DEFERRED_UPDATE_MESSAGE
+    }
+
+    // Instagram: 井上さんがアプリから投稿し終えたときの「投稿済み」ボタン（posted:<instagram_posts.id>）
+    if (action === "posted") {
+      const originalContent: string = body.message?.content ?? "";
+      const interactionToken: string = body.token;
+      const postId = Number(draftId);
+
+      after(async () => {
+        const result = await markInstagramPosted(getServiceClient(), postId);
+        const note = result.synced
+          ? "📮 投稿済み"
+          : `⚠️ 投稿済みにできませんでした（${result.reason}）`;
+        await editOriginalInteractionResponse(interactionToken, {
+          content: `${note}\n\n${originalContent}`,
+          components: result.synced ? [] : postedButton(postId),
         });
       });
 

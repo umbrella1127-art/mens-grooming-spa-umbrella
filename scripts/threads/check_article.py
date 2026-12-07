@@ -3,6 +3,7 @@
 
     python scripts/threads/check_article.py path/to/article.md
     python scripts/threads/check_article.py --text "投稿文"
+    python scripts/threads/check_article.py --compare-biyou path/to/article.md   # 理容室と美容室を比べる検索コラムだけ
 
 違反があれば1行ずつ表示して終了コード1。人の目のレビューの代わりではなく、明白な事故を止める最低ライン。
 """
@@ -36,9 +37,16 @@ PRICE = re.compile(r"[¥￥]\s?[\d,]+|[\d,]{3,}\s?円")
 CONFIRMED = ("9,900", "12,870", "17,600", "9900", "12870", "17600")
 
 
-def check(text):
+# 理容室と美容室を比べる記事（調べる言葉に「美容室」があるテーマ）でも、自分の店を美容室と呼ぶ文は止める
+BIYOU_LABEL = "業態の誤り（理容室）"
+OUR_AS_BIYOU = (BIYOU_LABEL, r"(当店|当サロン|うちの店|umbrella)(?:(?!。).){0,40}美容(室|院)|美容(室|院)(?:(?!。).){0,10}(当店|当サロン|umbrella)")
+
+
+def check(text, compare_biyou=False):
+    """compare_biyou=True は、理容室と美容室を比べる検索コラムだけ（2026-12-05 井上さん了承）。"""
+    rules = [OUR_AS_BIYOU if compare_biyou and r[0] == BIYOU_LABEL else r for r in RULES]
     bad = []
-    for label, pat in RULES:
+    for label, pat in rules:
         for m in re.finditer(pat, text):
             s = max(0, m.start() - 12)
             bad.append(f"[{label}] 「{m.group(0)}」…{text[s:m.end() + 12]!r}")
@@ -58,9 +66,10 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("path", nargs="?")
     ap.add_argument("--text")
+    ap.add_argument("--compare-biyou", action="store_true", help="理容室と美容室を比べる検索コラムだけ")
     a = ap.parse_args()
     text = a.text if a.text is not None else Path(a.path).read_text(encoding="utf-8")
-    bad, warn = check(text)
+    bad, warn = check(text, compare_biyou=a.compare_biyou)
     for w in warn:
         print(w)
     for b in bad:
