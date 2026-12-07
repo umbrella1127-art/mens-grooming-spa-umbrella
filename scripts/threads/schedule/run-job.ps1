@@ -1,6 +1,6 @@
 # Threads→ブログ基盤の定期実行ジョブ（タスクスケジューラから呼ばれる）
 #   pwsh -File run-job.ps1 <job>
-# job: research | validate | blog | care | library | improve | owner-fetch | owner-remind |
+# job: research | validate | blog | care | library | improve | owner-fetch | owner-remind | owner-share |
 #      post1 | post2 | post3 | watch | refresh-token | account
 # ログ: scripts/threads/logs/<日付>-<job>.log（古いものは30日で削除）
 param([Parameter(Mandatory = $true)][string]$Job)
@@ -14,6 +14,10 @@ $log = Join-Path $logDir ("{0}-{1}.log" -f (Get-Date -Format 'yyyy-MM-dd'), $Job
 Get-ChildItem $logDir -Filter '*.log' | Where-Object { $_.LastWriteTime -lt (Get-Date).AddDays(-30) } | Remove-Item -Force
 
 $env:PYTHONIOENCODING = 'utf-8'
+# ログオン不要(S4U)で走るとユーザーのPATH(HKCU)が読み込まれないことがあるため、python / claude が見つからなければ補う
+foreach ($tool in @(@{ N = 'python'; D = "$env:LOCALAPPDATA\Programs\Python\Python313" }, @{ N = 'claude'; D = "$env:USERPROFILE\.local\bin" })) {
+    if (-not (Get-Command $tool.N -ErrorAction SilentlyContinue) -and (Test-Path $tool.D)) { $env:PATH = "$($tool.D);$env:PATH" }
+}
 # 子プロセス(claude/python)のUTF-8出力を文字化けさせずに受け取る
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 $OutputEncoding = [System.Text.Encoding]::UTF8
@@ -44,6 +48,14 @@ function Invoke-Improver {
     & claude -p $prompt --allowedTools ($improveTools -join ',') 2>&1
 }
 
+# 井上さんのメモ（#今日の店）を GBP・Instagram の下書きに広げる。承認依頼まで（投稿はしない）
+function Invoke-OwnerShare {
+    $prompt = ".claude/skills/owner-share/SKILL.md の手順どおりに、井上さんのメモを GBP と Instagram の下書きに広げてください。" +
+        "承認依頼の登録までで、GBP・Instagram・Threads への投稿は絶対にしないでください。メモに無い事実は書き足さないでください。" +
+        "報告の最後の1行は必ず RESULT: ok / RESULT: partial / RESULT: error のどれか1つだけにしてください。"
+    & claude -p $prompt --allowedTools ($tools -join ',') 2>&1
+}
+
 "=== $(Get-Date -Format 'yyyy-MM-dd HH:mm:ss') job=$Job ===" | Out-File $log -Encoding utf8 -Append
 # 稼働タイムライン（/admin/activity）に「実行中」を出す。失敗しても本体は続ける
 & python scripts/threads/run_log.py --job $Job --start 2>&1 | Out-File $log -Encoding utf8 -Append
@@ -57,6 +69,7 @@ $out = switch ($Job) {
     'improve'       { Invoke-Improver; $first = $LASTEXITCODE; & python scripts/improve/improve.py tick 2>&1; if ($first -ne 0) { $global:LASTEXITCODE = $first } }
     'owner-fetch'   { & python scripts/threads/owner_notes.py fetch 2>&1 }
     'owner-remind'  { & python scripts/threads/owner_notes.py remind 2>&1 }
+    'owner-share'   { Invoke-OwnerShare }
     'post1'         { & python scripts/threads/threads_api.py post-due --slot 1 --live 2>&1 }
     'post2'         { & python scripts/threads/threads_api.py post-due --slot 2 --live 2>&1 }
     'post3'         { & python scripts/threads/threads_api.py post-due --slot 3 --live 2>&1 }
