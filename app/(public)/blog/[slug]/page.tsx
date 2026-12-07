@@ -72,6 +72,41 @@ export default async function BlogPostPage({
               {post.body_markdown}
             </Markdown>
           </div>
+          <aside className="mt-12 rounded-sm border border-beige bg-paper-dark px-6 py-6">
+            <p className="mb-2 text-xs tracking-wider text-brown">
+              この記事を書いたサロン
+            </p>
+            <p className="mb-4 text-sm leading-loose text-charcoal-light">
+              前橋の男性専用サロン「umbrella」です。月に一度、自分を整える。
+              頭の疲れをほどくヘッドスパから、カット・シェービングまで、一人の担当が行います。
+            </p>
+            <ul className="space-y-2 text-sm">
+              <li>
+                <Link
+                  href="/menu/head-spa"
+                  className="text-brown underline underline-offset-4 transition-opacity hover:opacity-70"
+                >
+                  ヘッドスパについて見る →
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/first-visit"
+                  className="text-brown underline underline-offset-4 transition-opacity hover:opacity-70"
+                >
+                  初めての方へ →
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/about"
+                  className="text-brown underline underline-offset-4 transition-opacity hover:opacity-70"
+                >
+                  井上について →
+                </Link>
+              </li>
+            </ul>
+          </aside>
           <div className="mt-12 border-t border-beige pt-6">
             <Link
               href="/blog"

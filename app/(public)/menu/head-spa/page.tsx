@@ -17,6 +17,7 @@ import CtaSection from "@/components/sections/CtaSection";
 import EvidenceChart from "@/components/sections/EvidenceChart";
 import FaqList from "@/components/sections/FaqList";
 import FlowSteps from "@/components/sections/FlowSteps";
+import HeadReflexZones from "@/components/sections/HeadReflexZones";
 import MenuCard from "@/components/sections/MenuCard";
 import PageHero from "@/components/sections/PageHero";
 import RelatedLinkCard from "@/components/sections/RelatedLinkCard";
@@ -300,6 +301,29 @@ export default async function HeadSpaPage() {
             <div className="mx-auto max-w-2xl">
               <FlowSteps steps={SPA_FLOW} />
             </div>
+          </FadeIn>
+        </Container>
+      </section>
+
+      <section className="bg-paper-dark py-16 md:py-24">
+        <Container>
+          <SectionHeading en="Reflex Zone">頭の「反射区」</SectionHeading>
+          <FadeIn>
+            <p className="mx-auto -mt-4 mb-8 max-w-2xl text-center text-sm leading-loose text-charcoal-light">
+              反射区は、頭の場所と
+              <br />
+              体の各部がつながっていると考える方法です。
+              <br />
+              umbrellaのヘッドスパでは、
+              <br />
+              お悩みを伺いながら、ゆっくりほぐしていきます。
+            </p>
+            <HeadReflexZones />
+            <p className="mt-4 text-center text-xs text-charcoal-light">
+              ※反射区は考え方の一つです。
+              <br />
+              効果を保証するものではありません。
+            </p>
           </FadeIn>
         </Container>
       </section>

@@ -1,7 +1,8 @@
+import Image from "next/image";
 import Link from "next/link";
 import CampaignPriceCard from "@/components/sections/CampaignPriceCard";
 import CtaSection from "@/components/sections/CtaSection";
-import FlowSteps from "@/components/sections/FlowSteps";
+import GroomingFlow from "@/components/sections/GroomingFlow";
 import PageHero from "@/components/sections/PageHero";
 import Container from "@/components/ui/Container";
 import FadeIn from "@/components/ui/FadeIn";
@@ -24,17 +25,6 @@ export async function generateMetadata() {
     path: "/menu/first-grooming",
   });
 }
-
-const FLOW = [
-  { title: "カウンセリング" },
-  { title: "マイクロスコープ診断" },
-  { title: "カット" },
-  { title: "シェービング" },
-  { title: "ヘッドスパ" },
-  { title: "肩マッサージ" },
-  { title: "頭皮確認" },
-  { title: "アフターカウンセリング" },
-];
 
 export default async function FirstGroomingPage() {
   const [settings, images] = await Promise.all([getSettings(), getImages()]);
@@ -76,12 +66,44 @@ export default async function FirstGroomingPage() {
         </Container>
       </section>
 
-      <section className="bg-paper-dark py-16 md:py-24">
+      <section id="flow" className="scroll-mt-20 bg-paper-dark py-16 md:py-24">
         <Container>
-          <SectionHeading en="Flow">当日の流れ</SectionHeading>
+          <SectionHeading en="Flow">
+            1回の来店で、
+            <br />
+            ここまで整える。
+          </SectionHeading>
           <FadeIn>
-            <div className="mx-auto max-w-2xl">
-              <FlowSteps steps={FLOW} />
+            <div className="mx-auto max-w-xl">
+              <p className="-mt-4 mb-8 text-center text-sm leading-loose text-charcoal-light">
+                カット＋シェービング＋ヘッドスパ
+                <br />
+                「月」「浄」どちらも、この流れです。
+              </p>
+              {images.owner_cutting && (
+                <div className="relative mb-10 aspect-[4/3] overflow-hidden rounded-sm">
+                  <Image
+                    src={images.owner_cutting.url}
+                    alt={images.owner_cutting.alt}
+                    fill
+                    sizes="(min-width: 768px) 576px, 100vw"
+                    className="object-cover object-[center_25%]"
+                  />
+                </div>
+              )}
+              <GroomingFlow />
+              <div className="mt-10 rounded-sm bg-charcoal px-5 py-8 text-center text-paper">
+                <p className="font-serif-jp text-lg leading-loose">
+                  最初のカウンセリングから、
+                  <br />
+                  帰る前のご説明まで。
+                </p>
+                <p className="mt-2 text-sm text-beige">
+                  初めての方は、
+                  <br />
+                  カウンセリングの時間を長めにとります。
+                </p>
+              </div>
             </div>
             <p className="mt-8 text-center text-xs text-greige">
               詳しくは
