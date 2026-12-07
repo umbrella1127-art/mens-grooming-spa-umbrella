@@ -68,6 +68,26 @@ def list_tasks():
     return data if isinstance(data, list) else [data]
 
 
+# 報告に出す名前（井上さん向け。英語の内部名は出さない）
+FRIENDLY = {
+    "site:daily": "サイトの毎日の集計", "site:weekly": "サイトの週1回の分析",
+    "threads:improve": "毎朝の仕組みの改善", "threads:owner-fetch": "井上さんのメモの取り込み",
+    "threads:research": "Threadsのネタ集め", "threads:account": "Threadsの毎日の数字集め",
+    "threads:blog": "ブログ記事づくり", "threads:care": "Threadsの毎朝の点検",
+    "threads:library": "Threadsの週1回の学びの整理",
+    "site_metrics_daily": "サイトのアクセスの数字", "threads_account_daily": "Threadsアカウントの数字",
+}
+
+
+def friendly(name):
+    """内部名 → やさしい名前。mensumbrella-xxx 形式の定期タスク名にも対応。"""
+    if name in FRIENDLY:
+        return FRIENDLY[name]
+    short = name.replace("mensumbrella-", "")
+    return {"site-daily": "サイトの毎日の集計", "threads-account": "Threadsの毎日の数字集め",
+            "threads-improve": "毎朝の仕組みの改善"}.get(short, f"定期作業「{short}」")
+
+
 # ---------- 自動修復（RUNBOOK） ----------
 def fix_launcher(task):
     """wscript経由(窓を隠す仕組み)で起動に失敗しているタスクを、pwsh直接起動に戻す。
@@ -81,7 +101,7 @@ def fix_launcher(task):
        f"$t.Actions[0].Arguments='{esc(rest)}'; Set-ScheduledTask -InputObject $t | Out-Null")
     now = next((t for t in list_tasks() if t["name"] == task["name"]), None)
     if now and "wscript" not in (now["exe"] or "").lower():
-        return True, f"起動方式を wscript経由 → {Path(exe).name} 直接に戻した（元: {task['exe']} {task['args'][:80]}…）"
+        return True, "動き出しの設定を、うまく動いていた形に戻しました"
     return False, "設定を書き換えたが反映を確認できなかった"
 
 
@@ -145,20 +165,20 @@ def check_tasks(con, a):
         if t["result"] in OK_RESULTS:
             resolve(con, a, key, "最新の実行が成功しました")
             continue
-        title = f"定期タスク {t['name']} の最後の実行が失敗（結果コード {t['result']}、{t['last'][:16].replace('T', ' ')}）"
+        title = f"{friendly(t['name'])}が、{t['last'][:16].replace('T', ' ')} の実行でうまく動きませんでした"
         if "wscript" in (t["exe"] or "").lower():
             if a.dry_run:
-                record(con, a, "task_failed", "critical", key, title, {"task": t["name"]}, "起動方式を直接起動に戻す予定")
+                record(con, a, "task_failed", "critical", key, title, {"task": t["name"]}, "動き出しの設定を元に戻す予定")
                 continue
             ok, msg = fix_launcher(t)
             if ok and t["name"] in SAFE_RERUN:
                 rerun_task(t["name"])
-                msg += "／もう一度実行した"
+                msg += "。もう一度やり直しました"
             record(con, a, "task_failed", "critical", key, title, {"task": t["name"], "result": t["result"]},
                    msg, human=not ok)
         else:
             record(con, a, "task_failed", "critical", key, title, {"task": t["name"], "result": t["result"]},
-                   "起動方式は正常。ジョブの中身の失敗なのでログを確認（error-fixer が調べる）", human=True)
+                   "動き出し自体は正常でした。作業の途中で失敗したので、修復担当が原因を調べます", human=True)
 
 
 def check_routines(con, a):
@@ -169,14 +189,14 @@ def check_routines(con, a):
                           (routine,)).fetchone()
         t = row["t"]
         if t and now - t.astimezone(JST) <= timedelta(hours=hours):
-            resolve(con, a, key, f"{routine} が正常に実行されました")
+            resolve(con, a, key, f"{friendly(routine)}が、また正常に動きました")
             continue
         # 登録した直後などで一度も走っていないものは、まだ判断しない
         if not t and not con.execute("select 1 from agent_runs where routine=%s limit 1", (routine,)).fetchone():
             continue
         age = f"{(now - t.astimezone(JST)).total_seconds() / 3600:.0f}時間" if t else "記録なし"
-        record(con, a, "routine_stale", "warning", key, f"{routine} が{hours}時間以上、正常に実行されていない（最後の成功から{age}）",
-               {"routine": routine, "hours": hours}, "タスクの失敗なら上の task_failed が自動修復する。それでも続くなら要調査", human=True)
+        record(con, a, "routine_stale", "warning", key, f"{friendly(routine)}が、{hours}時間以上うまく動いていません（最後にうまく動いてから{age}）",
+               {"routine": routine, "hours": hours}, "動き出しの失敗なら自動で直します。それでも続くときは、原因を調べる必要があります", human=True)
 
 
 def check_freshness(con, a):
@@ -186,15 +206,15 @@ def check_freshness(con, a):
         last = con.execute(f"select max({col}) d from {table}").fetchone()["d"]
         gap = (today - last).days if last else 99
         if gap <= tol:
-            resolve(con, a, key, f"{table} が最新({last})になりました")
+            resolve(con, a, key, f"{friendly(table)}が最新（{last}）になりました")
             continue
-        title = f"{table} のデータが古い（最新 {last}、{gap}日分の遅れ）"
+        title = f"{friendly(table)}が古いままです（最新は{last}、{gap}日分の遅れ）"
         if a.dry_run:
-            record(con, a, "data_stale", "warning", key, title, {"table": table}, "取り込み直す予定" if cmd else None)
+            record(con, a, "data_stale", "warning", key, title, {"table": table}, "取り直す予定" if cmd else None)
             continue
         ok, msg = refill_data(table, cmd, gap)
         record(con, a, "data_stale", "warning", key, title, {"table": table, "gap_days": gap},
-               f"取り込み直し{'成功' if ok else '失敗'}: {msg}" if cmd else msg, human=not ok)
+               f"取り直し{'できました' if ok else 'ましたが、うまくいきませんでした'}" if cmd else msg, human=not ok)
 
 
 def flush_events(con):
@@ -203,13 +223,13 @@ def flush_events(con):
         return
     fixed = sum(1 for e in EVENTS if e[0] == "🛠️")
     human = sum(1 for e in EVENTS if e[0] in ("🚨", "⏰"))
-    lines = [f"🔎 監視レポート: 自動修復 {fixed}件／要確認 {human}件／計 {len(EVENTS)}件"]
+    lines = [f"🔎 見張り役からの報告: 自動で直したもの {fixed}件／確認してほしいもの {human}件（全部で {len(EVENTS)}件）"]
     for icon, title, note in sorted(EVENTS, key=lambda e: "🚨⏰⚠️🛠️✅".find(e[0])):
         detail = f" -> {note[:110]}" if note else ""
         lines.append(f"{icon} {title[:90]}{detail}")
     text = NL.join(lines)
     if len(text) > 1700:
-        text = text[:1700].rsplit(NL, 1)[0] + NL + "…ほか（詳細はダッシュボード /admin/errors）"
+        text = text[:1700].rsplit(NL, 1)[0] + NL + "…ほか（くわしくは管理画面の「エラー」ページで見られます）"
     notify(text, "care")
 
 

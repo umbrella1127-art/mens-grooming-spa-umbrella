@@ -18,6 +18,7 @@
 """
 import argparse
 import json
+import re
 import sys
 import urllib.request
 from datetime import datetime
@@ -54,9 +55,26 @@ def footer(kind):
     return "\n".join(lines)
 
 
+PLAIN_REPLACE = (
+    ("[critical]", "【急ぎ】"),
+    ("[warning]", "【確認してほしい】"),
+    ("[info]", "【参考まで】"),
+)
+
+
+def plainify(text):
+    """専門用語の最後の砦。英語の重要度タグを日本語に、管理番号（#102 など）を消す。
+    本文そのものはやさしい言葉で書くこと（.claude/skills/plain-report/SKILL.md）。"""
+    for a, b in PLAIN_REPLACE:
+        text = text.replace(a, b)
+    text = re.sub(r"[（(]#\d+[）)]", "", text)           # (#361)
+    text = re.sub(r"[（(]#\d+[。、]\s*", "（", text)      # (#102。理由…) → （理由…）
+    return re.sub(r"\s?#\d{2,}", "", text)               # 文中の #102
+
+
 def with_footer(text, kind, limit=1950):
     tail = "\n\n" + footer(kind)
-    body = text.rstrip()
+    body = plainify(text).rstrip()
     if len(body) + len(tail) > limit:
         body = body[: limit - len(tail) - 1] + "…"
     return body + tail

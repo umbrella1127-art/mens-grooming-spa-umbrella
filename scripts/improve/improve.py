@@ -209,7 +209,7 @@ def cmd_draft(a):
                     ("安全ゲートで禁止: " + " / ".join(reasons), cid))
         resolve_proposal(con, p["id"], "rejected", f"自律改善では直せない場所（変更 #{cid}）。人が判断する")
         con.commit()
-        notify(f"🛑 自律改善 #{cid}「{a.summary}」は触ってはいけない場所を含むため却下しました\n" + "\n".join(reasons))
+        notify(f"🛑 仕組みの自動修正案「{a.summary}」は、勝手に変えてはいけない部分を含むため、見送りました\n" + "\n".join(reasons))
         return
 
     branch = f"auto-improve/{cid}"
@@ -223,13 +223,13 @@ def cmd_draft(a):
         apply_change(con, cid)
     else:
         if gate == "auto":
-            reasons = reasons + ["[承認制] 自動で反映してよい範囲だが、今は全件をオーナーの承認で反映する運用"]
+            reasons = reasons + ["小さな修正ですが、今はすべて井上さんのOKを待ってから反映する決まりです"]
             con.execute("UPDATE improvement_changes SET gate_reasons=%s WHERE id=%s", (reasons, cid))
         con.execute("UPDATE improvement_changes SET status='awaiting_approval' WHERE id=%s", (cid,))
         resolve_proposal(con, p["id"], "accepted", f"変更 #{cid} を作成（承認待ち）")
         con.commit()
-        notify(f"🔧 自律改善 #{cid}「{a.summary}」は人の承認が必要です\n" + "\n".join(reasons)
-               + f"\n対象: {', '.join(files)}\n管理画面の「稼働状況」で差分を見て、承認か却下を選んでください。{admin_url()}")
+        notify(f"🔧 仕組みの自動修正案「{a.summary}」ができました。OKを出すと反映されます\n" + "\n".join(reasons)
+               + f"\n直す場所: {len(files)}か所\n管理画面の「稼働状況」で変更内容を見て、OKを出すか、やめておくかを選んでください。{admin_url()}")
 
 
 # ---------- 反映・効果確認・差し戻し ----------
@@ -243,7 +243,7 @@ def apply_change(con, cid):
             con.execute("UPDATE improvement_changes SET status='stale', note=%s WHERE id=%s",
                         ("下書きのあと対象ファイルが変わったため反映しませんでした。作り直しが必要です", cid))
             con.commit()
-            notify(f"⚠️ 自律改善 #{cid}「{c['summary']}」は対象ファイルが先に変わっていたため反映しませんでした")
+            notify(f"⚠️ 仕組みの自動修正「{c['summary']}」は、直す場所が先に書き換わっていたため、反映を見送りました")
             return
         head = git("rev-parse", "HEAD")
         if git("rev-parse", f"{c['commit_sha']}^") != head:
@@ -257,12 +257,12 @@ def apply_change(con, cid):
         con.execute("UPDATE improvement_changes SET note=%s WHERE id=%s", (str(err)[:500], cid))
         con.commit()
         if first:
-            notify(f"⏸ 自律改善 #{cid}「{c['summary']}」は{err}（編集が終わったら自動で反映します）")
+            notify(f"⏸ 仕組みの自動修正「{c['summary']}」は、いま別の作業の途中のため反映を待っています（作業が終わったら自動で反映します）")
         return
     except RuntimeError as err:
         con.execute("UPDATE improvement_changes SET status='failed', note=%s WHERE id=%s", (str(err)[:500], cid))
         con.commit()
-        notify(f"⚠️ 自律改善 #{cid}「{c['summary']}」を反映できませんでした: {err}")
+        notify(f"⚠️ 仕組みの自動修正「{c['summary']}」を反映できませんでした。確認が必要です")
         return
 
     now = datetime.now(JST)
@@ -300,13 +300,13 @@ def revert_change(con, c, reason):
     except RuntimeError as err:
         con.execute("UPDATE improvement_changes SET status='failed', note=%s WHERE id=%s", (f"差し戻し失敗: {err}"[:500], c["id"]))
         con.commit()
-        notify(f"⚠️ 自律改善 #{c['id']} を元に戻せませんでした: {err}")
+        notify(f"⚠️ 仕組みの自動修正「{c['summary']}」を元に戻せませんでした。確認が必要です")
         return
     con.execute("UPDATE improvement_changes SET status='reverted', revert_sha=%s, verified_at=now(), note=%s WHERE id=%s",
                 (sha, reason, c["id"]))
     resolve_proposal(con, c["proposal_id"], "rejected", f"変更 #{c['id']} は{reason}ため元に戻した")
     con.commit()
-    notify(f"↩️ 自律改善 #{c['id']}「{c['summary']}」は{reason}ため、元に戻しました")
+    notify(f"↩️ 仕組みの自動修正「{c['summary']}」は、{reason}ため、元に戻しました")
 
 
 def verify(con, c):
@@ -328,7 +328,7 @@ def verify(con, c):
         note = f"{label}（{'良くなった' if v < b else '問題は出ていない'}）"
         con.execute("UPDATE improvement_changes SET status='kept', verified_at=now(), note=%s WHERE id=%s", (note, c["id"]))
         con.commit()
-        notify(f"👍 自律改善 #{c['id']}「{c['summary']}」はこのまま残します: {note}")
+        notify(f"👍 仕組みの自動修正「{c['summary']}」は、効果を確かめた結果、このまま残します（{note}）")
     else:
         revert_change(con, c, f"効果が確認できなかった（{label}）")
 

@@ -71,5 +71,5 @@ body に「今週の結論3行」「今週採用・退役した型とその理�
 ③ 仕組みの改善案と ④ 事業の改善案は分けて書く。無ければ `--no-system` / `--no-business`。
 
 ## 5. 報告
-Discord に短く送る（`python scripts/threads/threads_notify.py --kind learn --text "📚 Threads 週次の学び (MM/DD)\n..."`）。
+Discord に短く送る（先に `.claude/skills/plain-report/SKILL.md` を読み、専門用語なしのやさしい言葉で書く。`python scripts/threads/threads_notify.py --kind learn --text "📚 Threads 週次の学び (MM/DD)\n..."`）。
 チャットには、統合した件数・今週の結論・来週試す型を返す。

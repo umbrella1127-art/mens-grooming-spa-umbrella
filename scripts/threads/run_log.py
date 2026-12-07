@@ -76,8 +76,8 @@ def main():
     con.commit()
     print(f"agent_runs に記録: {routine} status={status}")
     if status == "error":
-        label = "Threads定期実行" if routine.startswith("threads:") else "定期実行"
-        notify(f"⚠️ {label}が失敗しました（{routine}）" + chr(10) + summary, "care")
+        label = "Threadsまわりの定期作業" if routine.startswith("threads:") else "定期作業"
+        notify(f"⚠️ {label}がうまく動きませんでした" + chr(10) + summary, "care")
 
 
 if __name__ == "__main__":

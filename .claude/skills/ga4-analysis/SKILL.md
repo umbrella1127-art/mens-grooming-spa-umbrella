@@ -31,5 +31,5 @@ description: GA4の週次分析の手順。流入元別・ページ別のLINEク
 ## 出力先
 - **週次レポート: `db_put.py --report --channel ga4 --month <YYYY-Www>`（`/admin/ga4/report`。主な成果物）**
 - 所見: `db_put.py --finding --channel ga4`（`/admin/ga4` に出る）
-- 要約: Discord 1通（レポートのURL付き）
+- 要約: Discord 1通（レポートのURL付き。`.claude/skills/plain-report/SKILL.md` に従いやさしい言葉で）
 - 振り返り: `reflect.py add`
