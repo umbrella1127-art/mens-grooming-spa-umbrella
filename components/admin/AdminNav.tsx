@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 
 const TABS = [
   { href: "/admin", label: "業務ボード" },
+  { href: "/admin/overview", label: "集客の全体像" },
   { href: "/admin/activity", label: "稼働状況" },
   { href: "/admin/errors", label: "エラー監視" },
   { href: "/admin/approvals", label: "承認" },
@@ -18,6 +19,7 @@ const TABS = [
   { href: "/admin/ga4", label: "GA4" },
   { href: "/admin/gbp", label: "GBP" },
   { href: "/admin/hpb", label: "HPB" },
+  { href: "/admin/threads", label: "Threads" },
   { href: "/admin/kpi", label: "KPI" },
   { href: "/admin/seo", label: "SEO" },
   { href: "/admin/knowledge", label: "ナレッジ" },
