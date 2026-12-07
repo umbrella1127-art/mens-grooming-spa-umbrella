@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>umbrella 検索集客の戦略図</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&family=Noto+Sans+JP:wght@400;500;700&display=swap">
+<style>
+/* レイアウト: 1カラムの読み物。図2枚（入口の地図／週の回り方）を柱に、表と短い段落で補う */
+:root{
+  --bg:#f3f5f6; --surface:#ffffff; --ink:#16232b; --sub:#51626c; --line:#d3dbe0;
+  --accent:#0f6e78; --accent-soft:#dcedee; --warn:#a4541a; --warn-soft:#f6e7d8; --human:#5a4a8a; --human-soft:#e7e2f3;
+  --display:"Zen Kaku Gothic New","Noto Sans JP","Hiragino Sans","Yu Gothic",sans-serif;
+  --body:"Noto Sans JP","Hiragino Sans","Yu Gothic",sans-serif;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#10181d; --surface:#18232a; --ink:#e6edf0; --sub:#9db0ba; --line:#30414b;
+  --accent:#58c2cb; --accent-soft:#17383c; --warn:#e9a56a; --warn-soft:#3a2a1b; --human:#b3a4e6; --human-soft:#2b2644; color-scheme:dark } }
+:root[data-theme="dark"]{
+  --bg:#10181d; --surface:#18232a; --ink:#e6edf0; --sub:#9db0ba; --line:#30414b;
+  --accent:#58c2cb; --accent-soft:#17383c; --warn:#e9a56a; --warn-soft:#3a2a1b; --human:#b3a4e6; --human-soft:#2b2644; color-scheme:dark }
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15.5px;line-height:1.85}
+.wrap{max-width:940px;margin:0 auto;padding-block:40px 72px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:56px}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.4}
+h1{font-size:clamp(26px,5vw,38px);font-weight:900;letter-spacing:.01em}
+h2{font-size:22px;font-weight:700}
+h3{font-size:16.5px;font-weight:700}
+p{margin:0;max-width:40em}
+.eyebrow{font-size:12px;letter-spacing:.14em;color:var(--accent);font-weight:700;margin-bottom:8px}
+.lead{font-size:17px;color:var(--sub);margin-top:14px}
+.thesis{margin-top:22px;border-left:4px solid var(--accent);padding:4px 0 4px 16px;font-family:var(--display);font-weight:700;font-size:clamp(18px,3.2vw,22px);line-height:1.6}
+section{display:flex;flex-direction:column;gap:18px}
+.note{color:var(--sub);font-size:14px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.box{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:18px;min-width:0;display:flex;flex-direction:column;gap:8px}
+.box ul,.plain{margin:0;padding-left:1.2em}
+.box li,.plain li{margin:2px 0}
+.tag{display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:.06em;padding:1px 8px;border-radius:3px;background:var(--accent-soft);color:var(--accent);align-self:flex-start}
+.tag.w{background:var(--warn-soft);color:var(--warn)}
+.tag.h{background:var(--human-soft);color:var(--human)}
+.scroll{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:6px}
+figure{margin:0;display:flex;flex-direction:column;gap:10px}
+figcaption{font-size:14px;color:var(--sub);max-width:44em}
+svg{display:block;min-width:760px;width:100%;height:auto;color:var(--ink);font-family:var(--body)}
+.s-box{fill:var(--bg);stroke:var(--line);stroke-width:1.5}
+.s-site{fill:none;stroke:var(--sub);stroke-width:1.5;stroke-dasharray:2 4}
+.s-acc{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5}
+.s-hum{fill:var(--human-soft);stroke:var(--human);stroke-width:1.5}
+.s-lane{fill:var(--bg);stroke:none}
+.s-line{stroke:currentColor;stroke-width:1.5;fill:none}
+.s-dash{stroke:var(--warn);stroke-width:1.5;fill:none;stroke-dasharray:5 4}
+.t{fill:currentColor;font-size:13.5px;font-weight:700}
+.ts{fill:var(--sub);font-size:11.5px}
+.tw{fill:var(--warn);font-size:11.5px;font-weight:700}
+.ta{fill:var(--accent);font-size:13.5px;font-weight:700}
+table{border-collapse:collapse;width:100%;min-width:720px;font-size:14px}
+th,td{text-align:left;vertical-align:top;padding:11px 14px;border-bottom:1px solid var(--line)}
+th{font-family:var(--display);font-size:12.5px;color:var(--sub);letter-spacing:.06em;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+td strong{font-family:var(--display)}
+code{font-size:12px;color:var(--sub);font-family:ui-monospace,Consolas,monospace}
+.ladder{display:flex;flex-direction:column;gap:6px}
+.step{display:grid;grid-template-columns:5.5em 1fr;gap:12px;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px 14px;align-items:baseline}
+.step b{font-family:var(--display);color:var(--sub);font-size:13px}
+.step.key{border-color:var(--accent);background:var(--accent-soft)}
+.step.key b{color:var(--accent)}
+.step span small{color:var(--sub);display:block;font-size:13px}
+.s1{margin-right:20%}.s2{margin-right:15%}.s3{margin-right:10%}.s4{margin-right:5%}
+@media (max-width:560px){.s1,.s2,.s3,.s4{margin-right:0}}
+ol.phase{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px;counter-reset:p}
+ol.phase li{counter-increment:p;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:14px 16px 14px 56px;position:relative}
+ol.phase li::before{content:counter(p);position:absolute;left:16px;top:12px;width:28px;height:28px;border-radius:50%;background:var(--accent);color:var(--surface);font-family:var(--display);font-weight:700;display:grid;place-items:center;font-size:14px}
+ol.phase small{color:var(--sub);display:block;font-size:13.5px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="eyebrow">MEN'S GROOMING SPA umbrella ／ 検索集客の作り直し案 ／ 2026-12-04</div>
+  <h1>店名を知らない人に、検索で見つけてもらう</h1>
+  <p class="lead">おしどり寿司の記事を、一人で営業する umbrella に合わせて組み直した戦略です。SEO・MEO・LLMO を3つの別々の仕事にせず、1本の道として作ります。</p>
+  <p class="thesis">疑問に答えるコラムで知ってもらい、メニューと井上さんの紹介で納得してもらい、LINEで予約してもらう。井上さんは1文字も書かず、読んで承認するだけ。</p>
+</header>
+
+<section>
+  <h2>記事から取り入れること、変えること</h2>
+  <div class="cols">
+    <div class="box">
+      <span class="tag">そのまま取り入れる</span>
+      <ul>
+        <li>店の宣伝ではなく、検索される疑問に答える</li>
+        <li>書く仕事を店から外す</li>
+        <li>テーマを4つに絞って回す</li>
+        <li>記事の最後の行き先を、書く前に決める</li>
+        <li>下がった月もテーマを変えない。原因を分けて見る</li>
+        <li>SEOとAIの答えを分けて考えない</li>
+      </ul>
+    </div>
+    <div class="box">
+      <span class="tag w">umbrella では変える</span>
+      <ul>
+        <li><strong>いきなり毎日は出さない。</strong>週4本で回す（Googleは中身の薄い大量生成をスパム扱いにする）</li>
+        <li><strong>ネタ元を変える。</strong>今は「Threadsで反応が良かった話」を記事にしているが、Threadsを見ているのは同業の方が中心。これからは「実際に検索されている言葉」から決める</li>
+        <li><strong>検品を厚くする。</strong>頭皮・薄毛・肌は体に関わる話なので、「治る」「改善する」などの言い切りを別の担当が必ず確かめる</li>
+        <li><strong>行き先はLINE。</strong>電話・フォームではなく、メニューページ経由のLINEだけ</li>
+      </ul>
+    </div>
+    <div class="box">
+      <span class="tag w">うのみにしない</span>
+      <ul>
+        <li>表示回数は来店の数ではない</li>
+        <li>「売上1.4倍」は記事の本人も原因を切り分けられていない</li>
+        <li>地名を入れただけの似た記事を量産しても意味がない</li>
+        <li>4店舗の回転寿司と、一人で営業するサロンでは、必要な来店数がまったく違う。目標は表示回数ではなく、ホットペッパーに頼らない新規の予約</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>図1　3つの入口は、1本の道につながっている</h2>
+  <figure>
+    <div class="scroll">
+      <svg viewBox="0 0 840 420" role="img" aria-label="まだ店を知らない人が、Google検索・AIの答え・Googleマップの3つの入口から公式サイトに入り、コラム、メニューと井上さんの紹介、LINE予約へ進む。AIで知った人は店名で検索やマップを調べ直す。">
+        <defs>
+          <marker id="a1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker>
+          <marker id="a1w" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="tw"/></marker>
+        </defs>
+        <rect class="s-box" x="20" y="160" width="150" height="84" rx="5"/>
+        <text class="t" x="95" y="196" text-anchor="middle">まだ店を知らない人</text>
+        <text class="ts" x="95" y="218" text-anchor="middle">悩みや疑問を調べる</text>
+
+        <rect class="s-box" x="230" y="30" width="210" height="84" rx="5"/>
+        <text class="t" x="335" y="66" text-anchor="middle">Google検索</text>
+        <text class="ts" x="335" y="88" text-anchor="middle">SEO：コラムとメニューページ</text>
+
+        <rect class="s-box" x="230" y="168" width="210" height="84" rx="5"/>
+        <text class="t" x="335" y="204" text-anchor="middle">AIの答え</text>
+        <text class="ts" x="335" y="226" text-anchor="middle">LLMO：ChatGPT・GoogleのAI</text>
+
+        <rect class="s-box" x="230" y="306" width="210" height="84" rx="5"/>
+        <text class="t" x="335" y="342" text-anchor="middle">Googleマップ</text>
+        <text class="ts" x="335" y="364" text-anchor="middle">MEO：店の情報と口コミ</text>
+
+        <path class="s-line" d="M170 185 L226 80" marker-end="url(#a1)"/>
+        <path class="s-line" d="M170 202 L226 208" marker-end="url(#a1)"/>
+        <path class="s-line" d="M170 220 L226 340" marker-end="url(#a1)"/>
+
+        <path class="s-dash" d="M335 168 L335 120" marker-end="url(#a1w)"/>
+        <path class="s-dash" d="M335 252 L335 300" marker-end="url(#a1w)"/>
+        <text class="tw" x="345" y="147">店名で調べ直す</text>
+        <text class="tw" x="345" y="283">店名で調べ直す</text>
+
+        <rect class="s-site" x="520" y="20" width="300" height="380" rx="6"/>
+        <text class="ts" x="535" y="44">公式サイト</text>
+        <rect class="s-box" x="545" y="60" width="250" height="78" rx="5"/>
+        <text class="t" x="670" y="93" text-anchor="middle">コラム</text>
+        <text class="ts" x="670" y="115" text-anchor="middle">疑問に答える（店名なしの検索語）</text>
+        <rect class="s-box" x="545" y="180" width="250" height="78" rx="5"/>
+        <text class="t" x="670" y="213" text-anchor="middle">メニュー・井上さんの紹介</text>
+        <text class="ts" x="670" y="235" text-anchor="middle">何をする店か、誰がやるのか</text>
+        <rect class="s-acc" x="545" y="300" width="250" height="78" rx="5"/>
+        <text class="ta" x="670" y="333" text-anchor="middle">LINEで予約・相談</text>
+        <text class="ts" x="670" y="355" text-anchor="middle">いちばん大事な数字</text>
+        <path class="s-line" d="M670 138 L670 176" marker-end="url(#a1)"/>
+        <path class="s-line" d="M670 258 L670 296" marker-end="url(#a1)"/>
+
+        <path class="s-line" d="M440 72 L541 96" marker-end="url(#a1)"/>
+        <text class="ts" x="452" y="64">疑問で検索</text>
+        <path class="s-line" d="M440 348 L541 232" marker-end="url(#a1)"/>
+        <text class="ts" x="452" y="376">店名・地域で検索</text>
+      </svg>
+    </div>
+    <figcaption>AIで店を知った人も、最後は検索やマップで店名を確かめてから来ます（オレンジの点線）。だからAI専用の対策を別に作るのではなく、コラム・店の情報・口コミを整えることが、そのままAIの答えの土台になります。10月に来店された社長の方も「Google検索 → 公式サイト → 井上さんの紹介を読んで来店」という、この道の通りでした。</figcaption>
+  </figure>
+
+  <div class="cols">
+    <div class="box">
+      <span class="tag">SEO（Google検索）</span>
+      <h3>知らない人との出会いを作る</h3>
+      <ul>
+        <li>疑問に答えるコラムを週4本</li>
+        <li>題名に、実際に調べる言葉をそのまま入れる</li>
+        <li>最初に答えを書く。最後にメニューページへ案内</li>
+        <li>毎月、題名や案内を直す</li>
+      </ul>
+    </div>
+    <div class="box">
+      <span class="tag">MEO（Googleマップ）</span>
+      <h3>近くの人に選ばれる</h3>
+      <ul>
+        <li>営業時間・メニューなどの表記を、サイトとそろえる</li>
+        <li>最新情報の投稿（井上さんのメモから下書き）</li>
+        <li>口コミのお願いは店頭の /review から。返信は下書きまで</li>
+        <li>夜遅くまで開いていることを正しく載せる</li>
+      </ul>
+    </div>
+    <div class="box">
+      <span class="tag">LLMO（AIの答え）</span>
+      <h3>AIに正しく紹介される</h3>
+      <ul>
+        <li>特別な裏ワザはしない（Googleも不要としている）</li>
+        <li>店の事実を、どこで見ても同じにする</li>
+        <li>サイトの裏側の店舗情報（機械が読む部分）を点検する</li>
+        <li>月1回、AIに同じ質問を数回して「何回出たか」を記録する</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>テーマは、検索データから決める</h2>
+  <p>直近90日（2026-09-02〜12-01）のサーチコンソールでは、表示1,515回・クリック54回でした。すでに検索に出ている言葉をまとめると、次の4つに分かれます。</p>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>柱</th><th>すでに検索に出ている言葉（表示回数・平均順位）</th><th>やること</th></tr></thead>
+      <tbody>
+        <tr><td><strong>頭皮の悩みとヘッドスパ</strong></td><td>夜になると頭皮が痒くなる（4回・9位）／冬 頭皮 乾燥（1回・9位）／ヘッドスパ 頻度（順位は61〜81位と低い）</td><td>コラムを足す。ヘッドスパのページへ案内</td></tr>
+        <tr><td><strong>ヒゲ剃りと肌</strong></td><td>青髭 剃り方（4回・21位）／髭剃り 青髭（3回・41位）など、青髭まわりで10種類以上</td><td>言葉の種類が多い。記事を分けて足す</td></tr>
+        <tr><td><strong>40代からの髪の変化</strong></td><td>40代 白髪 男性の記事が、コラムの中でいちばん表示されている（63回・クリック3）。薄毛は1回だけ</td><td>白髪を中心に。薄毛は柱にせず、この中の1テーマにする</td></tr>
+        <tr><td><strong>前橋・群馬で店を探す人</strong></td><td>前橋 メンズカット（171回・1位）／前橋 ヘッドスパ（83回・31位）／メンズ カット（326回・12位）／群馬 ヘッドスパ メンズ（2回・30位）</td><td>コラムではなく、メニューページと店の情報を強くする。「前橋 ヘッドスパ」の31位がいちばんの伸びしろで、井上さんの一番の得意分野。最優先で取り組む</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">表示の約8割（1,221回）は、Googleマップの店舗欄にある「サイトへのボタン」経由でした。今いちばん太い入口はマップです。</p>
+  <p class="note">注意点が1つあります。サーチコンソールに出るのは「すでにこのサイトが表示された言葉」だけです。まだ記事がないテーマは、調べている人がいても0回に見えます。そのため需要調査では、サーチコンソールに加えて検索窓の候補と、店で実際に聞かれたことも合わせて見ます。</p>
+  <p class="note">地域は前橋を基本に、群馬全体と「仕事で前橋に来ている人」まで広く取ります。同じようなサロンが近くにないためです。地名だけ差し替えた記事は作りません。</p>
+</section>
+
+<section>
+  <h2>図2　1週間の回り方と、担当の配置</h2>
+  <figure>
+    <div class="scroll">
+      <svg viewBox="0 0 900 400" role="img" aria-label="毎朝の取り込みを機械が行い、需要調査、編集長、執筆、検品のAI担当が順に下書きを作り、井上さんが承認して公開する。公開後の数字を分析担当が見て、翌週の需要調査へ戻す。">
+        <defs>
+          <marker id="a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker>
+        </defs>
+        <rect class="s-lane" x="0" y="20" width="900" height="100" rx="4"/>
+        <rect class="s-lane" x="0" y="150" width="900" height="100" rx="4"/>
+        <rect class="s-lane" x="0" y="290" width="900" height="96" rx="4"/>
+        <text class="ts" x="14" y="66">機械</text><text class="ts" x="14" y="82">（AIなし）</text>
+        <text class="ts" x="14" y="204">AIの担当</text>
+        <text class="ts" x="14" y="342">井上さん</text>
+
+        <rect class="s-box" style="fill:var(--surface)" x="110" y="42" width="320" height="56" rx="5"/>
+        <text class="t" x="270" y="66" text-anchor="middle">毎朝の取り込み</text>
+        <text class="ts" x="270" y="85" text-anchor="middle">検索された言葉・訪問・LINEクリック</text>
+
+        <rect class="s-box" style="fill:var(--surface)" x="110" y="170" width="120" height="60" rx="5"/>
+        <text class="t" x="170" y="196" text-anchor="middle">需要調査</text>
+        <text class="ts" x="170" y="215" text-anchor="middle">調べられている言葉</text>
+        <rect class="s-box" style="fill:var(--surface)" x="250" y="170" width="120" height="60" rx="5"/>
+        <text class="t" x="310" y="196" text-anchor="middle">編集長</text>
+        <text class="ts" x="310" y="215" text-anchor="middle">今週の記事を決める</text>
+        <rect class="s-box" style="fill:var(--surface)" x="390" y="170" width="120" height="60" rx="5"/>
+        <text class="t" x="450" y="196" text-anchor="middle">執筆</text>
+        <text class="ts" x="450" y="215" text-anchor="middle">下書きを書く</text>
+        <rect class="s-box" style="fill:var(--surface)" x="530" y="170" width="120" height="60" rx="5"/>
+        <text class="t" x="590" y="196" text-anchor="middle">検品</text>
+        <text class="ts" x="590" y="215" text-anchor="middle">別の目で確かめる</text>
+        <rect class="s-box" style="fill:var(--surface)" x="750" y="170" width="130" height="60" rx="5"/>
+        <text class="t" x="815" y="196" text-anchor="middle">分析</text>
+        <text class="ts" x="815" y="215" text-anchor="middle">効いたか・直す所</text>
+
+        <rect class="s-hum" x="510" y="310" width="250" height="56" rx="5"/>
+        <text class="t" x="635" y="334" text-anchor="middle">読んで承認（Discord）→ 公開</text>
+        <text class="ts" x="635" y="353" text-anchor="middle">書く作業はなし</text>
+
+        <path class="s-line" d="M150 98 L150 166" marker-end="url(#a2)"/>
+        <path class="s-line" d="M430 70 L850 70 L850 166" marker-end="url(#a2)"/>
+        <path class="s-line" d="M230 200 L246 200" marker-end="url(#a2)"/>
+        <path class="s-line" d="M370 200 L386 200" marker-end="url(#a2)"/>
+        <path class="s-line" d="M510 192 L526 192" marker-end="url(#a2)"/>
+        <path class="s-line" d="M530 210 L514 210" marker-end="url(#a2)"/>
+        <text class="ts" x="520" y="246" text-anchor="middle">不合格は差し戻し</text>
+        <path class="s-line" d="M590 230 L590 306" marker-end="url(#a2)"/>
+        <text class="ts" x="600" y="276">合格した下書きだけ</text>
+        <path class="s-line" d="M760 338 L815 338 L815 234" marker-end="url(#a2)"/>
+        <text class="ts" x="825" y="290">公開後の数字</text>
+        <path class="s-line" d="M780 170 L780 136 L200 136 L200 166" marker-end="url(#a2)"/>
+        <text class="ts" x="490" y="130" text-anchor="middle">分かったことを、翌週のテーマ選びへ戻す</text>
+      </svg>
+    </div>
+    <figcaption>数字を集めるのは機械、考えて書くのはAI、公開を決めるのは井上さん。公開の関所は承認の1か所だけです。ここに出ていない6人目「店情報の番人」は、マップとAIの答えを月1回の別の輪で見ます。</figcaption>
+  </figure>
+
+  <div class="scroll">
+    <table>
+      <thead><tr><th>担当</th><th>仕事</th><th>できること</th><th>今の仕組みとの関係</th></tr></thead>
+      <tbody>
+        <tr><td><strong>編集長</strong><br><code>search-orchestrator</code></td><td>週の流れを回す。今週の記事を決め、過去の記事と重ならないか確かめる</td><td>各担当への依頼と読み取り</td><td>新しく置く</td></tr>
+        <tr><td><strong>需要調査</strong><br><code>search-researcher</code></td><td>検索データ・検索窓の候補・井上さんのメモ（店で聞かれたこと）から「調べる言葉つきのテーマ」を在庫に足す</td><td>読み取り、Web検索、在庫への追加</td><td>Threadsのリサーチ担当を作り替え</td></tr>
+        <tr><td><strong>執筆</strong><br><code>search-writer</code></td><td>最初に答えを書き、井上さんの考えを1つ入れ、最後にメニューページへ案内する</td><td>下書きの保存まで。公開はできない</td><td>今のブログ執筆担当を作り替え</td></tr>
+        <tr><td><strong>検品</strong><br><code>search-checker</code></td><td>言い切り表現・店の事実・数字・重複・「題名の疑問に答えているか」を確かめ、合否を返す。不合格のときは「どの文が、なぜだめか」を記録し、井上さんにも見える形で残す</td><td>読み取りだけ。書き直さない</td><td>新しく置く</td></tr>
+        <tr><td><strong>分析</strong><br><code>search-analyst</code></td><td>月1回。「表示は多いのにクリックが少ない記事」は題名を、「読まれるのにLINEへ進まない記事」は案内を直す案を出す。下がった月は季節・仕組みの変更・中身に分けて見る</td><td>読み取りと、所見の書き込み</td><td>新しく置く（週次のGA4分析担当はそのまま）</td></tr>
+        <tr><td><strong>店情報の番人</strong><br><code>local-keeper</code></td><td>マップの投稿文と口コミ返信の下書き。サイト・マップ・SNSで営業時間などの表記がずれていないか点検。AIに同じ質問をして出た回数を記録</td><td>読み取りと下書き。投稿・返信は井上さん</td><td>今のGBP担当の仕事を広げる</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">監視・修復・自律改善・振り返りの仕組みは今のまま使います。Threadsの自動投稿は止めたままで、再開しません。</p>
+</section>
+
+<section>
+  <h2>この配置にした理由</h2>
+  <div class="cols">
+    <div class="box"><h3>決まった作業はAIにさせない</h3><p>数字の取り込みや集計は、毎回同じ結果になるスクリプトに任せます。AIは判断と文章だけ。費用も減り、間違いも減ります。</p></div>
+    <div class="box"><h3>書く人と確かめる人を分ける</h3><p>自分で書いた文章を自分で点検すると、見逃します。検品は執筆の経緯を知らない別の担当が、読み取りだけの権限で行います。</p></div>
+    <div class="box"><h3>担当ごとに、できることを絞る</h3><p>分析は読むだけ、執筆は下書きまで、公開は井上さんだけ。権限が狭いほど事故が起きません。</p></div>
+    <div class="box"><h3>人数は増やしすぎない</h3><p>担当を分けるほど、受け渡しで情報が落ち、費用も増えます。扱う情報がはっきり違う所だけで分けて6名にしました。</p></div>
+    <div class="box"><h3>受け渡しは記録に残す</h3><p>担当どうしは会話ではなく、在庫・下書き・所見の記録でつなぎます。途中で止まっても再開でき、管理画面にもそのまま出せます。</p></div>
+    <div class="box"><h3>3か月は判断しない</h3><p>記事の例でも伸び始めは3か月目でした。その間は柱を入れ替えず、本数も減らしません。変えるのは個々の記事の題名と案内だけ。</p></div>
+  </div>
+</section>
+
+<section>
+  <h2>追いかける数字は、下に行くほど大事</h2>
+  <div class="ladder">
+    <div class="step s1"><b>知られる</b><span>検索に表示された回数、店名を含まない検索語の数<small>検索データから。増えても来店とは限らない</small></span></div>
+    <div class="step s2"><b>読まれる</b><span>クリック数と、表示のうちクリックされた割合</span></div>
+    <div class="step s3"><b>納得する</b><span>コラムからメニューページ・井上さんの紹介へ進んだ数</span></div>
+    <div class="step key s4"><b>動く</b><span>LINEボタンが押された数（訪問あたりの割合で見る）<small>サイトでいちばん大事な数字。今も毎朝集めています</small></span></div>
+    <div class="step"><b>来店する</b><span>ホットペッパー以外からの新規のお客様の数<small>機械では測れません。来店時に「何で知りましたか」をひとこと聞いて記録するのがいちばん確かです</small></span></div>
+  </div>
+</section>
+
+<section>
+  <h2>進め方</h2>
+  <ol class="phase">
+    <li><strong>土台：今の数字を残す</strong><small>検索データを毎日取り込んで保存する（今は画面で見るだけで、過去と比べられない）。始める前の状態を記録する。</small></li>
+    <li><strong>テーマの在庫を作る</strong><small>4本柱ごとに、実際に調べられている言葉を集める。井上さんには柱の確認だけお願いする。</small></li>
+    <li><strong>担当6名を置き、週4本で回し始める</strong><small>今のThreads発のブログ化の流れを、検索発に切り替える。承認の流れは今のDiscordのまま。</small></li>
+    <li><strong>月1回の見直しを始める</strong><small>題名と案内の直し、店情報の点検、AIの答えの記録。管理画面の「検索」に結果を出す。</small></li>
+    <li><strong>3か月後に、本数とテーマを見直す</strong><small>それまでは変えない。</small></li>
+  </ol>
+</section>
+
+<section>
+  <h2>決まったこと、残っていること</h2>
+  <div class="cols">
+    <div class="box"><span class="tag">決定</span><h3>担当の配置</h3><p>6名の配置でOK（2026-12-04 井上さん）。</p></div>
+    <div class="box"><span class="tag">決定</span><h3>テーマと地域</h3><p>テーマは検索データから決める。薄毛は柱にしない。地域は前橋を基本に広く取る。</p></div>
+    <div class="box"><span class="tag">決定</span><h3>記事は週4本</h3><p>頭皮とヘッドスパ2本、ヒゲ剃りと肌1本、40代からの髪の変化1本。得意分野のヘッドスパを厚くする。</p></div>
+    <div class="box"><span class="tag">決定</span><h3>記事の型（必ず守る）</h3><p>題に、調べる言葉をそのまま入れる。本文は最初に答えを書く。</p></div>
+    <div class="box"><span class="tag">決定</span><h3>検品の結果を見せる</h3><p>不合格になった理由を、井上さんが読める形で毎回残す。</p></div>
+  </div>
+</section>
+
+</div>
+</body>
+</html>

@@ -108,6 +108,19 @@ DBは `0029_threads_pipeline.sql`（`threads_topics` / `threads_trials`）と `0
 `/admin/kpi/threads` の「アカウント全体」カードが推移と気づき（`lib/admin/threads-account.ts` の決まったルール）を出す。1日は日本時間の前日16時〜当日16時。
 管理画面は `/admin/kpi/threads`。点検（自分自身を直すループ）は `scripts/threads/health.py` → `pipeline_issues`、学びは `knowledge`（source=threads）。
 
+## 検索集客（SEO・MEO・LLMO）— 店名を知らない人に検索で見つけてもらう
+
+2026-12-04 に井上さんと決めた作り直し。戦略の図解は `docs/search-strategy.html`、運用は [scripts/search/GUIDE.md](scripts/search/GUIDE.md)。
+コラムのネタ元を「Threadsで反応が良かった話」から「実際に検索されている言葉」に切り替える。週4本（頭皮とヘッドスパ2・ヒゲ剃りと肌1・40代からの髪の変化1）。
+最優先の言葉は「前橋 ヘッドスパ」（井上さんの一番の得意分野）。地域は前橋を基本に、群馬全体と仕事で前橋に来る人まで広く取る。
+- **記事の型（必ず守る）**: 題に調べる言葉をそのまま入れる／本文は最初に答えを書く／読んだ後の行き先を書く前に決める。共通ルールは `.claude/skills/search-rules/SKILL.md`
+- **データ**: `0046_search_pipeline.sql`。Search Console の日次（`search_queries_daily` / `search_pages_daily`）は毎朝 `scripts/search/collect.py`
+  （`site:daily` の中で実行）が貯める。テーマ在庫は `search_topics`、検品の結果は `search_reviews`
+- **担当6名**（`.claude/agents/`）: 編集長 `search-orchestrator`／需要調査 `search-researcher`／執筆 `search-writer`／検品 `search-checker`／
+  分析 `search-analyst`／店情報の番人 `local-keeper`。実行は `/search-run`（定期実行は未登録）。書き込みは `scripts/search/sdb.py` 経由のみ
+- **書く人と確かめる人を分ける**: `sdb.py save` は「検品担当が合格にした原稿と同じもの」しか保存できない。不合格は「どの文が・なぜだめか」を必ず残す
+  （井上さんが読む）。保存は下書きとDiscord承認依頼まで。**自動公開はしない**
+
 ## エラー監視・自動修復（仕組みの外側から見張る）
 
 定期実行の仕組み自体が壊れると、その上で動く点検も一緒に止まる（2026-10-22〜11-09は全タスクの起動方式が壊れて18日間気づけなかった）。
