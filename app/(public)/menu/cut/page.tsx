@@ -1,4 +1,5 @@
 import Link from "next/link";
+import LineCtaLink from "@/components/analytics/LineCtaLink";
 import CtaSection from "@/components/sections/CtaSection";
 import FaqList from "@/components/sections/FaqList";
 import MenuCard from "@/components/sections/MenuCard";
@@ -7,6 +8,7 @@ import Container from "@/components/ui/Container";
 import FadeIn from "@/components/ui/FadeIn";
 import SectionHeading from "@/components/ui/SectionHeading";
 import { getImages, getMenus, getSettings } from "@/lib/cms";
+import { EXPERIENCE_MENU, EXPERIENCE_MENU_ACTIVE } from "@/lib/experience-menu";
 import { MENU_GROUPS } from "@/lib/menu-list";
 import { buildMetadata, faqJsonLd, JsonLd } from "@/lib/seo";
 import type { Faq } from "@/lib/types";
@@ -127,7 +129,7 @@ const WHY: Para[] = [
   "若い頃は、髪型を整えるだけで十分だと感じていたかもしれません。でも、年齢を重ねた男性には、それだけでは足りない部分もあると思うのです。",
   "だからといって、無理に若作りをする必要はありません。大切なのは、年齢を重ねた今の自分に合ったケアをすること。",
   `当店では、カットのみのメニューもご用意していますが、基本的にはヘッドスパやフェイシャルなどを組み合わせたグルーミングコースをおすすめしています。${
-    CUT_PRICE ? `（カットのみは${CUT_PRICE}（税込）、所要時間は約60分です。）` : ""
+    CUT_PRICE ? `（カットのみは${CUT_PRICE}（税込）、所要時間は約60分です。はじめての方は、問診を含め約90分です。）` : ""
   }`,
   "ヘッドスパでは、頭皮を清潔に保ち、年齢を重ねた頭皮をいたわるケアを。フェイシャルでは、顔の肌を丁寧にケアし、清潔感のある身だしなみを整えていきます。",
   "ニオイが気になる方にとっても、頭皮や肌を清潔に保つことは日頃の身だしなみの一つです。もちろん、ヘッドスパやフェイシャルだけですべての年齢変化やニオイに対応できるわけではありません。それでも、髪型だけでなく、頭皮や顔まで目を向けるきっかけになればと思っています。",
@@ -151,8 +153,16 @@ const CUT_FAQS: Faq[] = [
     question: "カットだけでも予約できますか？",
     answer: `はい。${
       CUT_PRICE ? `カットのみは${CUT_PRICE}（税込）、` : ""
-    }所要時間は約60分です。ただし、頭皮や肌のケアも大切にしているため、ヘッドスパなどを組み合わせたコースもおすすめしています。`,
+    }所要時間は約60分です（はじめての方は、問診を含め約90分）。ただし、頭皮や肌のケアも大切にしているため、ヘッドスパなどを組み合わせたコースもおすすめしています。`,
   },
+  ...(EXPERIENCE_MENU_ACTIVE
+    ? [
+        {
+          question: "はじめてでも、気軽に試せるメニューはありますか？",
+          answer: `はい。はじめての方向けに、${EXPERIENCE_MENU.name}（${EXPERIENCE_MENU.price}）をご用意しています。カットとシェービングに、頭のつぼ押し・顔の簡単なマッサージ・鼻毛ワックスから1つお選びいただけます。ヘッドスパやフェイシャルを含む9,900円〜のコースとは別の、お試しのメニューです。`,
+        },
+      ]
+    : []),
   {
     question: "ヘッドスパやフェイシャルを受けたことがないのですが、大丈夫ですか？",
     answer:
@@ -221,6 +231,64 @@ export default async function CutPage() {
         imageAlt={images.owner_cutting?.alt}
       />
 
+      {EXPERIENCE_MENU_ACTIVE && (
+        <section className="bg-paper-dark py-16 md:py-24">
+          <Container>
+            <SectionHeading en="First Time">
+              はじめての方へ｜umbrellaを、気軽に体験できるメニュー。
+            </SectionHeading>
+            <FadeIn>
+              <div className="mx-auto max-w-2xl space-y-5 text-sm leading-loose text-charcoal-light">
+                <p>
+                  多くの方に、umbrellaを気軽に体験してほしい。そんな思いで、はじめての方向けの体験メニューをご用意しています。
+                </p>
+                <div className="rounded-sm border border-brown/30 bg-paper p-6 text-center">
+                  <p className="font-serif-jp text-base text-ink">{EXPERIENCE_MENU.name}</p>
+                  <p className="mt-3 font-serif-jp text-lg text-ink">{EXPERIENCE_MENU.price}</p>
+                  <p className="mt-1 text-xs text-greige">
+                    {EXPERIENCE_MENU.audience}／所要時間：{EXPERIENCE_MENU.duration}
+                  </p>
+                  <p className="mt-5 text-xs tracking-wider text-brown">
+                    次の中から、お好きなものを1つお選びいただけます。
+                  </p>
+                  <ul className="mt-2 space-y-1 text-ink">
+                    {EXPERIENCE_MENU.options.map((o) => (
+                      <li key={o.label}>
+                        ・{o.label}
+                        {o.note ? `（${o.note}）` : ""}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+                <p className="font-serif-jp text-base text-ink">
+                  これは、お試しいただくための体験メニューです。
+                </p>
+                <p>
+                  ヘッドスパやフェイシャルを組み合わせた、9,900円〜のグルーミングコースとは別のものです。ヘッドスパやフェイシャルは含まれません。
+                </p>
+                <p>
+                  まずはカットとシェービングで、お店の雰囲気や、施術の流れを知っていただければと思っています。
+                </p>
+                <div className="pt-2 text-center">
+                  <LineCtaLink
+                    href={settings.line_url}
+                    ctaType="line_inline"
+                    section="experience_menu"
+                    menu="experience"
+                    className="inline-block rounded-sm bg-charcoal px-10 py-4 text-sm tracking-wider text-paper transition-opacity hover:opacity-85"
+                  >
+                    {settings.cta_primary_label}
+                  </LineCtaLink>
+                  <p className="mt-3 text-xs text-greige">
+                    ご予約・ご相談は、LINEから承っています。
+                  </p>
+                </div>
+              </div>
+            </FadeIn>
+          </Container>
+        </section>
+      )}
+
       <section className="py-16 md:py-24">
         <Container>
           <FadeIn>
@@ -286,7 +354,7 @@ export default async function CutPage() {
             <FadeIn>
               {CUT_PRICE && (
                 <p className="mx-auto mb-8 max-w-2xl text-center text-sm leading-loose text-charcoal-light">
-                  カットのみ｜{CUT_PRICE}（税込）　所要時間：約60分
+                  カットのみ｜{CUT_PRICE}（税込）　所要時間：約60分（はじめての方は約90分）
                 </p>
               )}
               <div className="mx-auto grid max-w-4xl gap-6 md:grid-cols-2">
