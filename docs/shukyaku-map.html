@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>新規 月10名の集客マップ</title>
+<style>
+  :root{--bg:#faf8f5;--ink:#2e2c2a;--sub:#6f675e;--line:#d9d2c8;--brown:#6b5545;--soft:#f1ece5;--ok:#2f7d5b;--wip:#b7791f;--todo:#9b3b3b;--card:#fff}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Hiragino Sans","Yu Gothic","Meiryo",sans-serif;line-height:1.75;font-size:14px}
+  .wrap{max-width:1000px;margin:0 auto;padding:32px 20px 72px}
+  h1{font-size:23px;margin:0 0 4px;letter-spacing:.04em}
+  .lead{color:var(--sub);font-size:13px;margin:0 0 24px}
+  h2{font-size:16px;margin:44px 0 6px;padding-left:10px;border-left:3px solid var(--brown);letter-spacing:.04em}
+  h2+p.sub{color:var(--sub);font-size:13px;margin:0 0 14px;padding-left:13px}
+  .row{display:grid;gap:12px}
+  .c4{grid-template-columns:repeat(4,1fr)}.c3{grid-template-columns:repeat(3,1fr)}.c2{grid-template-columns:repeat(2,1fr)}
+  @media(max-width:760px){.c4,.c3,.c2{grid-template-columns:1fr}}
+  .box{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:14px 16px;font-size:13px}
+  .box b.t{display:block;font-size:14px;margin-bottom:4px}
+  .box small,.sm{color:var(--sub);font-size:12px;display:block}
+  .pillar{border-top:3px solid var(--brown)}
+  .num{font-size:26px;font-weight:700;line-height:1.2;font-variant-numeric:tabular-nums}
+  .num span{font-size:13px;font-weight:400;color:var(--sub);margin-left:3px}
+  .answer{background:var(--ink);color:#faf8f5;border-radius:6px;padding:20px 24px}
+  .answer h3{margin:0 0 8px;font-size:16px;letter-spacing:.04em}
+  .answer ol{margin:0;padding-left:20px}
+  .answer li{margin:5px 0}
+  .answer em{font-style:normal;color:#e8c9a0;font-weight:600}
+  .warn{background:#fff7e8;border:1px solid #e6cf9c;border-radius:6px;padding:14px 16px;font-size:13px}
+  .warn b{color:#8a5a0b}
+  .tag{display:inline-block;font-size:11px;padding:1px 8px;border-radius:10px;color:#fff;margin-left:6px;vertical-align:1px;font-weight:400}
+  .ok{background:var(--ok)}.wip{background:var(--wip)}.todo{background:var(--todo)}.gr{background:#8a8279}
+  ul{margin:6px 0 0;padding-left:18px}li{margin:3px 0}
+  table{width:100%;border-collapse:collapse;font-size:13px;background:var(--card);border:1px solid var(--line)}
+  th,td{padding:8px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+  th{background:var(--soft);font-weight:600;white-space:nowrap}
+  td.r,th.r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+  tr.sum td{font-weight:700;background:#fbf9f6}
+  .tw{overflow-x:auto}
+  .note{font-size:12px;color:var(--sub);margin-top:8px}
+
+  /* マップ本体 */
+  .map{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:20px 16px}
+  .stage{display:grid;grid-template-columns:92px 1fr;gap:12px;align-items:stretch}
+  .stage .lab{background:var(--soft);border-radius:6px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;font-weight:700;font-size:13px;padding:8px 4px;color:var(--brown)}
+  .stage .lab small{font-weight:400;color:var(--sub);font-size:11px;margin-top:2px}
+  .down{text-align:center;color:var(--brown);font-size:12px;margin:8px 0 8px 104px;letter-spacing:.05em}
+  .down b{font-size:16px;display:block;line-height:1}
+  .ent{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+  .ent .box{padding:10px 12px}
+  .ent .who{font-size:11px;color:var(--sub);margin-top:4px;border-top:1px dashed var(--line);padding-top:4px}
+  .ent .goal{margin-top:6px;font-weight:700;color:var(--brown);font-size:13px}
+  .main{border:2px solid var(--brown)}
+  @media(max-width:760px){.stage{grid-template-columns:1fr}.down{margin-left:0}.ent{grid-template-columns:1fr 1fr}}
+  .loop{margin-top:10px;border:1px dashed var(--brown);border-radius:6px;padding:10px 14px;font-size:13px;background:#fdfbf8}
+
+  /* 逆算の帯 */
+  .funnel{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:var(--card)}
+  .funnel div{padding:14px 12px;border-right:1px solid var(--line);text-align:center}
+  .funnel div:last-child{border-right:0;background:var(--ink);color:#faf8f5}
+  .funnel div:last-child .num span,.funnel div:last-child small{color:#c9bfb3}
+  .funnel .k{font-size:12px;color:var(--sub)}
+  .funnel div:last-child .k{color:#c9bfb3}
+  @media(max-width:760px){.funnel{grid-template-columns:1fr 1fr}}
+
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+  @media(max-width:760px){.steps{grid-template-columns:1fr}}
+  .steps .box{border-top:3px solid var(--brown)}
+  .steps .ph{font-size:11px;color:var(--brown);font-weight:700;letter-spacing:.08em}
+  .bar{height:8px;border-radius:4px;background:var(--soft);margin-top:6px;overflow:hidden}
+  .bar i{display:block;height:100%;background:var(--brown)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <h1>新規 月10名の集客マップ</h1>
+  <p class="lead">MEN'S GROOMING SPA umbrella ／ ホットペッパー（HPB）をやめた後、どこから・いくらで新規を呼ぶか。作成 2026-12-03（社内用。数字は管理画面の実績から）</p>
+
+  <div class="answer">
+    <h3>先に結論</h3>
+    <ol>
+      <li>月10名は、いまの実績（HPB 平均2.7人＋HPB外 約1人）の<em>およそ3倍</em>。一度に届かせず、<em>3か月後5人 → 6か月後7人 → 12か月後10人</em>の階段で進める。</li>
+      <li>値段で呼ばない。<em>「探している人に確実に見つかる」＋「井上さんという人と、工程の中身で納得してもらう」</em>で呼ぶ。実際に来た理想のお客様（50代の社長）がこの道順だった。</li>
+      <li>柱は <em>Googleマップ</em>（無料・いま一番LINEにつながっている入口）。足りない分を <em>リスティング広告</em>で買い、Meta広告は後から小さく試す。</li>
+      <li>お金は、HPBの掲載料 <em>月35,000円をそのまま広告に回す</em>。10人呼べれば全体の獲得単価は3,500円。広告だけで3,500円を狙うのではなく、<em>無料の入口と合わせた全体</em>で3,500円に収める。</li>
+    </ol>
+  </div>
+
+  <h2>① いまの位置（実績）</h2>
+  <p class="sub">最初に、数字の認識を1つそろえます。</p>
+
+  <div class="warn">
+    <b>「10月のHPBはCPA 3,500円くらい」について：</b>
+    3,500円は<b>予約1件あたり</b>の金額です（掲載料35,000円 ÷ 予約10件。リピートの方を含む）。
+    <b>新規1人あたり</b>で見ると、10月は 35,000円 ÷ 新規4人 ＝ <b>8,750円</b>、直近12か月の平均では <b>約13,100円</b>です。
+    つまり「新規1人 3,500円」は、いまのHPBより<b>かなり厳しい目標</b>です。達成の道は④に書きます。
+  </div>
+
+  <div class="row c4" style="margin-top:12px">
+    <div class="box"><small>HPBの新規（直近12か月の平均）</small><div class="num">2.7<span>人／月</span></div><small>2025-12〜2026-11 の合計32人。月0〜7人で振れる</small></div>
+    <div class="box"><small>HPBの新規1人あたり（同）</small><div class="num">13,100<span>円</span></div><small>掲載料 42万円 ÷ 32人。10月は8,750円、11月は17,500円</small></div>
+    <div class="box"><small>公式サイトの訪問 → LINE</small><div class="num">99<span>訪問</span> → 8<span>件</span></div><small>2026-11。10月は65訪問 → 11件</small></div>
+    <div class="box"><small>Googleマップ（11月）</small><div class="num">21<span>経路案内</span></div><small>サイトへのクリック18件。8〜10月の経路案内は35〜48件</small></div>
+  </div>
+
+  <div class="row c2" style="margin-top:12px">
+    <div class="box"><b class="t">HPBが合っていない根拠</b>
+      <ul>
+        <li>予約した人の年代は30代が中心（多くの月で5〜7割）。狙いたい40〜50代は少ない</li>
+        <li>ページの閲覧は1年で約2倍に増えたのに、新規は増えていない</li>
+        <li>半年後にまた来た新規は18人中3人（少人数なので目安）</li>
+      </ul></div>
+    <div class="box"><b class="t">HPBの外で起きていること</b>
+      <ul>
+        <li>Googleマップから来た人は、サイトでLINEを押す割合が高い（約15〜35%。件数は少ない）</li>
+        <li>ヘッドスパのページは、訪問10件でLINE3件</li>
+        <li>10月に来た50代の社長：「群馬にそういう店はあるか」と検索 → 公式サイト → 井上さんのプロフィールを読んで来店</li>
+      </ul></div>
+  </div>
+  <p class="note">まだ分かっていないこと：HPBの外から来た新規の人数（確認できているのは10月の1人だけ）、LINEを押した人のうち何人が来店したか。ここが測れないと広告の判定ができないので、最初にやることに入れています。</p>
+
+  <h2>② 集客マップ（お客様が来るまでの道順）</h2>
+  <p class="sub">入口は5つ。どこから来ても「公式サイト → 公式LINE」の1本に集める。太枠が主力です。</p>
+
+  <div class="map">
+    <div class="stage">
+      <div class="lab">入口<small>見つけてもらう</small></div>
+      <div class="ent">
+        <div class="box main"><b class="t">Googleマップ<span class="tag ok">主力</span></b>
+          「前橋 メンズ 美容室」「近くの床屋」「夜やってる」
+          <div class="who">店を探している人。いま一番LINEにつながる</div>
+          <div class="goal">目標 月4人／0円</div></div>
+        <div class="box main"><b class="t">リスティング広告<span class="tag wip">試す</span></b>
+          「前橋 ヘッドスパ」「前橋 メンズカット」等で検索した人にだけ出す
+          <div class="who">今すぐ探している人を買い足す</div>
+          <div class="goal">目標 月3人／約2万円</div></div>
+        <div class="box"><b class="t">Google検索（広告なし）</b>
+          メニュー別ページ・井上さんのプロフィール
+          <div class="who">「群馬にもあるか」と調べる、都会の店に慣れた人</div>
+          <div class="goal">目標 月1〜2人／0円</div></div>
+        <div class="box"><b class="t">紹介・口コミ</b>
+          来店した方の一言、Googleの口コミ
+          <div class="who">理想のお客様の知り合いは、同じ層</div>
+          <div class="goal">目標 月1人／0円</div></div>
+        <div class="box"><b class="t">SNS・Meta広告<span class="tag gr">後から</span></b>
+          Instagram・Threads・前橋周辺の男性への広告
+          <div class="who">まだ探していない人。人柄を知ってもらう</div>
+          <div class="goal">目標 月1人／約1万円</div></div>
+      </div>
+    </div>
+
+    <div class="down"><b>▼</b>どの入口からも、公式サイトへ</div>
+
+    <div class="stage">
+      <div class="lab">納得<small>公式サイト</small></div>
+      <div class="row c3">
+        <div class="box"><b class="t">人で納得する</b>井上さんのプロフィール（15年以上ヘッドスパと向き合ってきたこと）<small>社長の来店の決め手になった一言</small></div>
+        <div class="box"><b class="t">中身で納得する</b>来店の流れ（カウンセリングから仕上げまでの工程）<small>他店との比較ではなく、自店の事実で見せる</small></div>
+        <div class="box"><b class="t">入りやすさで納得する</b>男性専用のスペース・夜遅くまで・ヘッドスパだけでも可<small>値段は「カット＋シェービング＋ヘッドスパで9,900円〜」</small></div>
+      </div>
+    </div>
+
+    <div class="down"><b>▼</b>LINEボタン（サイトで一番大事な数字）</div>
+
+    <div class="stage">
+      <div class="lab">予約<small>公式LINE</small></div>
+      <div class="row c2">
+        <div class="box"><b class="t">友だち追加 → 相談・予約</b>最初の返信で「ご希望の日時」と「気になっていること」を聞く<small>一斉配信の空き案内はしない</small></div>
+        <div class="box"><b class="t">ここで1問だけ聞く<span class="tag todo">未着手</span></b>「何を見て知りましたか？」（Googleマップ／検索／広告／紹介／Instagram など）<small>これがないと、どの入口が効いたか分からない</small></div>
+      </div>
+    </div>
+
+    <div class="down"><b>▼</b>初回来店（新規は約2時間・カウンセリング込み）</div>
+
+    <div class="stage">
+      <div class="lab">来店後<small>次につなぐ</small></div>
+      <div class="row c3">
+        <div class="box"><b class="t">次回の予約はLINEで</b>HPB経由の方も、次からは公式LINEへ<small>HPBをやめても連絡が切れないように</small></div>
+        <div class="box"><b class="t">Googleの口コミをお願いする</b>会計のときにQRを見せる<small>HPBの口コミは2年で消える。Googleは残る</small></div>
+        <div class="box"><b class="t">月に一度の習慣へ</b>「月に一度、自分を整える。」<small>上位コースへの誘導はしない</small></div>
+      </div>
+    </div>
+    <div class="loop">↺ 口コミと紹介は、いちばん上の「Googleマップ」「紹介」に戻って、次の新規を呼ぶ。ここが回り始めると、広告費をかけずに人数が増える。</div>
+  </div>
+
+  <h2>③ 月10名からの逆算</h2>
+  <p class="sub">10人に来てもらうには、サイトに何人来ればいいか。</p>
+
+  <div class="funnel">
+    <div><div class="k">狙った人のサイト訪問</div><div class="num">約250<span>件／月</span></div><small>いまは約90〜100件</small></div>
+    <div><div class="k">LINEを押す（10%）</div><div class="num">約25<span>件</span></div><small>いまは8〜11件</small></div>
+    <div><div class="k">来店する（40%）</div><div class="num">10<span>人</span></div><small>この割合は未計測の仮定</small></div>
+    <div><div class="k">目標</div><div class="num">新規10<span>人／月</span></div><small>1日おきに1人より少ないペース</small></div>
+  </div>
+  <p class="note">LINEを押す割合10%は直近の実績（8〜15%）から。来店する割合40%は仮の数字で、②の「1問だけ聞く」を始めると実際の値が分かります。席は埋まり率45%前後で、受け入れの余力はあります（新規は1人約2時間なので、月10人で約20時間）。</p>
+
+  <div class="tw" style="margin-top:14px">
+  <table>
+    <tr><th>入口</th><th class="r">いま（推定）</th><th class="r">12か月後の目標</th><th class="r">月の費用</th><th>増やし方</th></tr>
+    <tr><td>Googleマップ</td><td class="r">1〜2人</td><td class="r">4人</td><td class="r">0円</td><td>写真を増やす・週1回の「最新情報」・口コミを月2件ずつ</td></tr>
+    <tr><td>リスティング広告</td><td class="r">0人</td><td class="r">3人</td><td class="r">約20,000円</td><td>ヘッドスパ・メンズカットの検索に絞って出す（④）</td></tr>
+    <tr><td>Google検索（広告なし）</td><td class="r">0〜1人</td><td class="r">1〜2人</td><td class="r">0円</td><td>いまあるメニュー別ページとプロフィールを育てる。ページは増やさない</td></tr>
+    <tr><td>紹介・口コミ</td><td class="r">不明</td><td class="r">1人</td><td class="r">0円</td><td>特典で釣らず、「ご友人にも」と一言添える</td></tr>
+    <tr><td>SNS・Meta広告</td><td class="r">0〜1人</td><td class="r">1人</td><td class="r">約10,000円</td><td>リスティングの結果が出てから小さく試す</td></tr>
+    <tr class="sum"><td>合計</td><td class="r">約3〜4人<br><span class="sm" style="font-weight:400">HPB 2.7人を含む</span></td><td class="r">10人</td><td class="r">約30,000円</td><td>全体の新規1人あたり 約3,000円（HPBの掲載料35,000円の内側）</td></tr>
+  </table>
+  </div>
+
+  <h2>④ 広告の考え方（3,500円に収まるか）</h2>
+  <p class="sub">広告だけで3,500円は楽ではありません。無料の入口と合わせて見ます。</p>
+
+  <div class="row c2">
+    <div class="box pillar"><b class="t">リスティング広告（Google検索）<span class="tag wip">先に試す</span></b>
+      「前橋 ヘッドスパ」などで<b>いま探している人</b>にだけ出るので、高めの価格でも合いやすい。
+      <ul>
+        <li>地域：前橋・高崎周辺に限定。男性向けの言葉に絞る</li>
+        <li>着地：トップではなく、ヘッドスパのページ・メンズカットのページ</li>
+        <li>夜遅くまで営業していることを広告文に入れる</li>
+      </ul></div>
+    <div class="box pillar"><b class="t">Meta広告（Instagram・Facebook）<span class="tag gr">後から</span></b>
+      <b>まだ探していない人</b>に見せる広告。来店までが遠いので、単価は高くなりやすい。
+      <ul>
+        <li>前橋周辺・35〜54歳の男性に限定</li>
+        <li>見せるのは値段ではなく、井上さんの人柄と来店の流れ</li>
+        <li>月1万円・4週間だけ。結果が出なければやめる</li>
+      </ul></div>
+  </div>
+
+  <div class="tw" style="margin-top:14px">
+  <table>
+    <tr><th>リスティング 月20,000円の試算</th><th class="r">クリック単価</th><th class="r">サイト訪問</th><th class="r">LINE</th><th class="r">新規</th><th class="r">広告の1人あたり</th></tr>
+    <tr><td>うまくいった場合</td><td class="r">120円</td><td class="r">約165件</td><td class="r">20件（12%）</td><td class="r">8人（40%）</td><td class="r">約2,500円</td></tr>
+    <tr><td>ふつうの場合</td><td class="r">160円</td><td class="r">約125件</td><td class="r">12件（10%）</td><td class="r">4〜5人（40%）</td><td class="r">約4,000〜5,000円</td></tr>
+    <tr><td>うまくいかない場合</td><td class="r">250円</td><td class="r">約80件</td><td class="r">5件（6%）</td><td class="r">1〜2人（30%）</td><td class="r">約10,000〜20,000円</td></tr>
+  </table>
+  </div>
+  <p class="note">この表は<b>試算</b>です（クリック単価は前橋の実測ではなく、地方の美容系キーワードの一般的な幅を置いたもの）。実際の値は4週間出してみないと分かりません。また前橋では検索の回数そのものが多くないため、予算を増やしても人数は比例して増えません。</p>
+
+  <div class="row c3" style="margin-top:12px">
+    <div class="box"><b class="t">判定は「全体」で</b>広告で5人（1人6,000円）＋無料の入口で5人 ＝ 全体では1人3,000円。<small>広告単体の上限は7,000円を目安に</small></div>
+    <div class="box"><b class="t">やめる線を先に決める</b>4週間で2万円使って、広告経由の新規が2人未満なら止める。<small>言葉と着地ページを直して、もう1回だけ試す</small></div>
+    <div class="box"><b class="t">比べる相手はHPB</b>HPBは新規1人あたり平均13,100円。<small>広告が1人7,000円でも、HPBの約半分</small></div>
+  </div>
+
+  <h2>⑤ 進め方（HPBをやめる前に、受け皿を先に作る）</h2>
+  <p class="sub">HPBを止めた月に新規がゼロにならないよう、順番を守ります。HPBの更新時期は未確認です（契約を確認して日付を入れてください）。</p>
+
+  <div class="steps">
+    <div class="box"><div class="ph">STEP 1｜今すぐ〜</div><b class="t">測る・移す</b>
+      <ul>
+        <li>来店した新規に「何を見て知りましたか」を聞いて記録</li>
+        <li>HPB経由の方の次回予約を公式LINEへ</li>
+        <li>会計時にGoogle口コミのQR</li>
+        <li>Googleマップの写真追加・週1投稿</li>
+      </ul><small>費用0円。全部ひとりで、接客の流れの中でできる</small></div>
+    <div class="box"><div class="ph">STEP 2｜更新の2か月前</div><b class="t">広告を小さく試す</b>
+      <ul>
+        <li>リスティング 月20,000円を4週間</li>
+        <li>HPBはまだ続けたまま</li>
+        <li>4週間後に④の線で判定</li>
+      </ul><small>この2か月だけ、HPBと広告の両方の費用がかかる</small></div>
+    <div class="box"><div class="ph">STEP 3｜更新のとき</div><b class="t">やめるかを数字で決める</b>
+      <ul>
+        <li>HPBの外の新規が、2か月続けて月3人以上 → 更新しない</li>
+        <li>届かない → 3か月だけ延長してSTEP 2をやり直す</li>
+        <li>InstagramとThreadsのHPBリンクを外す</li>
+      </ul><small>3人＝HPBの平均2.7人を上回る数</small></div>
+    <div class="box"><div class="ph">STEP 4｜やめた後</div><b class="t">35,000円を回す</b>
+      <ul>
+        <li>リスティング 20,000円</li>
+        <li>Meta広告 10,000円（試し）</li>
+        <li>予備 5,000円</li>
+        <li>毎月、入口ごとの人数を見て配分を直す</li>
+      </ul><small>効いた入口に寄せ、効かない入口は止める</small></div>
+  </div>
+
+  <div class="row c3" style="margin-top:14px">
+    <div class="box"><small>3か月後</small><div class="num">5<span>人／月</span></div><div class="bar"><i style="width:50%"></i></div><small>HPB 3人＋マップ・検索 2人</small></div>
+    <div class="box"><small>6か月後</small><div class="num">7<span>人／月</span></div><div class="bar"><i style="width:70%"></i></div><small>マップ 3人＋広告 3人＋検索・紹介 1人</small></div>
+    <div class="box"><small>12か月後</small><div class="num">10<span>人／月</span></div><div class="bar"><i style="width:100%"></i></div><small>③の表の配分</small></div>
+  </div>
+
+  <h2>⑥ 一般的でないサロンだからこその戦い方</h2>
+  <div class="row c3">
+    <div class="box"><b class="t">安さで比べられる場所に並ばない</b>HPBはクーポンの値段で横並びにされる場所。9,900円〜の店は不利になる。<small>値下げ・「今だけ」の訴求はしない</small></div>
+    <div class="box"><b class="t">「探している人」に絞る</b>人数は少なくても、探している人は値段より中身を見る。<small>ヘッドスパ／夜遅く／男性専用／群馬にもあるか</small></div>
+    <div class="box"><b class="t">人と工程で納得してもらう</b>井上さんの経歴と、2時間の中身をそのまま見せる。<small>「趣味はないが、自分への投資なら」という方に届く言葉で</small></div>
+  </div>
+
+  <h2>⑦ 今週やること（3つだけ）</h2>
+  <div class="tw">
+  <table>
+    <tr><th>やること</th><th>かかる時間</th><th>なぜ最初か</th></tr>
+    <tr><td>新規の方に「何を見て知りましたか」を聞き、メモに残す</td><td>1人30秒</td><td>入口ごとの人数が分からないと、HPBをやめる判断も広告の判定もできない</td></tr>
+    <tr><td>Google口コミのQRを用意して、会計時に見せる</td><td>準備15分</td><td>主力のGoogleマップを強くする、いちばん安い方法</td></tr>
+    <tr><td>HPBの契約の更新日と、やめる場合の申し出期限を確認する</td><td>10分</td><td>STEP 2（広告の試し）を始める日が、ここから逆算で決まる</td></tr>
+  </table>
+  </div>
+
+  <p class="note" style="margin-top:28px">出どころ：HPBの数字はサロンレポート（2025-12〜2026-11、掲載料は月35,000円で計算。請求書での確定は未了）。サイトはGA4、GoogleマップはGBPの月次記録。件数が少ないものは傾向として見ています。広告の数字と各入口の「いま」「目標」の人数は見込みで、実績ではありません。この資料の売上・掲載料の数字は公開サイトには載せません。</p>
+</div>
+</body>
+</html>
