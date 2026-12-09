@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Card, Empty } from "@/components/admin/board";
 import ChannelFindings from "@/components/admin/ChannelFindings";
 import { getChannelFindings } from "@/lib/admin/findings";
+import { getSearchRank } from "@/lib/admin/search-rank";
 import { getSearchConsoleData } from "@/lib/admin/searchconsole";
 
 export const dynamic = "force-dynamic";
@@ -21,7 +22,11 @@ export default async function SeoPage({
   const days = PERIODS.some((p) => String(p.days) === params.days)
     ? Number(params.days)
     : 28;
-  const [sc, findings] = await Promise.all([getSearchConsoleData(days), getChannelFindings(["seo"])]);
+  const [sc, findings, rank] = await Promise.all([
+    getSearchConsoleData(days),
+    getChannelFindings(["seo"]),
+    getSearchRank(),
+  ]);
 
   return (
     <div className="space-y-6">
@@ -55,6 +60,55 @@ export default async function SeoPage({
       </div>
 
       {findings.length > 0 && <ChannelFindings findings={findings} />}
+
+      {rank.available && (
+        <Card eyebrow="RANK" title="狙いの検索語の順位（通常の検索・月ごと）">
+          <p className="mb-3 text-[12px] leading-relaxed text-charcoal-light">
+            ホームページ・ブログの通常の検索結果での平均順位です（10位まで＝1ページ目）。
+            地図つきのお店の一覧（Googleマップ側）の順位ではありません。
+            表示回数が少ない語は、順位が大きくぶれます。
+            {rank.lastDay ? `最新データは ${rank.lastDay} までです。` : ""}
+          </p>
+          <div className="overflow-x-auto">
+            <table className="w-full min-w-[560px] text-left text-[12.5px]">
+              <thead>
+                <tr className="border-b border-beige text-[10.5px] uppercase tracking-wide text-greige">
+                  <th className="py-2 pr-3 font-semibold">検索語</th>
+                  {rank.months.map((m) => (
+                    <th key={m} className="py-2 pr-3 font-semibold">
+                      {m}
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {rank.rows.map((row) => (
+                  <tr key={row.query} className="border-b border-beige/60 last:border-b-0">
+                    <td className="py-2.5 pr-3 align-top">{row.query}</td>
+                    {rank.months.map((m) => {
+                      const c = row.byMonth[m];
+                      return (
+                        <td key={m} className="py-2.5 pr-3 align-top tabular-nums">
+                          {c.position === null ? (
+                            <span className="text-greige">—</span>
+                          ) : (
+                            <>
+                              <span className="text-ink">{c.position.toFixed(1)}位</span>
+                              <span className="ml-1 text-[11px] text-greige">
+                                {Math.ceil(c.position / 10)}ページ目・表示{c.impressions}
+                              </span>
+                            </>
+                          )}
+                        </td>
+                      );
+                    })}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </Card>
+      )}
 
       {!sc.available ? (
         <Card eyebrow="STATUS" title="未接続">
