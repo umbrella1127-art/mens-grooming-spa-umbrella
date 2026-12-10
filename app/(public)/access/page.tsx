@@ -6,6 +6,7 @@ import FadeIn from "@/components/ui/FadeIn";
 import SectionHeading from "@/components/ui/SectionHeading";
 import { getImages, getSettings } from "@/lib/cms";
 import { buildMetadata, JsonLd, localBusinessJsonLd } from "@/lib/seo";
+import { isYearEndHoursActive, YEAREND_HOURS } from "@/lib/yearend-hours";
 
 export const revalidate = 3600;
 
@@ -53,6 +54,11 @@ export default async function AccessPage() {
                     営業時間
                   </dt>
                   <dd className="text-charcoal">
+                    {isYearEndHoursActive() && (
+                      <span className="mb-2 block text-brown">
+                        {YEAREND_HOURS.accessLine}
+                      </span>
+                    )}
                     {settings.business_hours_weekday}
                     <br />
                     {settings.business_hours_weekend}
