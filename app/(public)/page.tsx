@@ -6,6 +6,7 @@ import CampaignPriceCard from "@/components/sections/CampaignPriceCard";
 import CtaSection from "@/components/sections/CtaSection";
 import FaqList from "@/components/sections/FaqList";
 import GroomingFlow from "@/components/sections/GroomingFlow";
+import YearEndHoursCard from "@/components/sections/YearEndHoursCard";
 import Container from "@/components/ui/Container";
 import FadeIn from "@/components/ui/FadeIn";
 import SectionHeading from "@/components/ui/SectionHeading";
@@ -18,6 +19,7 @@ import {
   FIRST_GROOMING_NOTE,
 } from "@/lib/first-grooming";
 import { buildMetadata, JsonLd, localBusinessJsonLd } from "@/lib/seo";
+import { isYearEndHoursActive } from "@/lib/yearend-hours";
 
 export const revalidate = 3600;
 
@@ -147,6 +149,9 @@ export default async function TopPage() {
           </FadeIn>
         </Container>
       </section>
+
+      {/* 年末特別営業のお知らせ（期間を過ぎると自動で消える） */}
+      {isYearEndHoursActive() && <YearEndHoursCard />}
 
       {/* ③ 共感 */}
       <section className="py-16 md:py-24">
