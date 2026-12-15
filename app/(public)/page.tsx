@@ -150,7 +150,7 @@ export default async function TopPage() {
         </Container>
       </section>
 
-      {/* 年末特別営業のお知らせ（期間を過ぎると自動で消える） */}
+      {/* 年末年始の営業のお知らせ（期間を過ぎると自動で消える） */}
       {isYearEndHoursActive() && <YearEndHoursCard />}
 
       {/* ③ 共感 */}

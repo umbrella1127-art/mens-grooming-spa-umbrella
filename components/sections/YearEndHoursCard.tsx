@@ -2,7 +2,7 @@ import Link from "next/link";
 import Container from "@/components/ui/Container";
 import { YEAREND_HOURS } from "@/lib/yearend-hours";
 
-/** トップの写真のすぐ下に重ねる年末特別営業のお知らせ。表示可否は呼び出し側で isYearEndHoursActive() を見る。 */
+/** トップの写真のすぐ下に重ねる年末年始の営業のお知らせ。表示可否は呼び出し側で isYearEndHoursActive() を見る。 */
 export default function YearEndHoursCard() {
   const y = YEAREND_HOURS;
   return (
