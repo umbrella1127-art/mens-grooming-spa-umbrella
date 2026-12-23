@@ -18,6 +18,7 @@ import EvidenceChart from "@/components/sections/EvidenceChart";
 import FaqList from "@/components/sections/FaqList";
 import FlowSteps from "@/components/sections/FlowSteps";
 import HeadReflexZones from "@/components/sections/HeadReflexZones";
+import LateHoursNote from "@/components/sections/LateHoursNote";
 import MenuCard from "@/components/sections/MenuCard";
 import PageHero from "@/components/sections/PageHero";
 import RelatedLinkCard from "@/components/sections/RelatedLinkCard";
@@ -45,6 +46,21 @@ const HEAD_SPA_FAQS: Faq[] = [
     question: "髪を切らなくても、ヘッドスパだけ受けられますか？",
     answer:
       "はい、受けられます。カットの予定がない日も大歓迎です。ヘッドスパだけ、フェイシャルと組み合わせてなど、お選びいただけます。",
+  },
+  {
+    question: "ヘッドスパと一緒に、カットもお願いできますか？",
+    answer:
+      "はい、できます。当店は男性専用の理容室なので、カットとシェービングも一緒に受けられます。「月」「浄」のコースは、どちらもカット＋シェービング＋ヘッドスパのセットです。フェイシャルを合わせることもできます。",
+  },
+  {
+    question: "薄毛が気になり始めました。ヘッドスパを受けてもいいですか？",
+    answer:
+      "はい。「そろそろ頭皮のことを考えたい」と来られる方もいらっしゃいます。最初にマイクロスコープで今の頭皮の状態を一緒に確認し、頭皮を清潔に保ち、いたわるケアを行います。髪が生える・増えることをお約束するものではありません。頭皮を集中的にケアしたい方には、育毛メニューのご相談も承っています。",
+  },
+  {
+    question: "仕事帰りの遅い時間でも受けられますか？",
+    answer:
+      "はい。平日は17:00〜23:00で営業しています（完全予約制・不定休）。お仕事が終わってからでもご利用いただけます。空いている時間はLINEでお問い合わせください。",
   },
   {
     question: "美容やヘッドスパの知識がなくても大丈夫ですか？",
@@ -207,8 +223,23 @@ export default async function HeadSpaPage() {
 
       <section className="py-16 md:py-24">
         <Container>
-          <SectionHeading en="Menu">2つのヘッドスパ</SectionHeading>
+          <SectionHeading en="Menu">
+            ヘッドスパは、カットと一緒に受けられます
+          </SectionHeading>
           <FadeIn>
+            <p className="mx-auto mb-10 max-w-2xl text-center text-sm leading-loose text-charcoal-light">
+              ヘッドスパのお店を探していて、
+              <br className="sm:hidden" />
+              「ここはカットも一緒にできるんだ」と
+              <br className="sm:hidden" />
+              来てくださる方もいらっしゃいます。
+              <br />
+              「月」「浄」は、どちらも
+              <br className="sm:hidden" />
+              カットとシェービングが付いたコースです。
+              <br />
+              髪を切る日に、頭皮まで一度に整えられます。
+            </p>
             <CertificateBadge
               imageUrl="/images/certificate-headspa.png"
               imageAlt="ヘッドスパニスト養成講座 修了証"
@@ -224,6 +255,16 @@ export default async function HeadSpaPage() {
             <p className="mx-auto mt-8 max-w-2xl text-center text-sm leading-loose text-charcoal-light">
               「とにかく疲れている」「寝ても疲れが取れた感じがしない」という方には、
               月1回しっかりリセットできる50分の「浄」をおすすめしています。
+            </p>
+            <p className="mx-auto mt-4 max-w-2xl text-center text-sm leading-loose text-charcoal-light">
+              フェイシャルも合わせて、身だしなみをまとめて整えたい方は{" "}
+              <Link
+                href="/menu/first-grooming"
+                className="text-brown underline underline-offset-4"
+              >
+                初回グルーミングコース
+              </Link>{" "}
+              をご覧ください。
             </p>
           </FadeIn>
         </Container>
@@ -251,7 +292,12 @@ export default async function HeadSpaPage() {
         </section>
       )}
 
-      <section className="py-16 md:py-24">
+      <LateHoursNote
+        settings={settings}
+        lead="平日は夜まで営業しています。仕事帰りに、頭をゆるめてからお帰りください。"
+      />
+
+      <section className="pb-16 md:pb-24">
         <Container>
           <RelatedLinkCard
             href="/gift"

@@ -2,6 +2,7 @@ import Link from "next/link";
 import LineCtaLink from "@/components/analytics/LineCtaLink";
 import CtaSection from "@/components/sections/CtaSection";
 import FaqList from "@/components/sections/FaqList";
+import LateHoursNote from "@/components/sections/LateHoursNote";
 import MenuCard from "@/components/sections/MenuCard";
 import PageHero from "@/components/sections/PageHero";
 import Container from "@/components/ui/Container";
@@ -19,7 +20,7 @@ export async function generateMetadata() {
   return buildMetadata({
     title: "前橋のメンズカット｜30代後半・40代からの身だしなみ",
     description:
-      "前橋市小相木町の男性専用理容室。骨格やくせ毛に合わせたメンズカットと、フルフラットシャンプー、肩のマッサージ。ヘッドスパやフェイシャルで、大人の男性の身だしなみをサポートします。",
+      "前橋市小相木町の男性専用理容室。骨格やくせ毛に合わせたメンズカットと、フルフラットシャンプー、肩のマッサージ。平日は23時まで営業、高崎方面からもお越しいただけます。",
     path: "/menu/cut",
   });
 }
@@ -148,6 +149,21 @@ const CUT_FAQS: Faq[] = [
     question: "30代後半・40代・50代でも似合う髪型にしてもらえますか？",
     answer:
       "はい。当店では、30代半ば以降の男性に向けて、今の自分に似合う髪型を大切にしています。無理に若く見せるのではなく、自然な格好よさを考えてカットします。",
+  },
+  {
+    question: "仕事帰りの遅い時間でも、カットの予約はできますか？",
+    answer:
+      "はい。平日は17:00〜23:00で営業しています（完全予約制・不定休）。お仕事が終わってからでもご利用いただけます。空いている時間はLINEでお問い合わせください。",
+  },
+  {
+    question: "高崎からでも通えますか？",
+    answer:
+      "はい。お店は前橋市小相木町にあり、前橋市内のほか、高崎・伊勢崎方面からもお越しいただけます。無料の駐車場がありますので、お車でのご来店が便利です。",
+  },
+  {
+    question: "久しぶりに床屋へ行こうと思っています。昔の床屋とは違いますか？",
+    answer:
+      "「床屋は少し古くさい」と思われていた時期もありました。今の床屋は、男性の身だしなみを整える場所へと変わってきています。当店にも「久しぶりに床屋へ行ってみよう」と来られて、そのまま通ってくださる方が多くいらっしゃいます。そのうえで当店は、よくある床屋とは少し違います。カットとシェービングに加えて、ヘッドスパやフェイシャルまで一度に整えられる、男性専用の理容室です。",
   },
   {
     question: "カットだけでも予約できますか？",
@@ -299,6 +315,12 @@ export default async function CutPage() {
           </FadeIn>
         </Container>
       </section>
+
+      <LateHoursNote
+        settings={settings}
+        className="pt-0 md:pt-0"
+        lead="「久しぶりに床屋へ行ってみよう」という方が増えています。仕事が終わってから、ゆっくりお越しください。"
+      />
 
       {STORIES.map((s, i) => (
         <section

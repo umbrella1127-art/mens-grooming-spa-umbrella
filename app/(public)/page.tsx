@@ -6,6 +6,7 @@ import CampaignPriceCard from "@/components/sections/CampaignPriceCard";
 import CtaSection from "@/components/sections/CtaSection";
 import FaqList from "@/components/sections/FaqList";
 import GroomingFlow from "@/components/sections/GroomingFlow";
+import LateHoursNote from "@/components/sections/LateHoursNote";
 import YearEndHoursCard from "@/components/sections/YearEndHoursCard";
 import Container from "@/components/ui/Container";
 import FadeIn from "@/components/ui/FadeIn";
@@ -27,7 +28,7 @@ export async function generateMetadata() {
   return buildMetadata({
     title: "前橋のメンズカット・シェービング・ヘッドスパ",
     description:
-      "前橋の男性専用の理容室。メンズカット・シェービング・ヘッドスパ・フェイシャルまで、美容に詳しくなくても相談できます。月に一度、自分を整える。",
+      "前橋の男性専用の理容室。メンズカット・シェービング・ヘッドスパ・フェイシャルまで、美容に詳しくなくても相談できます。平日は夜23時まで。月に一度、自分を整える。",
     path: "/",
   });
 }
@@ -282,6 +283,9 @@ export default async function TopPage() {
           </FadeIn>
         </Container>
       </section>
+
+      {/* 平日は夜まで営業（「夜遅くまでやっている床屋」で探して来る方へ） */}
+      <LateHoursNote settings={settings} />
 
       {/* ⑤ ヘッドスパ */}
       <section className="py-16 md:py-24">
