@@ -14,7 +14,7 @@ export async function generateMetadata() {
   return buildMetadata({
     title: "アクセス・営業時間",
     description:
-      "群馬県前橋市小相木町388-1。無料駐車場19台完備でお車でのご来店が便利です。平日17:00〜23:00、土日祝10:00〜19:00（不定休）。完全予約制の男性専用サロン。",
+      "群馬県前橋市小相木町388-1。無料駐車場19台完備で、高崎・伊勢崎方面からもお車でお越しいただけます。平日17:00〜23:00、土日祝10:00〜19:00（不定休）。完全予約制の男性専用サロン。",
     path: "/access",
   });
 }
@@ -77,7 +77,7 @@ export default async function AccessPage() {
               <p className="mt-6 text-xs leading-loose text-greige">
                 {settings.hours_note}
               </p>
-              <p className="mt-2 text-xs leading-loose text-greige">
+              <p className="mt-2 text-sm leading-loose text-charcoal">
                 {settings.access_note}
               </p>
             </FadeIn>

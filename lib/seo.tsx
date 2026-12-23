@@ -69,6 +69,7 @@ export function localBusinessJsonLd(settings: Settings) {
         closes: "19:00",
       },
     ],
+    areaServed: ["前橋市", "高崎市", "伊勢崎市"],
     priceRange: "¥¥",
     sameAs: settings.line_url ? [settings.line_url] : [],
   };
