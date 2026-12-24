@@ -14,8 +14,11 @@ export default function LineCtaLink({
   menu,
   position,
   className = "",
+  newTab = true,
   children,
 }: {
+  /** false にすると同じ画面のままLINEへ移る（LINEの中で開く入力画面用） */
+  newTab?: boolean;
   href: string;
   ctaType: CtaType;
   section?: string;
@@ -29,8 +32,8 @@ export default function LineCtaLink({
   return (
     <a
       href={href}
-      target="_blank"
-      rel="noopener noreferrer"
+      target={newTab ? "_blank" : undefined}
+      rel={newTab ? "noopener noreferrer" : undefined}
       className={className}
       onClick={() =>
         trackEvent("line_click", {

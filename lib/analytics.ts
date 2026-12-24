@@ -8,7 +8,8 @@ export type CtaType =
   | "line_hero"
   | "line_header"
   | "line_footer"
-  | "line_campaign";
+  | "line_campaign"
+  | "line_reserve_form";
 
 export interface EventParams {
   page?: string;
