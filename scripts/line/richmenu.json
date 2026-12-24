@@ -1,0 +1,14 @@
+{
+  "size": {"width": 2500, "height": 1686},
+  "selected": true,
+  "name": "mens_umbrella_menu_draft",
+  "chatBarText": "メニュー",
+  "areas": [
+    {"bounds": {"x": 0,    "y": 0,   "width": 833, "height": 843}, "action": {"type": "uri", "label": "LINEでご予約・ご相談", "uri": "https://mensspa.umbrella1127.com/line/reserve"}},
+    {"bounds": {"x": 833,  "y": 0,   "width": 834, "height": 843}, "action": {"type": "uri", "label": "はじめての方へ", "uri": "https://mensspa.umbrella1127.com/first-visit?utm_source=line&utm_medium=social&utm_campaign=menu"}},
+    {"bounds": {"x": 1667, "y": 0,   "width": 833, "height": 843}, "action": {"type": "uri", "label": "メニュー・料金", "uri": "https://mensspa.umbrella1127.com/menu?utm_source=line&utm_medium=social&utm_campaign=menu"}},
+    {"bounds": {"x": 0,    "y": 843, "width": 833, "height": 843}, "action": {"type": "uri", "label": "ヘッドスパ", "uri": "https://mensspa.umbrella1127.com/menu/head-spa?utm_source=line&utm_medium=social&utm_campaign=menu"}},
+    {"bounds": {"x": 833,  "y": 843, "width": 834, "height": 843}, "action": {"type": "uri", "label": "フェイシャル", "uri": "https://mensspa.umbrella1127.com/menu/facial?utm_source=line&utm_medium=social&utm_campaign=menu"}},
+    {"bounds": {"x": 1667, "y": 843, "width": 833, "height": 843}, "action": {"type": "uri", "label": "時間外のご相談", "uri": "https://mensspa.umbrella1127.com/line/after-hours"}}
+  ]
+}
