@@ -12,7 +12,7 @@ export const fallbackSettings: Settings = {
   cta_primary_label: "LINEで相談・予約",
   cta_sub_label: "予約前のご相談だけでも大丈夫です。",
   line_url: "https://lin.ee/PLACEHOLDER",
-  business_hours_weekday: "平日 17:00〜23:00",
+  business_hours_weekday: "平日 13:00〜23:00",
   business_hours_weekend: "土・日・祝 10:00〜19:00",
   closed_days: "不定休",
   hours_note: "時間外をご希望の場合はLINEでご相談ください。",

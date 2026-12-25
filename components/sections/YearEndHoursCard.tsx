@@ -2,13 +2,13 @@ import Link from "next/link";
 import Container from "@/components/ui/Container";
 import { YEAREND_HOURS } from "@/lib/yearend-hours";
 
-/** トップの写真のすぐ下に重ねる年末年始の営業のお知らせ。表示可否は呼び出し側で isYearEndHoursActive() を見る。 */
+/** トップの写真の下に出す年末年始の営業のお知らせ。表示可否は呼び出し側で isYearEndHoursActive() を見る。 */
 export default function YearEndHoursCard() {
   const y = YEAREND_HOURS;
   return (
     <section id="year-end-hours" className="relative z-10">
       <Container>
-        <div className="mx-auto -mt-10 max-w-2xl border-t-4 border-brown bg-paper px-6 py-6 shadow-lg md:-mt-14 md:px-10 md:py-8">
+        <div className="mx-auto mt-8 max-w-2xl border-t-4 border-brown bg-paper px-6 py-6 shadow-lg md:px-10 md:py-8">
           <p className="mb-1 text-[11px] tracking-[0.25em] text-brown">{y.en}</p>
           <h2 className="mb-2 whitespace-pre-line font-serif-jp text-xl text-ink md:text-2xl">
             {y.heading}

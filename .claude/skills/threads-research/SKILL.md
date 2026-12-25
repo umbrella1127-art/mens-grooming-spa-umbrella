@@ -53,7 +53,7 @@ user-invocable: false
 | `title` | Threadsで試す切り口。10〜30字。作り込まない |
 | `age_band` | p40・p47=`40s`、p53=`50s`（30代は少数だけ `30s`） |
 | `angle` | 共感の入口。断定・煽りを入れない |
-| `material_text` | **サロンの確認済み事実だけ**（`lib/fallback-data.ts` / `supabase/seed.sql` で確認）。営業時間 火・金 17:00〜23:00 は使ってよい |
+| `material_text` | **サロンの確認済み事実だけ**（`lib/fallback-data.ts` / `supabase/seed.sql` で確認）。営業時間 平日 13:00〜23:00 は使ってよい |
 | `research_notes` | `{"persona":"p47","pillar":"疲労・休息","queries":[...],"urls":[...]}` |
 
 既存の `pain_keyword`（closed も含む）と意味が被るものは作らない。

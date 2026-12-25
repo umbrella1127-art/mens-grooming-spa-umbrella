@@ -151,6 +151,21 @@ export default async function TopPage() {
         </Container>
       </section>
 
+      {/* 営業時間拡大のお知らせ（2026-12-25 井上さん） */}
+      <section className="border-b border-beige bg-paper-dark py-4 text-center">
+        <Container>
+          <p className="text-sm text-brown">
+            ご好評いただき、営業時間を拡大しました。
+          </p>
+          <p className="mt-1 font-serif-jp text-base text-ink">
+            {settings.business_hours_weekday}
+          </p>
+          <p className="text-xs text-charcoal-light">
+            {settings.business_hours_weekend}
+          </p>
+        </Container>
+      </section>
+
       {/* 年末年始の営業のお知らせ（期間を過ぎると自動で消える） */}
       {isYearEndHoursActive() && <YearEndHoursCard />}
 
