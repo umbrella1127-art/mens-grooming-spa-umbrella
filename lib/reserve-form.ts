@@ -39,6 +39,7 @@ const NIGHT: Band = { label: "夜", hours: "19〜23時" };
 const WEEKDAY_BANDS = [AFTERNOON, EVENING, NIGHT]; // 13〜23時
 const HOLIDAY_BANDS = [MORNING, AFTERNOON, EVENING]; // 10〜19時
 const LONG_BANDS = [MORNING, AFTERNOON, EVENING, NIGHT]; // 10〜23時（年末）
+const NYE_BANDS = [MORNING, AFTERNOON, { label: "夕方", hours: "16〜20時" }]; // 12/31
 
 /** 祝日（振替休日を含む）。年が変わる前に翌年分を足す。 */
 const HOLIDAYS = new Set([
@@ -53,7 +54,7 @@ const SPECIAL_DAYS: Record<string, Band[]> = {
   "2026-12-28": LONG_BANDS,
   "2026-12-29": LONG_BANDS,
   "2026-12-30": LONG_BANDS,
-  "2026-12-31": LONG_BANDS,
+  "2026-12-31": NYE_BANDS,
   "2026-12-26": LONG_BANDS,
   "2026-12-27": LONG_BANDS,
   "2027-01-01": HOLIDAY_BANDS,
