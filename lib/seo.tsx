@@ -59,7 +59,7 @@ export function localBusinessJsonLd(settings: Settings) {
       {
         "@type": "OpeningHoursSpecification",
         dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
-        opens: "17:00",
+        opens: "13:00",
         closes: "23:00",
       },
       {

@@ -31,6 +31,9 @@ export default function LateHoursNote({
               <br className="sm:hidden" />
               間に合います。
             </h2>
+            <p className="mb-2 text-sm text-brown">
+              ご好評いただき、営業時間を拡大しました。
+            </p>
             <p className="font-serif-jp text-lg text-ink md:text-xl">
               {settings.business_hours_weekday}
             </p>
