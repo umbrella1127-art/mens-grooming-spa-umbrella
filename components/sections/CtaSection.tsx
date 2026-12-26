@@ -21,7 +21,7 @@ export default function CtaSection({
     <section className="bg-charcoal py-16 text-paper md:py-20">
       <Container className="text-center">
         <FadeIn>
-          <h2 className="mb-4 whitespace-pre-line text-xl md:text-2xl">
+          <h2 className="mb-4 whitespace-pre-line text-2xl md:text-3xl">
             {heading}
           </h2>
           <p className="mx-auto mb-8 max-w-xl whitespace-pre-line text-sm text-beige">
@@ -32,11 +32,11 @@ export default function CtaSection({
             ctaType="line_inline"
             section={section}
             menu={menu}
-            className="inline-block rounded-sm bg-paper px-10 py-4 text-sm tracking-wider text-ink transition-opacity hover:opacity-85"
+            className="inline-block w-full max-w-sm rounded-md bg-line-green py-4 text-lg font-bold text-white transition-opacity hover:opacity-85"
           >
             {settings.cta_primary_label}
           </LineCtaLink>
-          <p className="mt-4 text-xs text-greige">{settings.cta_sub_label}</p>
+          <p className="mt-4 text-xs text-beige">{settings.cta_sub_label}</p>
         </FadeIn>
       </Container>
     </section>

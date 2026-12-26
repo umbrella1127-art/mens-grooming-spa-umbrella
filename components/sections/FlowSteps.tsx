@@ -13,11 +13,11 @@ export default function FlowSteps({
         return (
           <li key={step.title} className="relative flex gap-5 pb-8 last:pb-0">
             <div className="flex flex-col items-center">
-              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-brown text-brown">
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-accent text-white">
                 {Icon ? (
                   <Icon className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
                 ) : (
-                  <span className="font-serif-jp text-sm">{i + 1}</span>
+                  <span className="font-bold">{i + 1}</span>
                 )}
               </span>
               {i < steps.length - 1 && (
@@ -25,7 +25,7 @@ export default function FlowSteps({
               )}
             </div>
             <div className="pt-1">
-              <p className="font-serif-jp text-base text-ink">{step.title}</p>
+              <p className="font-bold leading-relaxed text-ink">{step.title}</p>
               {step.body && (
                 <p className="mt-1 text-sm text-charcoal-light">{step.body}</p>
               )}

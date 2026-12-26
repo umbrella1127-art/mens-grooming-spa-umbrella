@@ -5,6 +5,7 @@ import FadeIn from "@/components/ui/FadeIn";
 import SectionHeading from "@/components/ui/SectionHeading";
 import { getImages, getSettings } from "@/lib/cms";
 import { buildMetadata } from "@/lib/seo";
+import { Mark } from "@/components/ui/Emphasis";
 
 export const revalidate = 3600;
 
@@ -50,8 +51,8 @@ export default async function GiftPage() {
                 お世話になった大切な方へ。
               </p>
               <p>
-                ヘッドスパ＋シェービング＋フェイシャルを組み合わせた、
-                男性のためのご褒美時間をそのまま贈れます。
+                <Mark>ヘッドスパ＋シェービング＋フェイシャル</Mark>
+                を組み合わせた、男性のためのご褒美時間をそのまま贈れます。
               </p>
               <p>
                 温かなタオルに包まれ、頭から顔までゆっくり整える。
@@ -60,7 +61,7 @@ export default async function GiftPage() {
               </p>
               <p>ギフトの内容は、ご希望に合わせてご相談いただけます。</p>
             </div>
-            <p className="mt-8 text-center text-xs text-greige">
+            <p className="mt-8 text-center text-sm text-charcoal-light">
               贈る相手やご予算、目的などをLINEでお送りください。
               <br />
               ご希望を伺いながら、贈り方をご案内します。

@@ -7,6 +7,7 @@ import FadeIn from "@/components/ui/FadeIn";
 import SectionHeading from "@/components/ui/SectionHeading";
 import { getImages, getSettings } from "@/lib/cms";
 import { buildMetadata } from "@/lib/seo";
+import { Mark } from "@/components/ui/Emphasis";
 
 export const revalidate = 3600;
 
@@ -62,7 +63,7 @@ export default async function InnerBeautyPage() {
               </p>
               <p>
                 人は年齢を重ねます。だからこそ、外側の美容と内側からのケアの両方が大切だと考えています。
-                この体験があるから、机上の知識ではない相談ができます。
+                <Mark>この体験があるから、机上の知識ではない相談ができます。</Mark>
               </p>
               <p>
                 <Link href="/about" className="border-b border-brown pb-0.5 text-brown">
@@ -81,7 +82,7 @@ export default async function InnerBeautyPage() {
             <div className="grid gap-5 md:grid-cols-3">
               {CONSULT_ITEMS.map((item) => (
                 <div key={item.title} className="rounded-sm border border-beige bg-paper p-6">
-                  <p className="mb-2 font-serif-jp text-base text-ink">
+                  <p className="mb-2 text-lg font-bold text-ink">
                     {item.title}
                   </p>
                   <p className="text-sm leading-loose text-charcoal-light">
@@ -102,7 +103,7 @@ export default async function InnerBeautyPage() {
                   />
                 </div>
               )}
-              <p className="text-xs leading-loose text-greige sm:col-span-3">
+              <p className="text-sm leading-loose text-charcoal-light sm:col-span-3">
                 ご希望の方にはエステプロラボ社の商品もご案内していますが、販売が目的ではありません。
                 まずは相談から。合わないと感じたら断っていただいて大丈夫です。
               </p>

@@ -7,6 +7,8 @@ import SectionHeading from "@/components/ui/SectionHeading";
 import { getImages, getSettings } from "@/lib/cms";
 import { buildMetadata, JsonLd, localBusinessJsonLd } from "@/lib/seo";
 import { isYearEndHoursActive, YEAREND_HOURS } from "@/lib/yearend-hours";
+import PageFacts from "@/components/sections/PageFacts";
+import { weekdayCloseHour } from "@/lib/business-hours";
 
 export const revalidate = 3600;
 
@@ -21,6 +23,7 @@ export async function generateMetadata() {
 
 export default async function AccessPage() {
   const [settings, images] = await Promise.all([getSettings(), getImages()]);
+  const closeHour = weekdayCloseHour(settings.business_hours_weekday);
 
   return (
     <>
@@ -33,6 +36,17 @@ export default async function AccessPage() {
         imageAlt={images.access_entrance?.alt}
       />
 
+      <PageFacts
+        settings={settings}
+        section="access_top"
+        items={[
+          ...(closeHour ? [{ value: closeHour, unit: "時まで", label: "平日は夜も" }] : []),
+          { value: "19", unit: "台", label: "無料駐車場" },
+          { value: "予約制", label: "空きはLINEで確認" },
+        ]}
+        note={`${settings.business_hours_weekday}／${settings.business_hours_weekend}（${settings.closed_days}）`}
+      />
+
       <section className="py-16 md:py-24">
         <Container>
           <div className="grid gap-10 md:grid-cols-2">
@@ -40,17 +54,17 @@ export default async function AccessPage() {
               <SectionHeading en="Information" align="left">
                 店舗情報
               </SectionHeading>
-              <dl className="space-y-5 text-sm">
+              <dl className="space-y-5 text-base">
                 <div>
-                  <dt className="mb-1 text-xs tracking-wider text-brown">店名</dt>
+                  <dt className="mb-1 text-sm font-bold text-accent">店名</dt>
                   <dd className="text-charcoal">{settings.shop_name}</dd>
                 </div>
                 <div>
-                  <dt className="mb-1 text-xs tracking-wider text-brown">住所</dt>
+                  <dt className="mb-1 text-sm font-bold text-accent">住所</dt>
                   <dd className="text-charcoal">{settings.address}</dd>
                 </div>
                 <div>
-                  <dt className="mb-1 text-xs tracking-wider text-brown">
+                  <dt className="mb-1 text-sm font-bold text-accent">
                     営業時間
                   </dt>
                   <dd className="text-charcoal">
@@ -71,13 +85,13 @@ export default async function AccessPage() {
                   </dd>
                 </div>
                 <div>
-                  <dt className="mb-1 text-xs tracking-wider text-brown">
+                  <dt className="mb-1 text-sm font-bold text-accent">
                     駐車場
                   </dt>
                   <dd className="text-charcoal">{settings.parking}</dd>
                 </div>
               </dl>
-              <p className="mt-6 text-xs leading-loose text-greige">
+              <p className="mt-6 text-xs leading-loose text-charcoal-light">
                 {settings.hours_note}
               </p>
               <p className="mt-2 text-sm leading-loose text-charcoal">
@@ -96,7 +110,7 @@ export default async function AccessPage() {
                   />
                 </div>
               ) : null}
-              <p className="mt-3 text-center text-xs text-greige">
+              <p className="mt-3 text-center text-xs text-charcoal-light">
                 この看板が目印です。
               </p>
             </FadeIn>
@@ -116,6 +130,16 @@ export default async function AccessPage() {
                 referrerPolicy="no-referrer-when-downgrade"
               />
             </div>
+            <p className="mt-6 text-center">
+              <a
+                href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(settings.address + " umbrella")}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-block w-full max-w-sm rounded-md border-2 border-accent bg-white py-3.5 text-center font-bold text-accent transition-opacity hover:opacity-70"
+              >
+                地図アプリで開く ›
+              </a>
+            </p>
           </FadeIn>
         </Container>
       </section>

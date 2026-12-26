@@ -8,6 +8,10 @@ import FadeIn from "@/components/ui/FadeIn";
 import SectionHeading from "@/components/ui/SectionHeading";
 import { getImages, getMenusByCategory, getSettings } from "@/lib/cms";
 import { buildMetadata } from "@/lib/seo";
+import PageFacts from "@/components/sections/PageFacts";
+import CheckList, { type CheckItem } from "@/components/ui/CheckList";
+import { Mark } from "@/components/ui/Emphasis";
+import { heavy } from "@/lib/heavy-font";
 
 export const revalidate = 3600;
 
@@ -20,11 +24,11 @@ export async function generateMetadata() {
   });
 }
 
-const CONCERNS = [
-  "毛穴が気になる",
-  "ニキビのあとが残っている",
-  "年齢とともに肌質が変わってきた",
-  "テカリ・脂っぽさが気になる",
+const CONCERNS: CheckItem[] = [
+  { key: "毛穴", after: "が気になる" },
+  { key: "ニキビのあと", after: "が残っている" },
+  { before: "年齢とともに、", key: "肌質が変わってきた" },
+  { key: "テカリ・脂っぽさ", after: "が気になる" },
 ];
 
 const CARE_ITEMS = [
@@ -35,13 +39,13 @@ const CARE_ITEMS = [
   { title: "美容液・パック", body: "ヒト幹細胞培養液・美容原液で仕上げ。" },
 ];
 
-const HERBPEEL_CONCERNS = [
-  "額や鼻まわりのテカリが気になる",
-  "毛穴の黒ずみや皮脂汚れが目立つ",
-  "肌がざらつき、ごわついている",
-  "顔色がくすみ、疲れて見える",
-  "脂っぽいのに、洗顔後はつっぱる",
-  "肌を整えたいけれど、何をすればよいか分からない",
+const HERBPEEL_CONCERNS: CheckItem[] = [
+  { before: "額や鼻まわりの", key: "テカリ", after: "が気になる" },
+  { key: "毛穴の黒ずみ", after: "や皮脂汚れが目立つ" },
+  { before: "肌が", key: "ざらつき、ごわついている" },
+  { before: "顔色がくすみ、", key: "疲れて見える" },
+  { before: "脂っぽいのに、", key: "洗顔後はつっぱる" },
+  { before: "肌を整えたいけれど、", key: "何をすればよいか分からない" },
 ];
 
 const HERBPEEL_BENEFITS = [
@@ -66,6 +70,9 @@ const HERBPEEL_BENEFITS = [
     body: "角質ケア後の肌にうるおいを与え、すこやかに保ちます。",
   },
 ];
+
+/** 2か所で見せるので、ここだけに書く */
+const HERBPEEL_PRICE = "¥8,800";
 
 const HERBPEEL_PHOTOS = [
   {
@@ -104,21 +111,23 @@ export default async function FacialPage() {
         imageAlt={images.facial_hero?.alt}
       />
 
+      <PageFacts
+        settings={settings}
+        section="facial_top"
+        menu="facial"
+        items={[
+          { value: HERBPEEL_PRICE, label: "ハーブピーリング（税込）" },
+          { value: "肌測定", label: "水分・油分を数値で" },
+          { value: "男性専用", label: "初めてでも大丈夫" },
+        ]}
+        message={"男性も、肌をプロに任せていい。"}
+      />
+
       <section className="py-16 md:py-24">
         <Container>
           <SectionHeading en="Concerns">こんな肌の変化に</SectionHeading>
           <FadeIn>
-            <ul className="mx-auto grid max-w-2xl gap-3 sm:grid-cols-2">
-              {CONCERNS.map((c) => (
-                <li
-                  key={c}
-                  className="flex items-start gap-3 rounded-sm bg-paper-dark px-5 py-4 text-sm"
-                >
-                  <span className="mt-0.5 text-brown">✓</span>
-                  {c}
-                </li>
-              ))}
-            </ul>
+            <CheckList items={CONCERNS} />
           </FadeIn>
         </Container>
       </section>
@@ -126,10 +135,10 @@ export default async function FacialPage() {
       <section className="bg-ink py-14 text-center md:py-20">
         <Container>
           <FadeIn>
-            <p className="mx-auto max-w-xl text-lg leading-relaxed text-paper">
+            <p className="mx-auto max-w-xl leading-relaxed text-beige">
               1回で劇的に変わるものではありません。
               <br />
-              月に一度、肌を整える習慣に。
+              <span className="text-xl font-bold text-marker">月に一度、肌を整える習慣に。</span>
             </p>
           </FadeIn>
         </Container>
@@ -139,21 +148,19 @@ export default async function FacialPage() {
         <Container>
           <SectionHeading en="Care">フェイシャルの内容</SectionHeading>
           <FadeIn>
-            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
-              {CARE_ITEMS.map((item) => (
-                <div
-                  key={item.title}
-                  className="rounded-sm border border-beige bg-paper-dark p-5"
-                >
-                  <p className="mb-1 font-serif-jp text-sm text-ink">
-                    {item.title}
-                  </p>
-                  <p className="text-xs leading-relaxed text-charcoal-light">
-                    {item.body}
-                  </p>
-                </div>
+            <ol className="mx-auto max-w-xl">
+              {CARE_ITEMS.map((item, i) => (
+                <li key={item.title} className="flex items-center gap-5 border-b border-beige py-4">
+                  <span className={`${heavy.className} w-8 shrink-0 text-center text-4xl leading-none text-accent`}>
+                    {i + 1}
+                  </span>
+                  <span>
+                    <span className="block text-lg font-bold leading-snug text-ink">{item.title}</span>
+                    <span className="text-sm text-charcoal-light">{item.body}</span>
+                  </span>
+                </li>
               ))}
-            </div>
+            </ol>
             {/* 動画枠: フェイシャル施術動画が用意でき次第ここに挿入する */}
           </FadeIn>
         </Container>
@@ -211,24 +218,24 @@ export default async function FacialPage() {
               </p>
             </div>
 
-            <div className="mx-auto mt-8 max-w-sm rounded-sm border border-beige bg-paper p-8 text-center">
-              <p className="mb-4 font-serif-jp text-2xl text-ink md:text-3xl">
+            <div className="mx-auto mt-8 max-w-sm rounded-md border-2 border-accent bg-white p-6 text-center">
+              <p className="mb-3 text-xl font-bold text-ink">
                 ハーブピーリング
               </p>
-              <p className="text-xs text-greige line-through">
+              <p className="text-xs text-charcoal-light line-through">
                 通常価格 ¥12,100
               </p>
-              <p className="mt-1 text-xs tracking-wider text-greige">
+              <p className="mt-1 text-xs tracking-wider text-charcoal-light">
                 キャンペーン価格
               </p>
-              <p className="font-serif-jp text-3xl text-brown md:text-4xl">
-                ¥8,800<span className="ml-1 text-xs">（税込）</span>
+              <p className={`${heavy.className} text-4xl leading-tight text-accent`}>
+                {HERBPEEL_PRICE}<span className="ml-1 text-xs">（税込）</span>
               </p>
             </div>
 
             {HERBPEEL_PHOTOS.some((pair) => images[pair.before]) && (
               <div className="mx-auto mt-10 max-w-2xl space-y-8">
-                <p className="mx-auto max-w-2xl text-center text-xs leading-loose text-greige">
+                <p className="mx-auto max-w-2xl text-center text-xs leading-loose text-charcoal-light">
                   ハーブピーリングは輪郭を引き上げる施術ではなく、毛穴・皮脂・ざらつきなど肌質を整える施術です。
                   写真は毛穴の目立ちにくさや、肌表面のなめらかさの変化を中心にご覧ください。
                 </p>
@@ -238,7 +245,7 @@ export default async function FacialPage() {
                   if (!before || !after) return null;
                   return (
                     <div key={pair.label}>
-                      <p className="mb-2 text-center text-xs tracking-wider text-greige">
+                      <p className="mb-2 text-center text-xs tracking-wider text-charcoal-light">
                         {pair.label}
                       </p>
                       <div className="grid grid-cols-2 gap-3">
@@ -252,7 +259,7 @@ export default async function FacialPage() {
                               className="object-cover"
                             />
                           </div>
-                          <p className="mt-1.5 text-center text-[11px] tracking-wider text-greige">
+                          <p className="mt-1.5 text-center text-[11px] tracking-wider text-charcoal-light">
                             BEFORE
                           </p>
                         </div>
@@ -266,7 +273,7 @@ export default async function FacialPage() {
                               className="object-cover"
                             />
                           </div>
-                          <p className="mt-1.5 text-center text-[11px] tracking-wider text-greige">
+                          <p className="mt-1.5 text-center text-[11px] tracking-wider text-charcoal-light">
                             AFTER
                           </p>
                         </div>
@@ -274,7 +281,7 @@ export default async function FacialPage() {
                     </div>
                   );
                 })}
-                <p className="mx-auto max-w-2xl text-center text-xs leading-loose text-greige">
+                <p className="mx-auto max-w-2xl text-center text-xs leading-loose text-charcoal-light">
                   ※これは実際に施術を受けたお客様の記録の一例です。効果を保証するものではなく、結果には個人差があります。
                 </p>
               </div>
@@ -289,19 +296,11 @@ export default async function FacialPage() {
             こんな肌の変化、感じていませんか？
           </SectionHeading>
           <FadeIn>
-            <ul className="mx-auto grid max-w-2xl gap-3 sm:grid-cols-2">
-              {HERBPEEL_CONCERNS.map((c) => (
-                <li
-                  key={c}
-                  className="flex items-start gap-3 rounded-sm bg-paper px-5 py-4 text-sm"
-                >
-                  <span className="mt-0.5 text-brown">✓</span>
-                  {c}
-                </li>
-              ))}
-            </ul>
+            <CheckList items={HERBPEEL_CONCERNS} />
             <p className="mx-auto mt-8 max-w-2xl text-center text-sm leading-loose text-charcoal-light">
-              ひとつでも当てはまったら、肌にも定期的なメンテナンスが必要かもしれません。
+              <Mark>ひとつでも当てはまったら、</Mark>
+              <br />
+              肌にも定期的なメンテナンスが必要かもしれません。
             </p>
           </FadeIn>
         </Container>
@@ -314,6 +313,8 @@ export default async function FacialPage() {
           </SectionHeading>
           <FadeIn>
             <p className="mx-auto max-w-2xl text-center text-sm leading-loose text-charcoal-light">
+              <Mark>皮脂は多いのに、水分は失われやすい。</Mark>
+              <br />
               男性の肌は皮脂が多く、テカリや毛穴汚れが目立ちやすい一方で、
               年齢とともに水分が失われやすくなります。
               さらに、毎日のシェービングや紫外線、睡眠不足などが重なることで、
@@ -335,10 +336,10 @@ export default async function FacialPage() {
                   key={item.title}
                   className="rounded-sm border border-beige bg-paper p-5"
                 >
-                  <p className="mb-1 font-serif-jp text-sm text-ink">
+                  <p className="mb-1 font-bold leading-snug text-ink">
                     {item.title}
                   </p>
-                  <p className="text-xs leading-relaxed text-charcoal-light">
+                  <p className="text-sm leading-relaxed text-charcoal-light">
                     {item.body}
                   </p>
                 </div>
@@ -351,7 +352,7 @@ export default async function FacialPage() {
       <section className="bg-ink py-16 text-center text-paper md:py-24">
         <Container>
           <FadeIn>
-            <p className="mx-auto mb-6 max-w-2xl font-serif-jp text-xl leading-relaxed md:text-2xl">
+            <p className="mx-auto mb-6 max-w-2xl text-2xl font-bold leading-relaxed text-marker">
               目指すのは、自然な清潔感。
             </p>
             <div className="mx-auto max-w-2xl space-y-4 text-sm leading-loose text-beige">
@@ -366,7 +367,7 @@ export default async function FacialPage() {
                 顔のメンテナンスも加えてみてください。
               </p>
             </div>
-            <p className="mx-auto mt-8 max-w-2xl text-xs leading-loose text-greige">
+            <p className="mx-auto mt-8 max-w-2xl text-xs leading-loose text-beige">
               ※強い赤みや炎症、傷、肌荒れなどがある場合は、肌の状態を確認したうえで施術を見合わせることがあります。
             </p>
           </FadeIn>

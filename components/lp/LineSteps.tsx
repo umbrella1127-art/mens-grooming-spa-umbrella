@@ -25,7 +25,15 @@ const pillOn = "rounded-full border border-ink bg-ink px-3 py-0.5 text-white";
  * LINEでの予約の手順（画像つき）。公式LINEのメニュー（緑のボタン→1分で入力）に合わせている。
  * メニューの画像や /line/reserve の流れを変えたら、ここも直す。
  */
-export default function LineSteps({ settings, section }: { settings: Settings; section: string }) {
+export default function LineSteps({
+  settings,
+  section,
+  menu = "head_spa",
+}: {
+  settings: Settings;
+  section: string;
+  menu?: string;
+}) {
   return (
     <ol className="space-y-8">
       <Step n={1} title="LINEで友だち追加">
@@ -33,7 +41,7 @@ export default function LineSteps({ settings, section }: { settings: Settings; s
           href={settings.line_url}
           ctaType="line_inline"
           section={section}
-          menu="head_spa"
+          menu={menu}
           className="block rounded-md bg-line-green py-3.5 text-center text-base font-bold text-white transition-opacity hover:opacity-85"
         >
           {settings.cta_primary_label}

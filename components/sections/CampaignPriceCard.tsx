@@ -1,3 +1,6 @@
+import { Label } from "@/components/ui/Emphasis";
+import { heavy } from "@/lib/heavy-font";
+
 /** 通常価格→キャンペーン価格を強調して見せるコースカード */
 export default function CampaignPriceCard({
   nameEn,
@@ -13,96 +16,37 @@ export default function CampaignPriceCard({
   nameJa: string;
   duration: string;
   content: string;
-  description: string;
+  description?: string;
   originalPrice: string;
   campaignPrice: string;
   recommended?: boolean;
 }) {
   return (
     <div
-      className={`relative flex h-full flex-col rounded-sm p-6 transition-shadow md:p-8 ${
-        recommended
-          ? "bg-ink shadow-lg ring-1 ring-brown"
-          : "border border-beige bg-paper"
+      className={`relative flex h-full flex-col rounded-md bg-white p-5 ${
+        recommended ? "border-2 border-accent" : "border border-beige"
       }`}
     >
       {recommended && (
-        <span className="absolute -top-3 left-6 rounded-sm bg-brown px-3 py-0.5 text-[11px] tracking-wider text-paper">
-          おすすめ
+        <span className="absolute -top-3.5 left-4">
+          <Label>迷ったら、これ</Label>
         </span>
       )}
-      <h3
-        className={`whitespace-nowrap text-lg tracking-wide lg:text-2xl ${
-          recommended ? "text-paper" : "text-ink"
-        }`}
-      >
-        {nameEn}
-      </h3>
-      <p
-        className={`mt-1 text-sm ${
-          recommended ? "text-beige" : "text-charcoal-light"
-        }`}
-      >
-        {nameJa}
+      <h3 className="font-sans-jp! text-xl font-bold! tracking-normal! text-ink">{nameJa}</h3>
+      <p className="text-xs tracking-wider text-brown">
+        {nameEn}・{duration}
       </p>
-      <p
-        className={`mt-3 mb-3 text-xs tracking-wider ${
-          recommended ? "text-beige/80" : "text-greige"
-        }`}
-      >
-        {duration}
+      <p className="mt-3 text-sm font-bold leading-relaxed text-charcoal">{content}</p>
+      {description && (
+        <p className="mt-2 flex-1 text-sm leading-relaxed text-charcoal-light">{description}</p>
+      )}
+      <p className="mt-3 border-t border-beige pt-3 text-xs text-charcoal-light">
+        通常価格 <span className="line-through">{originalPrice}</span>　キャンペーン価格
       </p>
-      <div
-        className={`mb-4 border-b pb-4 ${
-          recommended ? "border-beige/25" : "border-beige"
-        }`}
-      >
-        <p
-          className={`mb-1.5 text-[11px] tracking-[0.2em] ${
-            recommended ? "text-beige/70" : "text-brown"
-          }`}
-        >
-          施術内容
-        </p>
-        <p
-          className={`text-sm leading-relaxed ${
-            recommended ? "text-paper" : "text-ink"
-          }`}
-        >
-          {content}
-        </p>
-      </div>
-      <p
-        className={`mb-5 flex-1 text-sm ${
-          recommended ? "text-beige" : "text-charcoal-light"
-        }`}
-      >
-        {description}
+      <p className={`${heavy.className} text-[34px] leading-tight text-accent`}>
+        {campaignPrice}
+        <span className="ml-1 font-sans-jp text-xs font-normal text-charcoal-light">（税込）</span>
       </p>
-      <div>
-        <p
-          className={`text-xs line-through ${
-            recommended ? "text-beige/60" : "text-greige"
-          }`}
-        >
-          通常価格 {originalPrice}
-        </p>
-        <p
-          className={`mt-1 text-xs tracking-wider ${
-            recommended ? "text-beige/80" : "text-greige"
-          }`}
-        >
-          キャンペーン価格
-        </p>
-        <p
-          className={`font-serif-jp text-2xl md:text-3xl ${
-            recommended ? "text-paper" : "text-brown"
-          }`}
-        >
-          {campaignPrice}
-          <span className="ml-1 text-xs">（税込）</span>
-        </p>
-      </div>
     </div>
   );
 }

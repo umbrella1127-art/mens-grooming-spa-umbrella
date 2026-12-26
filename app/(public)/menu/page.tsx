@@ -8,6 +8,8 @@ import SectionHeading from "@/components/ui/SectionHeading";
 import { getImages, getSettings } from "@/lib/cms";
 import { MENU_GROUPS, MENU_NOTE } from "@/lib/menu-list";
 import { buildMetadata } from "@/lib/seo";
+import LineCtaLink from "@/components/analytics/LineCtaLink";
+import { heavy } from "@/lib/heavy-font";
 
 export const revalidate = 3600;
 
@@ -40,16 +42,27 @@ export default async function MenuPage() {
       {/* グループごとの目次 */}
       <section className="border-b border-beige py-8">
         <Container>
-          <div className="flex flex-wrap justify-center gap-x-6 gap-y-3">
+          <div className="flex flex-wrap justify-center gap-2.5">
             {MENU_GROUPS.map((group) => (
               <a
                 key={group.id}
                 href={`#${group.id}`}
-                className="border-b border-brown pb-0.5 text-xs tracking-wider text-brown transition-opacity hover:opacity-70"
+                className="rounded-full border border-accent bg-white px-4 py-1.5 text-sm font-bold text-accent transition-opacity hover:opacity-70"
               >
                 {group.title}
               </a>
             ))}
+          </div>
+          <div className="mx-auto mt-8 max-w-sm">
+            <LineCtaLink
+              href={settings.line_url}
+              ctaType="line_inline"
+              section="menu_top"
+              className="block w-full rounded-md bg-line-green py-4 text-center text-lg font-bold text-white transition-opacity hover:opacity-85"
+            >
+              {settings.cta_primary_label}
+            </LineCtaLink>
+            <p className="mt-3 text-center text-xs text-charcoal-light">{settings.cta_sub_label}</p>
           </div>
         </Container>
       </section>
@@ -77,22 +90,22 @@ export default async function MenuPage() {
                     className="flex flex-col gap-1 border-b border-beige py-5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6"
                   >
                     <div className="sm:flex-1">
-                      <p className="text-sm leading-relaxed text-ink">
+                      <p className="text-[15px] font-bold leading-relaxed text-ink">
                         {item.name}
                       </p>
                       {item.note && (
-                        <p className="mt-1 text-xs leading-relaxed text-greige">
+                        <p className="mt-1 text-xs leading-relaxed text-charcoal-light">
                           {item.note}
                         </p>
                       )}
                     </div>
                     <div className="shrink-0 sm:text-right">
                       {item.originalPrice && (
-                        <p className="text-xs text-greige line-through">
+                        <p className="text-xs text-charcoal-light line-through">
                           通常価格 {item.originalPrice}
                         </p>
                       )}
-                      <p className="font-serif-jp text-lg text-brown">
+                      <p className={`${heavy.className} text-2xl leading-snug text-accent`}>
                         {item.price}
                       </p>
                     </div>
@@ -116,7 +129,7 @@ export default async function MenuPage() {
 
       <section className="pb-16 md:pb-24">
         <Container>
-          <p className="mx-auto max-w-2xl whitespace-pre-line text-center text-xs leading-loose text-greige">
+          <p className="mx-auto max-w-2xl whitespace-pre-line text-center text-xs leading-loose text-charcoal-light">
             {MENU_NOTE}
           </p>
         </Container>

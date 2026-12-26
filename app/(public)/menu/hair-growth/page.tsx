@@ -15,6 +15,10 @@ import FadeIn from "@/components/ui/FadeIn";
 import SectionHeading from "@/components/ui/SectionHeading";
 import { getImages, getMenusByCategory, getSettings } from "@/lib/cms";
 import { buildMetadata } from "@/lib/seo";
+import PageFacts, { factNumberClass } from "@/components/sections/PageFacts";
+import { Mark } from "@/components/ui/Emphasis";
+import MoreText from "@/components/ui/MoreText";
+import PriceLabel from "@/components/ui/PriceLabel";
 
 export const revalidate = 3600;
 
@@ -56,6 +60,7 @@ export default async function HairGrowthPage() {
     getMenusByCategory("hair_growth"),
     getImages(),
   ]);
+  const single = menus.find((m) => m.slug === "hair-growth-single");
 
   return (
     <>
@@ -69,6 +74,27 @@ export default async function HairGrowthPage() {
         imageAlt={images.hair_growth_hero?.alt}
       />
 
+      <PageFacts
+        settings={settings}
+        section="hair_growth_top"
+        menu="hair_growth"
+        items={[
+          ...(single
+            ? [
+                {
+                  value: (
+                    <PriceLabel menu={{ ...single, price_note: null }} amountClassName={factNumberClass} />
+                  ),
+                  label: "まずは1回から（税込）",
+                },
+              ]
+            : []),
+          { value: "2", unit: "週間に1回", label: "おすすめの頻度" },
+          { value: "毎回", label: "頭皮をモニターで確認" },
+        ]}
+        message={"今の状態を見てから、\n続けるかどうか決めてください。"}
+      />
+
       <section className="py-16 md:py-24">
         <Container>
           <SectionHeading en="Approach">
@@ -76,6 +102,9 @@ export default async function HairGrowthPage() {
           </SectionHeading>
           <FadeIn>
             <div className="mx-auto max-w-2xl space-y-4 text-sm leading-loose text-charcoal-light">
+              <p className="text-center text-base">
+                <Mark>「なんとなく続ける」を、やめる。</Mark>
+              </p>
               <p>
                 当店の育毛ケアは、頭皮診断から始まります。
                 ご自身の頭皮を毎回モニターで確認しながら進めるので、
@@ -121,7 +150,7 @@ export default async function HairGrowthPage() {
                       aria-hidden="true"
                     />
                   </div>
-                  <p className="mb-1 font-serif-jp text-base text-paper">
+                  <p className="mb-1 text-lg font-bold text-marker">
                     {el.title}
                   </p>
                   <p className="text-xs text-beige">{el.body}</p>
@@ -129,7 +158,8 @@ export default async function HairGrowthPage() {
               ))}
             </div>
 
-            <div className="mx-auto mt-14 max-w-2xl space-y-4 text-sm leading-loose text-beige">
+            <MoreText tone="light" label="5つの流れをくわしく読む">
+            <div className="mx-auto max-w-2xl space-y-4 text-sm leading-loose text-beige">
               <h3 className="mb-2 font-serif-jp text-lg text-paper">
                 5つを、ひとつの流れとして。
               </h3>
@@ -150,6 +180,7 @@ export default async function HairGrowthPage() {
                 育毛剤を塗るだけで終わらないことが、この育毛コースの特徴です。
               </p>
             </div>
+            </MoreText>
           </FadeIn>
         </Container>
       </section>
@@ -178,14 +209,14 @@ export default async function HairGrowthPage() {
                         className="object-cover"
                       />
                     </div>
-                    <p className="mt-2 text-center text-xs tracking-wider text-greige">
+                    <p className="mt-2 text-center text-xs tracking-wider text-charcoal-light">
                       {slot.label}
                     </p>
                   </div>
                 );
               })}
             </div>
-            <p className="mx-auto mt-6 max-w-2xl text-center text-xs leading-loose text-greige">
+            <p className="mx-auto mt-6 max-w-2xl text-center text-xs leading-loose text-charcoal-light">
               ※これは個人の記録の一例であり、効果を保証するものではありません。頭皮の状態には個人差があります。
             </p>
           </FadeIn>
@@ -201,7 +232,7 @@ export default async function HairGrowthPage() {
                 <MenuCard key={menu.slug} menu={menu} />
               ))}
             </div>
-            <p className="mt-8 text-center text-xs text-greige">
+            <p className="mt-8 text-center text-xs text-charcoal-light">
               プログラムの詳細はLINEでご案内しています。
             </p>
           </FadeIn>

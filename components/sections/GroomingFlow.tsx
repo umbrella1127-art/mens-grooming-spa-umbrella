@@ -18,11 +18,11 @@ export default function GroomingFlow({ compact = false }: { compact?: boolean })
           )}
           <span
             aria-hidden
-            className="absolute left-0 top-0 flex h-9 w-9 items-center justify-center rounded-full bg-brown text-sm text-paper"
+            className="absolute left-0 top-0 flex h-9 w-9 items-center justify-center rounded-full bg-accent font-bold text-white"
           >
             {i + 1}
           </span>
-          <h3 className="pt-[5px] text-base text-ink">{step.title}</h3>
+          <h3 className="pt-[5px] font-sans-jp! text-base font-bold! tracking-normal! text-ink">{step.title}</h3>
           {!compact && (
             <>
               {step.lines.map((line) => (

@@ -8,6 +8,9 @@ import FadeIn from "@/components/ui/FadeIn";
 import SectionHeading from "@/components/ui/SectionHeading";
 import { getImages, getMenus, getSettings } from "@/lib/cms";
 import { buildMetadata } from "@/lib/seo";
+import PageFacts from "@/components/sections/PageFacts";
+import { Mark } from "@/components/ui/Emphasis";
+import MoreText from "@/components/ui/MoreText";
 
 export const revalidate = 3600;
 
@@ -41,6 +44,18 @@ export default async function ShavingPage() {
         imageAlt={images.shaving_hero?.alt}
       />
 
+      <PageFacts
+        settings={settings}
+        section="shaving_top"
+        menu="shaving"
+        items={[
+          { value: "顔から首元", label: "産毛まで丁寧に" },
+          { value: "理容師免許", label: "プロが行います" },
+          { value: "コース込み", label: "カットのコースに含まれます" },
+        ]}
+        message={"髪型だけでなく、\n顔まで手入れされている清潔感を。"}
+      />
+
       {/* シェービングの価値 */}
       <section className="py-16 md:py-24">
         <Container>
@@ -48,6 +63,12 @@ export default async function ShavingPage() {
             「剃る」のではなく、顔まで整える。
           </SectionHeading>
           <FadeIn>
+            <p className="mx-auto max-w-xl text-center text-ink">
+              <Mark>「今日の自分は、少しいい」</Mark>
+              <br />
+              鏡を見た瞬間の、その感じを。
+            </p>
+            <MoreText>
             <div className="mx-auto max-w-2xl space-y-4 text-sm leading-loose text-charcoal-light">
               <p>
                 一日の仕事を終え、理容椅子に深く身を預ける。
@@ -73,6 +94,7 @@ export default async function ShavingPage() {
                 理容師免許を持つプロが行う、理容室ならではのグルーミングです。
               </p>
             </div>
+            </MoreText>
             <div className="mx-auto mt-10 max-w-xl">
               {shaving && <MenuCard menu={shaving} />}
             </div>
@@ -84,9 +106,19 @@ export default async function ShavingPage() {
       <section className="bg-ink py-16 text-paper md:py-24">
         <Container>
           <SectionHeading en="Total Grooming" tone="light">
-            月に一度、髪も顔も疲れも整える。
+            月に一度、
+            <br className="sm:hidden" />
+            髪も顔も疲れも整える。
           </SectionHeading>
           <FadeIn>
+            <p className="mx-auto max-w-xl text-center leading-loose text-beige">
+              髪を整えたい。疲れをリセットしたい。
+              <br />
+              今より、もう少しかっこよくなりたい。
+              <br />
+              <span className="text-lg font-bold text-marker">必要なものだけ、選べます。</span>
+            </p>
+            <MoreText tone="light">
             <div className="mx-auto max-w-2xl space-y-4 text-sm leading-loose text-beige">
               <p>
                 MEN&apos;S GROOMING SPA
@@ -110,6 +142,7 @@ export default async function ShavingPage() {
               </p>
               <p>私たちが提供したいのは、見た目だけでなく、気持ちまで整う時間です。</p>
             </div>
+            </MoreText>
           </FadeIn>
         </Container>
       </section>

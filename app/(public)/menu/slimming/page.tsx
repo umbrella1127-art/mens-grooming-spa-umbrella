@@ -6,6 +6,7 @@ import FadeIn from "@/components/ui/FadeIn";
 import SectionHeading from "@/components/ui/SectionHeading";
 import { getImages, getSettings } from "@/lib/cms";
 import { buildMetadata } from "@/lib/seo";
+import { Mark } from "@/components/ui/Emphasis";
 
 export const revalidate = 3600;
 
@@ -59,13 +60,13 @@ export default async function SlimmingPage() {
             <div className="mx-auto max-w-2xl space-y-4 text-sm leading-loose text-charcoal-light">
               <p>
                 隣接するエステサロンの設備を利用した、男性向けの痩身ケアです。
-                他のお客様と顔を合わせにくい完全予約制でご提供しています。
+                <Mark>他のお客様と顔を合わせにくい完全予約制</Mark>でご提供しています。
               </p>
               <p>
                 痩身の施術だけで完結するものではなく、食事相談・インナービューティー相談と
                 組み合わせることで、無理なく身体を整えていくことを大切にしています。
               </p>
-              <p className="text-xs text-greige">
+              <p className="text-xs text-charcoal-light">
                 内容・料金はカウンセリングの際にご案内します。まずはLINEでご相談ください。
               </p>
             </div>
@@ -100,7 +101,7 @@ export default async function SlimmingPage() {
                       </div>
                     )}
                     <div className="p-6 text-center">
-                      <p className="mb-3 text-xs tracking-wider text-greige">
+                      <p className="mb-3 text-xs tracking-wider text-charcoal-light">
                         {c.label}
                       </p>
                       <p className="mb-2 font-serif-jp text-3xl text-ink md:text-4xl">
@@ -114,7 +115,7 @@ export default async function SlimmingPage() {
                 );
               })}
             </div>
-            <p className="mx-auto mt-8 max-w-2xl text-center text-xs leading-loose text-greige">
+            <p className="mx-auto mt-8 max-w-2xl text-center text-xs leading-loose text-charcoal-light">
               ※これは実際に施術を受けたお客様の記録です。食事・運動指導と合わせた結果であり、
               効果を保証するものではありません。結果には個人差があります。
             </p>
