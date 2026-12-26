@@ -22,7 +22,8 @@ function Register([string]$name, [string]$job, $triggers, [string]$desc) {
     "登録: $name"
 }
 
-$every2h = New-ScheduledTaskTrigger -Once -At '00:10' -RepetitionInterval (New-TimeSpan -Hours 2) -RepetitionDuration (New-TimeSpan -Days 1)
+# -RepetitionDuration は付けない（付けるとその期間で繰り返しが終わる。以前は1日にしていて 2026-11-09 の1日で止まった）
+$every2h = New-ScheduledTaskTrigger -Once -At '00:10' -RepetitionInterval (New-TimeSpan -Hours 2)
 $atLogon = New-ScheduledTaskTrigger -AtLogOn -User "$env:USERDOMAIN\$env:USERNAME"
 Register $names[0] 'watchdog' @($every2h, $atLogon) 'エラー監視と決まった範囲の自動修復（2時間おき・ログオン時）'
 Register $names[1] 'fixer' (New-ScheduledTaskTrigger -Daily -At '07:45') '自動修復できなかった異常を error-fixer が調べる（対象があるときだけ）'
