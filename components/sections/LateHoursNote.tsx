@@ -1,4 +1,5 @@
 import Link from "next/link";
+import LineCtaLink from "@/components/analytics/LineCtaLink";
 import Container from "@/components/ui/Container";
 import FadeIn from "@/components/ui/FadeIn";
 import type { Settings } from "@/lib/types";
@@ -55,6 +56,18 @@ export default function LateHoursNote({
                 ※年末年始は営業時間が変わります。
               </p>
             )}
+            {/* 2026-12-26: 帯を読んだその場でLINEへ進めるようにする（ヘッドスパのページは訪問10件でLINE0件だった） */}
+            <div className="mt-6">
+              <LineCtaLink
+                href={settings.line_url}
+                ctaType="line_inline"
+                section="late_hours"
+                className="inline-block rounded-sm bg-charcoal px-10 py-4 text-sm tracking-wider text-paper transition-opacity hover:opacity-85"
+              >
+                {settings.cta_primary_label}
+              </LineCtaLink>
+              <p className="mt-3 text-xs text-greige">{settings.cta_sub_label}</p>
+            </div>
             <div className="mt-5">
               <Link
                 href="/access"
