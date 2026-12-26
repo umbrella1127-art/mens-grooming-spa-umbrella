@@ -60,7 +60,7 @@ export default function LineSteps({ settings, section }: { settings: Settings; s
           <div className="flex flex-wrap gap-1.5">
             <span className={pill}>カット</span>
             <span className={pill}>シェービング</span>
-            <span className={pillOn}>ヘッドスパ50分</span>
+            <span className={pillOn}>ヘッドスパ「浄」50分</span>
           </div>
           <div className="flex flex-wrap gap-1.5 border-t border-beige pt-2.5">
             <span className={pill}>午後</span>
