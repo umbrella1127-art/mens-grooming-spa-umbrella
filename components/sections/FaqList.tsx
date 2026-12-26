@@ -1,7 +1,14 @@
 import type { Faq } from "@/lib/types";
 
 /** ネイティブ details/summary によるFAQ（JS不要・軽量） */
-export default function FaqList({ faqs }: { faqs: Faq[] }) {
+export default function FaqList({
+  faqs,
+  actions = {},
+}: {
+  faqs: Faq[];
+  /** 答えの下に置くもの（質問の id ごと。予約の質問にLINEボタンを置くなど） */
+  actions?: Record<string, React.ReactNode>;
+}) {
   return (
     <div className="divide-y divide-beige border-y border-beige">
       {faqs.map((faq) => (
@@ -16,6 +23,7 @@ export default function FaqList({ faqs }: { faqs: Faq[] }) {
             </span>
           </summary>
           <p className="mt-3 pl-7 text-sm text-charcoal-light">{faq.answer}</p>
+          {actions[faq.id] && <div className="mt-4 pl-7">{actions[faq.id]}</div>}
         </details>
       ))}
     </div>
