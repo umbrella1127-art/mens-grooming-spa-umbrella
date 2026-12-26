@@ -2,6 +2,8 @@
 export const NAV_ITEMS: { href: string; label: string }[] = [
   { href: "/", label: "TOP" },
   { href: "/first-visit", label: "初めての方へ" },
+  // 売り切るページ（2026-12-27 井上さんの指示で一覧に追加）
+  { href: "/lp/head-spa", label: "疲れが抜けない方へ" },
   { href: "/menu", label: "メニュー・料金" },
   { href: "/menu/first-grooming", label: "初回グルーミング" },
   { href: "/menu/head-spa", label: "ヘッドスパ" },

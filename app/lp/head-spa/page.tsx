@@ -3,6 +3,7 @@ import { Shippori_Mincho } from "next/font/google";
 import Image from "next/image";
 import LineCtaLink from "@/components/analytics/LineCtaLink";
 import LineSteps from "@/components/lp/LineSteps";
+import HeadReflexZones from "@/components/sections/HeadReflexZones";
 import PriceLabel from "@/components/ui/PriceLabel";
 import { getMenus, getSettings } from "@/lib/cms";
 import { buildMetadata, SITE_NAME } from "@/lib/seo";
@@ -192,6 +193,29 @@ export default async function HeadSpaLpPage() {
           この、考えつづけた頭の疲れを、
           <br />
           umbrellaでは<Mark>「脳疲労」</Mark>と呼んでいます。
+        </p>
+      </section>
+
+      {/* 自分の場所を選ぶ（説明するページでよく触られていた図） */}
+      <section className="px-6 py-16">
+        <Eyebrow>REFLEX ZONE</Eyebrow>
+        <h2 className={`${big} mb-5 text-center text-[23px] leading-relaxed tracking-normal! text-ink`}>
+          あなたが気になるのは、
+          <br />
+          どこですか。
+        </h2>
+        <p className="mb-7 text-center text-sm leading-loose">
+          頭の場所と体の各部がつながっている、
+          <br />
+          と考える「反射区」の図です。
+          <br />
+          お悩みを伺いながら、ゆっくりほぐします。
+        </p>
+        <HeadReflexZones />
+        <p className="mt-4 text-center text-xs">
+          ※反射区は考え方の一つです。
+          <br />
+          効果を保証するものではありません。
         </p>
       </section>
 
