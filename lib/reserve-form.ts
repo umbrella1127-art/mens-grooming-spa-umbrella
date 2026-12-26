@@ -1,6 +1,7 @@
 // LINEの予約相談の入力画面（/line/reserve）の決まりごと。ここだけを情報源にする。
 // 2026-12-24 井上さん確認:
 //   - メニューは カット／シェービング／ヘッドスパ35分・50分／フェイシャル／ハーブピーリング
+//     （2026-12-27 井上さん確認: サイトの表記に合わせて「月」35分・「浄」50分と出す）
 //   - 受付の時間帯は 平日13時〜23時、土・日・祝は10時〜19時
 //   - 時間外は、2か月以内にご来店があり3回以上ご来店の方だけ相談できる
 // 自動の返事（scripts/line/reserve-bot/Code.gs）と、先頭の言葉・営業時間をそろえること。
@@ -15,8 +16,8 @@ export const AFTER_HOURS_HEAD = "【時間外のご相談】";
 export const RESERVE_MENUS = [
   "カット",
   "シェービング",
-  "ヘッドスパ35分",
-  "ヘッドスパ50分",
+  "ヘッドスパ「月」35分",
+  "ヘッドスパ「浄」50分",
   "フェイシャル",
   "ハーブピーリング",
 ] as const;
@@ -27,7 +28,7 @@ export const CONSULT_TEXT = `${CONSULT_HEAD}\n`;
 export const AFTER_HOURS_TEXT = `${AFTER_HOURS_HEAD}\nご希望の日にち・時間：\nお名前：`;
 
 /** どちらか片方だけ選べる組（ヘッドスパは35分か50分） */
-export const EXCLUSIVE_MENUS: readonly string[] = ["ヘッドスパ35分", "ヘッドスパ50分"];
+export const EXCLUSIVE_MENUS: readonly string[] = ["ヘッドスパ「月」35分", "ヘッドスパ「浄」50分"];
 
 export type Band = { label: string; hours: string };
 

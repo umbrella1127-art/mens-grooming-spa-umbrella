@@ -140,7 +140,7 @@ export default function ReserveForm() {
         })}
       </div>
       <p className="mt-2 text-[13px] leading-relaxed text-charcoal-light">
-        ヘッドスパは35分か50分のどちらかを選べます。
+        ヘッドスパは「月」35分か「浄」50分のどちらかを選べます。
       </p>
 
       <div className={q}>
