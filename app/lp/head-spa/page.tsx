@@ -1,22 +1,16 @@
 import type { Metadata } from "next";
-import { Shippori_Mincho } from "next/font/google";
 import Image from "next/image";
 import LineCtaLink from "@/components/analytics/LineCtaLink";
 import LineSteps from "@/components/lp/LineSteps";
 import HeadReflexZones from "@/components/sections/HeadReflexZones";
+import { Label, Mark } from "@/components/ui/Emphasis";
 import PriceLabel from "@/components/ui/PriceLabel";
 import { getMenus, getSettings } from "@/lib/cms";
+import { CUSTOMER_VOICES } from "@/lib/customer-voices";
+import { heavy } from "@/lib/heavy-font";
 import { buildMetadata, SITE_NAME } from "@/lib/seo";
 
 export const revalidate = 3600;
-
-/** このページの大きい言葉だけに使う太い明朝 */
-const heavy = Shippori_Mincho({
-  weight: ["700"],
-  subsets: ["latin"],
-  display: "swap",
-  preload: false,
-});
 
 /**
  * 売り切るページ（ヘッドスパ）。2026-12-26 井上さんと決めた内容。
@@ -42,38 +36,6 @@ const WORRIES = [
   { before: "「おじさん」「汚い」とは、", key: "思われたくない" },
   { before: "できれば、いつまでも", key: "かっこいいと思われたい" },
 ];
-
-/** 井上さんがお客様から実際に聞いた声（2026-12-26）。作り話を足さない。 */
-const VOICES = [
-  {
-    title: "床屋のヘッドスパは、簡単なマッサージで終わる印象でした。ここは違った。",
-    body: "東京では、カットとヘッドスパを別々の店で受けていました。群馬にもこういう店があるんだ、と通っています。",
-  },
-  {
-    title: "無になれる時間を作る、と決めています。",
-    body: "何もしていないと、ついスマホやパソコンで仕事をしてしまう。だから3週間〜1か月に一度、ここに来ます。",
-  },
-  {
-    title: "ある程度の年齢になったら、清潔感が大切。",
-    body: "不規則な仕事なので、顔と頭を定期的に整えてもらっています。",
-  },
-];
-
-function Mark({ children }: { children: React.ReactNode }) {
-  return (
-    <strong className="bg-[linear-gradient(transparent_60%,var(--color-marker)_60%)] font-bold text-ink">
-      {children}
-    </strong>
-  );
-}
-
-function Label({ children }: { children: React.ReactNode }) {
-  return (
-    <span className="inline-block rounded-sm bg-accent px-3 py-0.5 text-[13px] font-bold text-white">
-      {children}
-    </span>
-  );
-}
 
 function Eyebrow({ children, light = false }: { children: React.ReactNode; light?: boolean }) {
   return (
@@ -295,7 +257,7 @@ export default async function HeadSpaLpPage() {
           お客様の声
         </h2>
         <div className="space-y-4">
-          {VOICES.map((v) => (
+          {CUSTOMER_VOICES.map((v) => (
             <blockquote key={v.title} className="rounded-md border-l-4 border-accent bg-white p-5">
               <p className="mb-2 text-[17px] font-bold leading-relaxed text-ink">「{v.title}」</p>
               <p className="text-sm leading-loose">{v.body}</p>
