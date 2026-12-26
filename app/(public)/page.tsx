@@ -9,6 +9,7 @@ import Container from "@/components/ui/Container";
 import { Label, Mark } from "@/components/ui/Emphasis";
 import FadeIn from "@/components/ui/FadeIn";
 import SectionHeading from "@/components/ui/SectionHeading";
+import { weekdayCloseHour } from "@/lib/business-hours";
 import { isCampaignActive } from "@/lib/campaign";
 import { getFaqs, getImages, getSettings } from "@/lib/cms";
 import { CUSTOMER_VOICES } from "@/lib/customer-voices";
@@ -89,8 +90,7 @@ export default async function TopPage() {
     ...CUSTOMER_VOICES.filter((v) => v.key === "tokyo" || v.key === "clean"),
     GIFT_VOICE,
   ];
-  // 「平日 13:00〜23:00」から終わりの時刻だけを取り出す。「平日」で始まらないとき（曜日で違うとき）は大きく出さない
-  const closeHour = settings.business_hours_weekday.match(/^平日.*[〜~-]\s*(\d{1,2}):00/)?.[1];
+  const closeHour = weekdayCloseHour(settings.business_hours_weekday);
 
   return (
     <>
