@@ -13,6 +13,9 @@
   --color-paper: #faf8f5;
   --color-paper-dark: #f2eee8;
   --color-line-green: #06c755;
+  /* 強調用（2026-12-26 井上さん: 全部読まなくても拾えるように、少し違和感のある色を足す） */
+  --color-accent: #9c4a2f;
+  --color-marker: #ecd9a0;
 
   --font-serif-jp: var(--font-shippori), "Hiragino Mincho ProN", "Yu Mincho", serif;
   --font-sans-jp: var(--font-noto), "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;

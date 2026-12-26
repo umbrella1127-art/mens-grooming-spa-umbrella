@@ -8,9 +8,12 @@ import type { Menu } from "@/lib/types";
 export default function PriceLabel({
   menu,
   className = "",
+  amountClassName = "text-xl md:text-2xl",
 }: {
   menu: Pick<Menu, "price_yen" | "price_status" | "price_note">;
   className?: string;
+  /** 金額の文字の大きさ（売り切るページで大きく見せるとき用） */
+  amountClassName?: string;
 }) {
   if (menu.price_status === "hidden") {
     return menu.price_note ? (
@@ -26,7 +29,7 @@ export default function PriceLabel({
   }
   return (
     <span className={`font-serif-jp ${className}`}>
-      <span className="text-xl md:text-2xl">
+      <span className={amountClassName}>
         ¥{menu.price_yen.toLocaleString()}
       </span>
       {menu.price_note && (
