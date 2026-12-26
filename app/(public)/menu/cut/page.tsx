@@ -13,6 +13,11 @@ import { EXPERIENCE_MENU, EXPERIENCE_MENU_ACTIVE } from "@/lib/experience-menu";
 import { MENU_GROUPS } from "@/lib/menu-list";
 import { buildMetadata, faqJsonLd, JsonLd } from "@/lib/seo";
 import type { Faq } from "@/lib/types";
+import PageFacts, { factNumberClass } from "@/components/sections/PageFacts";
+import { Mark } from "@/components/ui/Emphasis";
+import MoreText from "@/components/ui/MoreText";
+import { weekdayCloseHour } from "@/lib/business-hours";
+import { heavy } from "@/lib/heavy-font";
 
 export const revalidate = 3600;
 
@@ -28,13 +33,10 @@ export async function generateMetadata() {
 type Para = string | { b: string };
 
 interface Story {
-  no?: string;
   en: string;
   title: string;
   paragraphs: Para[];
 }
-
-const INTRO_TITLE = "30代半ばからの男性に、髪型だけではない身だしなみを。";
 
 const INTRO: Para[] = [
   "30代も半ばを過ぎた頃から、自分の変化を感じることはありませんか。",
@@ -50,7 +52,6 @@ const INTRO: Para[] = [
 
 const STORIES: Story[] = [
   {
-    no: "01",
     en: "Bone Structure",
     title: "今の自分に似合う髪型を。",
     paragraphs: [
@@ -61,7 +62,6 @@ const STORIES: Story[] = [
     ],
   },
   {
-    no: "02",
     en: "Curly Hair",
     title: "くせ毛は、無理に抑えなくてもいい。",
     paragraphs: [
@@ -85,7 +85,6 @@ const STORIES: Story[] = [
     ],
   },
   {
-    no: "03",
     en: "Shampoo",
     title: "シャンプーは、カットのおまけではありません。",
     paragraphs: [
@@ -99,7 +98,6 @@ const STORIES: Story[] = [
     ],
   },
   {
-    no: "04",
     en: "Shoulder",
     title: "肩のマッサージまでが、私のカットです。",
     paragraphs: [
@@ -210,6 +208,23 @@ const CLOSING: Para[] = [
   "次に髪を切る日は、髪だけでなく、自分自身を整える日にしてみませんか。",
 ];
 
+/** 太字の一言だけを先に見せ、続きは押すと開く */
+function Folded({ items }: { items: Para[] }) {
+  const key = items.find((p) => typeof p !== "string");
+  return (
+    <>
+      {key && typeof key !== "string" && (
+        <p className="mx-auto max-w-xl text-center text-ink">
+          <Mark>{key.b}</Mark>
+        </p>
+      )}
+      <MoreText>
+        <Paras items={items.filter((p) => p !== key)} />
+      </MoreText>
+    </>
+  );
+}
+
 function Paras({ items }: { items: Para[] }) {
   return (
     <div className="mx-auto max-w-2xl space-y-5 text-sm leading-loose text-charcoal-light">
@@ -217,8 +232,8 @@ function Paras({ items }: { items: Para[] }) {
         typeof p === "string" ? (
           <p key={p}>{p}</p>
         ) : (
-          <p key={p.b} className="font-serif-jp text-base text-ink">
-            {p.b}
+          <p key={p.b} className="text-base">
+            <Mark>{p.b}</Mark>
           </p>
         ),
       )}
@@ -232,6 +247,7 @@ export default async function CutPage() {
     getMenus(),
     getImages(),
   ]);
+  const closeHour = weekdayCloseHour(settings.business_hours_weekday);
   const cutMenus = menus.filter((m) => m.category === "first_grooming");
 
   return (
@@ -247,21 +263,36 @@ export default async function CutPage() {
         imageAlt={images.owner_cutting?.alt}
       />
 
+      <PageFacts
+        settings={settings}
+        section="cut_top"
+        menu="cut"
+        items={[
+          ...(CUT_ITEM ? [{ value: CUT_ITEM.price, label: "カットのみ（税込）" }] : []),
+          { value: "60", unit: "分", label: "初めての方は約90分" },
+          ...(closeHour ? [{ value: closeHour, unit: "時まで", label: "平日は夜も" }] : []),
+          { value: "男性専用", label: "前橋市小相木町の理容室" },
+        ]}
+        message={"シャンプーと肩のマッサージまでが、\n当店のカットです。"}
+      />
+
       {EXPERIENCE_MENU_ACTIVE && (
-        <section className="bg-paper-dark py-16 md:py-24">
+        <section className="py-16 md:py-24">
           <Container>
             <SectionHeading en="First Time">
-              はじめての方へ｜umbrellaを、気軽に体験できるメニュー。
+              はじめての方へ
+              <br />
+              気軽に体験できるメニュー
             </SectionHeading>
             <FadeIn>
               <div className="mx-auto max-w-2xl space-y-5 text-sm leading-loose text-charcoal-light">
                 <p>
                   多くの方に、umbrellaを気軽に体験してほしい。そんな思いで、はじめての方向けの体験メニューをご用意しています。
                 </p>
-                <div className="rounded-sm border border-brown/30 bg-paper p-6 text-center">
-                  <p className="font-serif-jp text-base text-ink">{EXPERIENCE_MENU.name}</p>
-                  <p className="mt-3 font-serif-jp text-lg text-ink">{EXPERIENCE_MENU.price}</p>
-                  <p className="mt-1 text-xs text-greige">
+                <div className="rounded-md border-2 border-accent bg-white p-6 text-center">
+                  <p className="font-bold text-ink">{EXPERIENCE_MENU.name}</p>
+                  <p className={`${factNumberClass} mt-3`}>{EXPERIENCE_MENU.price}</p>
+                  <p className="mt-1 text-xs text-charcoal-light">
                     {EXPERIENCE_MENU.audience}／所要時間：{EXPERIENCE_MENU.duration}
                   </p>
                   <p className="mt-5 text-xs tracking-wider text-brown">
@@ -276,8 +307,8 @@ export default async function CutPage() {
                     ))}
                   </ul>
                 </div>
-                <p className="font-serif-jp text-base text-ink">
-                  これは、お試しいただくための体験メニューです。
+                <p className="text-center text-base">
+                  <Mark>お試しいただくための体験メニューです。</Mark>
                 </p>
                 <p>
                   ヘッドスパやフェイシャルを組み合わせた、9,900円〜のグルーミングコースとは別のものです。ヘッドスパやフェイシャルは含まれません。
@@ -291,7 +322,7 @@ export default async function CutPage() {
                     ctaType="line_inline"
                     section="experience_menu"
                     menu="experience"
-                    className="inline-block rounded-sm bg-charcoal px-10 py-4 text-sm tracking-wider text-paper transition-opacity hover:opacity-85"
+                    className="inline-block w-full max-w-sm rounded-md bg-line-green py-4 text-lg font-bold text-white transition-opacity hover:opacity-85"
                   >
                     {settings.cta_primary_label}
                   </LineCtaLink>
@@ -305,47 +336,52 @@ export default async function CutPage() {
         </section>
       )}
 
-      <section className="py-16 md:py-24">
+      <section className="bg-paper-dark py-16 md:py-24">
         <Container>
+          <SectionHeading en="Concept">
+            30代半ばからの男性に、
+            <br />
+            髪型だけではない身だしなみを。
+          </SectionHeading>
           <FadeIn>
-            <p className="mx-auto mb-8 max-w-2xl text-center font-serif-jp text-lg text-ink">
-              {INTRO_TITLE}
-            </p>
-            <Paras items={INTRO} />
+            <Folded items={INTRO} />
           </FadeIn>
         </Container>
       </section>
 
-      <LateHoursNote
-        settings={settings}
-        className="pt-0 md:pt-0"
-        lead="「久しぶりに床屋へ行ってみよう」という方が増えています。仕事が終わってから、ゆっくりお越しください。"
-      />
-
-      {STORIES.map((s, i) => (
-        <section
-          key={s.en}
-          className={`py-16 md:py-24 ${i % 2 === 0 ? "bg-paper-dark" : ""}`}
-        >
-          <Container>
-            <SectionHeading en={s.en}>{s.no ? `${s.no}｜${s.title}` : s.title}</SectionHeading>
-            <FadeIn>
-              <Paras items={s.paragraphs} />
-            </FadeIn>
-          </Container>
-        </section>
-      ))}
+      <section className="py-16 md:py-24">
+        <Container>
+          <SectionHeading en="Our Cut">当店のカットで、大切にしていること</SectionHeading>
+          <FadeIn>
+            <ol className="mx-auto max-w-2xl">
+              {STORIES.map((s, i) => (
+                <li key={s.en} className="border-b border-beige py-7 first:pt-0">
+                  <h3 className="flex items-center gap-4 font-sans-jp! text-lg font-bold! leading-snug tracking-normal! text-ink">
+                    <span className={`${heavy.className} w-8 shrink-0 text-center text-4xl leading-none text-accent`}>
+                      {i + 1}
+                    </span>
+                    {s.title}
+                  </h3>
+                  <div className="mt-4">
+                    <Folded items={s.paragraphs} />
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </FadeIn>
+        </Container>
+      </section>
 
       <section className="bg-charcoal py-16 text-paper md:py-24">
         <Container>
           <SectionHeading en="Voice" tone="light">
-            お客様が教えてくれた、当店の価値。
+            お客様の声
           </SectionHeading>
           <FadeIn>
             <div className="mx-auto grid max-w-3xl gap-6 md:grid-cols-2">
               {VOICES.map((v) => (
-                <figure key={v} className="rounded-sm bg-ink p-6 text-center">
-                  <blockquote className="text-sm leading-loose text-beige">
+                <figure key={v} className="rounded-md bg-ink p-6">
+                  <blockquote className="text-[17px] font-bold leading-relaxed text-marker">
                     「{v}」
                   </blockquote>
                 </figure>
@@ -358,25 +394,16 @@ export default async function CutPage() {
         </Container>
       </section>
 
-      <section className="py-16 md:py-24">
-        <Container>
-          <SectionHeading en="Why">
-            カットだけで終わらせない理由｜年齢を重ねるほど、どう見られているかも大切になる。
-          </SectionHeading>
-          <FadeIn>
-            <Paras items={WHY} />
-          </FadeIn>
-        </Container>
-      </section>
-
       {cutMenus.length > 0 && (
         <section className="bg-paper-dark py-16 md:py-24">
           <Container>
             <SectionHeading en="Menu">カットを含むメニュー</SectionHeading>
             <FadeIn>
               {CUT_PRICE && (
-                <p className="mx-auto mb-8 max-w-2xl text-center text-sm leading-loose text-charcoal-light">
-                  カットのみ｜{CUT_PRICE}（税込）　所要時間：約60分（はじめての方は約90分）
+                <p className="mx-auto mb-10 max-w-2xl text-center text-sm font-bold leading-loose text-ink">
+                  カットのみ｜{CUT_PRICE}（税込）
+                  <br className="sm:hidden" />
+                  所要時間：約60分（はじめての方は約90分）
                 </p>
               )}
               <div className="mx-auto grid max-w-4xl gap-6 md:grid-cols-2">
@@ -400,6 +427,24 @@ export default async function CutPage() {
         </section>
       )}
 
+      <LateHoursNote
+        settings={settings}
+        lead="「久しぶりに床屋へ行ってみよう」という方が増えています。仕事が終わってから、ゆっくりお越しください。"
+      />
+
+      <section className="py-16 md:py-24">
+        <Container>
+          <SectionHeading en="Why">
+            カットだけで、
+            <br className="sm:hidden" />
+            終わらせない理由
+          </SectionHeading>
+          <FadeIn>
+            <Folded items={WHY} />
+          </FadeIn>
+        </Container>
+      </section>
+
       <section className="py-16 md:py-24">
         <Container>
           <SectionHeading en="Q&A">カットのよくある質問</SectionHeading>
@@ -420,9 +465,11 @@ export default async function CutPage() {
 
       <section className="bg-paper-dark py-16 md:py-24">
         <Container>
-          <SectionHeading en="For You">前橋で、大人の男性が通える理容室をお探しの方へ。</SectionHeading>
+          <SectionHeading en="For You">前橋で、大人の男性が通える
+            <br />
+            理容室をお探しの方へ</SectionHeading>
           <FadeIn>
-            <Paras items={CLOSING} />
+            <Folded items={CLOSING} />
             <p className="mx-auto mt-8 max-w-2xl text-center text-xs leading-loose text-greige">
               MEN&apos;S GROOMING SPA umbrella／群馬県前橋市小相木町／男性専用理容室
             </p>

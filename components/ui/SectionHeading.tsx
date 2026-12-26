@@ -22,7 +22,7 @@ export default function SectionHeading({
         </p>
       )}
       <h2
-        className={`text-2xl md:text-3xl ${
+        className={`text-balance [word-break:auto-phrase] text-2xl md:text-3xl ${
           tone === "dark" ? "text-ink" : "text-paper"
         }`}
       >

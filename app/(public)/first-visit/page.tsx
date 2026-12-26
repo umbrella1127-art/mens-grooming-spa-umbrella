@@ -8,6 +8,9 @@ import FadeIn from "@/components/ui/FadeIn";
 import SectionHeading from "@/components/ui/SectionHeading";
 import { getFaqs, getImages, getSettings } from "@/lib/cms";
 import { buildMetadata } from "@/lib/seo";
+import PageFacts from "@/components/sections/PageFacts";
+import { Mark } from "@/components/ui/Emphasis";
+import { FIRST_GROOMING_COURSES } from "@/lib/first-grooming";
 
 export const revalidate = 3600;
 
@@ -37,6 +40,7 @@ export default async function FirstVisitPage() {
     getFaqs(),
     getImages(),
   ]);
+  const first = FIRST_GROOMING_COURSES[0];
 
   return (
     <>
@@ -50,26 +54,20 @@ export default async function FirstVisitPage() {
         imageAlt={images.first_visit_hero?.alt}
       />
 
-      <section className="py-16 md:py-24">
-        <Container>
-          <SectionHeading en="Space">頑張る男が、静かに力を抜ける空間</SectionHeading>
-          <FadeIn>
-            <div className="mx-auto max-w-2xl space-y-4 text-sm leading-loose text-charcoal-light">
-              <p>
-                落ち着いた照明、歌詞のない静かな音楽、さりげない香り。
-                日常の騒がしさから少し離れ、深く休むための男性専用空間です。
-              </p>
-              <p>
-                目を閉じ、身体の力を抜き、すべてをプロに任せる。
-                髪や顔を整えながら、誰のためでもなく、自分のために過ごす
-                「何もしなくていい時間」をお楽しみください。
-              </p>
-            </div>
-          </FadeIn>
-        </Container>
-      </section>
+      <PageFacts
+        settings={settings}
+        section="first_visit_top"
+        items={[
+          { value: first.campaignPrice, unit: "〜", label: "カット＋顔そり＋ヘッドスパ" },
+          { value: first.duration.replace("約", "").replace("分", ""), unit: "分〜", label: "初回の時間の目安" },
+          { value: "手ぶら", label: "そのままお越しください" },
+          { value: "男性専用", label: "知識はいりません" },
+        ]}
+        note="料金は税込です。"
+        message={"何を選べばよいか\n分からなくても、大丈夫です。"}
+      />
 
-      <section className="bg-paper-dark py-16 md:py-24">
+      <section className="py-16 md:py-24">
         <Container>
           <SectionHeading en="Flow">初回の流れ</SectionHeading>
           <FadeIn>
@@ -80,34 +78,63 @@ export default async function FirstVisitPage() {
         </Container>
       </section>
 
-      <section className="py-16 md:py-24">
+      <section className="bg-paper-dark py-16 md:py-24">
         <Container>
           <SectionHeading en="Scalp Check">
             「自分の頭皮を知る」体験
           </SectionHeading>
           <FadeIn>
             <div className="mx-auto max-w-2xl space-y-4 text-sm leading-loose text-charcoal-light">
-              <p>
-                初回にはマイクロスコープでの頭皮診断が含まれます。専用のマイクロスコープで拡大した頭皮を、モニターでご自身の目でも確認していただきます。
+              <p className="text-center text-base">
+                <Mark>頭皮の色、髪の太さ、髪の密度。</Mark>
               </p>
               <p>
-                頭皮の色、髪の太さ、髪の密度。普段は見えない部分を知ることが、これからのケアの出発点になります。
-                施術の前後で比較できる場合は、その変化も一緒に確認します。
+                専用のマイクロスコープで拡大した頭皮を、モニターでご自身の目でも確認していただきます。普段は見えない部分を知ることが、これからのケアの出発点になります。
               </p>
+              <p>施術の前後で比較できる場合は、その変化も一緒に確認します。</p>
             </div>
-            <div className="mt-10 text-center">
+            <div className="mx-auto mt-8 max-w-sm">
               <Link
                 href="/menu/first-grooming"
-                className="border-b border-brown pb-0.5 text-sm text-brown transition-opacity hover:opacity-70"
+                className="block rounded-md border-2 border-accent bg-white py-3.5 text-center font-bold text-accent transition-opacity hover:opacity-70"
               >
-                初回グルーミングコースを見る
+                初回のコースと料金を見る ›
               </Link>
             </div>
           </FadeIn>
         </Container>
       </section>
 
-      <section className="bg-paper-dark py-16 md:py-24">
+      <section className="bg-ink py-16 text-paper md:py-24">
+        <Container>
+          <SectionHeading en="Space" tone="light">
+            頑張る男が、
+            <br className="sm:hidden" />
+            静かに力を抜ける空間
+          </SectionHeading>
+          <FadeIn>
+            <div className="mx-auto max-w-2xl space-y-5 text-center text-sm leading-loose text-beige">
+              <p>
+                落ち着いた照明。歌詞のない静かな音楽。
+                <br />
+                さりげない香り。
+              </p>
+              <p className="text-lg font-bold text-marker">何もしなくていい時間を。</p>
+              <p>
+                目を閉じ、身体の力を抜き、
+                <br className="sm:hidden" />
+                すべてをプロに任せる。
+                <br />
+                誰のためでもなく、
+                <br className="sm:hidden" />
+                自分のために過ごしてください。
+              </p>
+            </div>
+          </FadeIn>
+        </Container>
+      </section>
+
+      <section className="py-16 md:py-24">
         <Container>
           <SectionHeading en="Q&A">よくあるご質問</SectionHeading>
           <FadeIn>

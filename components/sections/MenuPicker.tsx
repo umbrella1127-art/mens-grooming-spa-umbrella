@@ -1,10 +1,12 @@
 // /menu の先頭に置く「選び方」。長い一覧の前に、目的から4つに絞って示す。
 // コースの内容・価格は lib/first-grooming.ts と lib/menu-list.ts を情報源にし、ここでは新しい価格を書かない。
 import Link from "next/link";
+import { Label } from "@/components/ui/Emphasis";
 import FadeIn from "@/components/ui/FadeIn";
 import Container from "@/components/ui/Container";
 import SectionHeading from "@/components/ui/SectionHeading";
 import { FIRST_GROOMING_COURSES } from "@/lib/first-grooming";
+import { heavy } from "@/lib/heavy-font";
 import { MENU_PICK_TERMS, MENU_PICK_TERMS_NOTE } from "@/lib/menu-list";
 
 const course = (key: string) => FIRST_GROOMING_COURSES.find((c) => c.key === key)!;
@@ -67,16 +69,16 @@ export default function MenuPicker() {
               <Link
                 key={p.name}
                 href={p.href}
-                className={`relative block rounded-sm border p-5 transition-colors hover:bg-paper-dark ${
-                  p.recommended ? "border-brown bg-paper" : "border-beige bg-paper"
+                className={`relative block rounded-md bg-white p-5 transition-colors hover:border-accent ${
+                  p.recommended ? "border-2 border-accent" : "border border-beige"
                 }`}
               >
                 {p.recommended && (
-                  <span className="absolute -top-2.5 left-4 rounded-sm bg-brown px-2 py-0.5 text-[10px] tracking-wider text-paper">
-                    おすすめ
+                  <span className="absolute -top-3.5 left-4">
+                    <Label>おすすめ</Label>
                   </span>
                 )}
-                <p className="font-serif-jp text-[15px] leading-relaxed text-ink">{p.concern}</p>
+                <p className="text-[17px] font-bold leading-relaxed text-ink">{p.concern}</p>
                 <p className="mt-3 text-xs tracking-wider text-brown">{p.name}</p>
                 <ul className="mt-2 flex flex-wrap gap-1.5">
                   {p.includes.map((inc) => (
@@ -88,16 +90,19 @@ export default function MenuPicker() {
                     </li>
                   ))}
                 </ul>
-                <p className="mt-3 font-serif-jp text-lg text-brown">
-                  {p.price}
-                  <span className="ml-1 text-[11px] text-greige">税込</span>
+                <p className="mt-3 flex items-end justify-between text-accent">
+                  <span className={`${heavy.className} text-[28px] leading-tight`}>
+                    {p.price}
+                    <span className="ml-1 font-sans-jp text-xs font-normal text-charcoal-light">税込</span>
+                  </span>
+                  <span aria-hidden="true" className="text-2xl leading-none">›</span>
                 </p>
               </Link>
             ))}
           </div>
 
           <div className="mx-auto mt-10 max-w-2xl rounded-sm border border-beige bg-paper-dark px-5 py-5">
-            <p className="text-sm text-ink">「月」「浄」は、ヘッドスパの内容の名前です</p>
+            <p className="font-bold text-ink">「月」「浄」は、ヘッドスパの内容の名前です</p>
             <dl className="mt-3 space-y-2 text-xs leading-relaxed text-charcoal-light">
               {MENU_PICK_TERMS.map((t) => (
                 <div key={t.term} className="flex gap-3">
@@ -106,7 +111,7 @@ export default function MenuPicker() {
                 </div>
               ))}
             </dl>
-            <p className="mt-3 text-xs leading-relaxed text-greige">{MENU_PICK_TERMS_NOTE}</p>
+            <p className="mt-3 text-xs leading-relaxed text-charcoal-light">{MENU_PICK_TERMS_NOTE}</p>
             <p className="mt-2 text-xs">
               <Link href="/menu/head-spa" className="border-b border-brown pb-0.5 text-brown hover:opacity-70">
                 ヘッドスパの内容と、睡眠のデータを見る

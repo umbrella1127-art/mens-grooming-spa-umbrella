@@ -17,7 +17,7 @@ export default function PriceLabel({
 }) {
   if (menu.price_status === "hidden") {
     return menu.price_note ? (
-      <span className={`text-sm text-greige ${className}`}>{menu.price_note}</span>
+      <span className={`text-sm font-bold text-charcoal-light ${className}`}>{menu.price_note}</span>
     ) : null;
   }
   if (menu.price_status === "tbd" || menu.price_yen == null) {
@@ -33,7 +33,7 @@ export default function PriceLabel({
         ¥{menu.price_yen.toLocaleString()}
       </span>
       {menu.price_note && (
-        <span className="ml-1 text-xs text-greige">{menu.price_note}</span>
+        <span className="ml-1 text-xs text-charcoal-light">{menu.price_note}</span>
       )}
     </span>
   );

@@ -8,6 +8,8 @@ import FadeIn from "@/components/ui/FadeIn";
 import SectionHeading from "@/components/ui/SectionHeading";
 import { getImages, getSettings } from "@/lib/cms";
 import { buildMetadata } from "@/lib/seo";
+import PageFacts from "@/components/sections/PageFacts";
+import { Mark } from "@/components/ui/Emphasis";
 
 export const revalidate = 3600;
 
@@ -62,6 +64,17 @@ export default async function AboutPage() {
         imageAlt={images.owner_cutting?.alt}
       />
 
+      <PageFacts
+        settings={settings}
+        section="about_top"
+        items={[
+          { value: "28", unit: "年", label: "理容師歴" },
+          { value: "15", unit: "年以上", label: "ヘッドスパに向き合って" },
+          { value: "6", unit: "つ", label: "学んできた資格・講座" },
+        ]}
+        message={"「最近、少し疲れて見える」\nそのくらいの相談から、どうぞ。"}
+      />
+
       <section className="py-16 md:py-24">
         <Container>
           <div className="grid items-start gap-10 md:grid-cols-5">
@@ -79,7 +92,7 @@ export default async function AboutPage() {
             <FadeIn delay={150} className="md:col-span-3">
               <p className="mb-1 text-xs tracking-[0.25em] text-brown">OWNER</p>
               <h2 className="mb-6 text-2xl text-ink">井上 孝志</h2>
-              <h3 className="mb-4 text-lg text-ink">
+              <h3 className="mb-4 text-xl font-bold! leading-relaxed text-ink">
                 疲れを、「年齢のせい」で終わらせたくない。
               </h3>
               <div className="space-y-4 text-sm leading-loose text-charcoal-light">
@@ -95,7 +108,7 @@ export default async function AboutPage() {
                 <p>そんな私を変えたのが、インナービューティーとの出会いでした。</p>
                 <p>
                   食事を見直し、身体の内側から整えることで、体重は79.5kgから63kgへ。
-                  変わったのは体型だけではありません。肌の調子が整い、疲れを
+                  <Mark>変わったのは体型だけではありません。</Mark>肌の調子が整い、疲れを
                   引きずりにくくなり、何より自分自身に前向きになれました。
                 </p>
                 <p>
@@ -112,7 +125,7 @@ export default async function AboutPage() {
         <Container>
           <FadeIn>
             <div className="mx-auto max-w-2xl space-y-4 text-sm leading-loose text-charcoal-light">
-              <h3 className="mb-2 text-lg text-ink">
+              <h3 className="mb-2 text-xl font-bold! leading-relaxed text-ink">
                 頑張ることには慣れていても、休むことには慣れていない。
               </h3>
               <p>
@@ -131,7 +144,7 @@ export default async function AboutPage() {
                 身体の変化に気づいていても、「まだ大丈夫」「年齢だから仕方がない」と、
                 そのまま頑張り続けてしまう。
               </p>
-              <p>私自身も同じ世代だからこそ、その感覚がよく分かります。</p>
+              <p><Mark>私自身も同じ世代だからこそ、その感覚がよく分かります。</Mark></p>
               <p>だから私が、15年以上にわたって大切にしてきたのがヘッドスパです。</p>
               <p>
                 私にとってヘッドスパは、ただ頭をほぐすための施術ではありません。
@@ -143,7 +156,7 @@ export default async function AboutPage() {
               <p>
                 その日の疲れ方や頭皮の状態は、一人ひとり違います。だからこそ、
                 決められた施術を繰り返すのではなく、目の前のお客様の状態を見ながら、
-                必要なケアを考えることを大切にしています。
+                <Mark>必要なケアを考えることを大切にしています。</Mark>
               </p>
             </div>
           </FadeIn>
@@ -154,7 +167,7 @@ export default async function AboutPage() {
         <Container>
           <FadeIn>
             <div className="mx-auto max-w-2xl space-y-4 text-sm leading-loose text-charcoal-light">
-              <h3 className="mb-2 text-lg text-ink">
+              <h3 className="mb-2 text-xl font-bold! leading-relaxed text-ink">
                 メニューを増やしたかったわけではありません。
               </h3>
               <p>
@@ -172,7 +185,7 @@ export default async function AboutPage() {
                 気持ちが前向きになり、内側を整えることで、その変化を支えやすくなる。
               </p>
               <p>
-                目の前の一人の悩みに、もっと深く応えたい。そう考えて必要なケアを
+                目の前の一人の悩みに、<Mark>もっと深く応えたい。</Mark>そう考えて必要なケアを
                 一つずつ増やしてきた結果が、今のumbrellaです。
               </p>
             </div>
@@ -185,7 +198,7 @@ export default async function AboutPage() {
         <Container>
           <FadeIn>
             <div className="mx-auto max-w-2xl space-y-4 text-sm leading-loose text-charcoal-light">
-              <h3 className="mb-2 text-lg text-ink">
+              <h3 className="mb-2 text-xl font-bold! leading-relaxed text-ink">
                 疲れも、髪も、肌も。男のメンテナンスを、ひとつの場所で。
               </h3>
                 <p>
@@ -201,7 +214,7 @@ export default async function AboutPage() {
                   だからumbrellaでは、ヘッドスパを中心に、髪・頭皮・肌・身体まで、
                   そのときの自分に必要なケアをまとめて相談できます。
                 </p>
-                <p>すべてのメニューを受ける必要はありません。</p>
+                <p><Mark>すべてのメニューを受ける必要はありません。</Mark></p>
                 <p>今感じている疲れや変化を聞き、必要なケアだけをご提案します。</p>
                 <p>
                   落ち着いた照明と静かな音楽の中で、目を閉じ、何も考えず、
@@ -220,7 +233,7 @@ export default async function AboutPage() {
         <Container>
           <FadeIn>
             <div className="mx-auto max-w-2xl space-y-4 text-sm leading-loose text-charcoal-light">
-              <h3 className="mb-2 text-lg text-ink">
+              <h3 className="mb-2 text-xl font-bold! leading-relaxed text-ink">
                 いくつになっても、かっこよくいたい。
               </h3>
                 <p>口にすることは少なくても、</p>
@@ -251,7 +264,7 @@ export default async function AboutPage() {
                   まとめて相談できる場所を目指しています。
                 </p>
                 <p>
-                  無理に若作りをするのではなく、年齢を重ねた今の自分に似合う、
+                  <Mark>無理に若作りをするのではなく、</Mark>年齢を重ねた今の自分に似合う、
                   清潔感と若々しさを整える。
                 </p>
                 <p>鏡を見たときに、少し自信が持てる。</p>
@@ -267,7 +280,7 @@ export default async function AboutPage() {
                   「髪や肌が変わってきた気がする」
                 </p>
                 <p>そのくらいの相談から、お聞かせください。</p>
-                <p>「この人になら、相談できる」</p>
+                <p><Mark>「この人になら、相談できる」</Mark></p>
                 <p>そう思っていただける存在であることを、大切にしています。</p>
             </div>
           </FadeIn>
@@ -278,7 +291,7 @@ export default async function AboutPage() {
         <Container>
           <FadeIn>
             <div className="mx-auto max-w-2xl space-y-4 text-sm leading-loose text-charcoal-light">
-              <h3 className="mb-2 text-lg text-ink">
+              <h3 className="mb-2 text-xl font-bold! leading-relaxed text-ink">
                 まずは、ヘッドスパを受けてほしい。
               </h3>
               <p>
@@ -299,7 +312,7 @@ export default async function AboutPage() {
                 <br />
                 「今の自分を変えてみたい」
               </p>
-              <p>その気持ちがあれば、十分です。</p>
+              <p><Mark>その気持ちがあれば、十分です。</Mark></p>
               <p>
                 まずは一度、私が15年以上向き合ってきたヘッドスパを受けてみてください。
               </p>
@@ -312,7 +325,7 @@ export default async function AboutPage() {
                   href={settings.line_url}
                   ctaType="line_inline"
                   section="about_mid"
-                  className="inline-block rounded-sm bg-charcoal px-8 py-3 text-sm tracking-wider text-paper transition-opacity hover:opacity-85"
+                  className="inline-block w-full max-w-sm rounded-md bg-line-green py-4 text-lg font-bold text-white transition-opacity hover:opacity-85"
                 >
                   {settings.cta_primary_label}
                 </LineCtaLink>

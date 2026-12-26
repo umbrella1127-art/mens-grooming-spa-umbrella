@@ -10,10 +10,11 @@ import SectionHeading from "@/components/ui/SectionHeading";
 import { getImages, getSettings } from "@/lib/cms";
 import {
   FIRST_GROOMING_COURSES,
-  FIRST_GROOMING_LEAD,
   FIRST_GROOMING_NOTE,
 } from "@/lib/first-grooming";
 import { buildMetadata } from "@/lib/seo";
+import LineCtaLink from "@/components/analytics/LineCtaLink";
+import { Label, Mark } from "@/components/ui/Emphasis";
 
 export const revalidate = 3600;
 
@@ -44,16 +45,11 @@ export default async function FirstGroomingPage() {
       <section className="py-16 md:py-24">
         <Container>
           <SectionHeading en="First Grooming">
-            初めてのumbrellaを、3つの整え方から。
+            初めてのumbrellaを、
+            <br />
+            3つの整え方から。
           </SectionHeading>
           <FadeIn>
-            <div className="mx-auto mb-10 max-w-2xl space-y-4 text-sm leading-loose text-charcoal-light">
-              {FIRST_GROOMING_LEAD.map((text) => (
-                <p key={text} className="whitespace-pre-line">
-                  {text}
-                </p>
-              ))}
-            </div>
             <div className="grid gap-6 md:grid-cols-3">
               {FIRST_GROOMING_COURSES.map(({ key, ...course }) => (
                 <CampaignPriceCard key={key} {...course} />
@@ -62,6 +58,28 @@ export default async function FirstGroomingPage() {
             <p className="mx-auto mt-8 max-w-2xl whitespace-pre-line text-center text-sm leading-loose text-charcoal-light">
               {FIRST_GROOMING_NOTE}
             </p>
+            <div className="mx-auto mt-10 max-w-2xl rounded-md border border-beige bg-white px-5 py-6 text-center">
+              <Label>カットなしもOK</Label>
+              <p className="mt-3 text-ink">
+                <Mark>ヘッドスパだけの予約も、歓迎です。</Mark>
+              </p>
+              <p className="mt-2 text-sm leading-loose text-charcoal-light">
+                「ヘッドスパだけで予約するのは申し訳ない」と、
+                <br className="hidden sm:inline" />
+                気を遣う必要はありません。フェイシャルだけのご来店もどうぞ。
+              </p>
+              <div className="mx-auto mt-5 max-w-sm">
+                <LineCtaLink
+                  href={settings.line_url}
+                  ctaType="line_inline"
+                  section="first_grooming_courses"
+                  menu="first_grooming"
+                  className="block w-full rounded-md bg-line-green py-4 text-center text-lg font-bold text-white transition-opacity hover:opacity-85"
+                >
+                  {settings.cta_primary_label}
+                </LineCtaLink>
+              </div>
+            </div>
           </FadeIn>
         </Container>
       </section>
@@ -105,7 +123,7 @@ export default async function FirstGroomingPage() {
                 </p>
               </div>
             </div>
-            <p className="mt-8 text-center text-xs text-greige">
+            <p className="mt-8 text-center text-xs text-charcoal-light">
               詳しくは
               <Link href="/first-visit" className="mx-1 border-b border-greige">
                 初めての方へ

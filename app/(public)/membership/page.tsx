@@ -5,6 +5,7 @@ import FadeIn from "@/components/ui/FadeIn";
 import SectionHeading from "@/components/ui/SectionHeading";
 import { getSettings } from "@/lib/cms";
 import { buildMetadata } from "@/lib/seo";
+import { Mark } from "@/components/ui/Emphasis";
 
 export const revalidate = 3600;
 
@@ -42,7 +43,7 @@ export default async function MembershipPage() {
                 毎月のメンテナンスとしてご利用いただける制度です。
               </p>
               <p>
-                初回から会員になっていただく必要はまったくありません。
+                <Mark>初回から会員になっていただく必要はまったくありません。</Mark>
                 何度か通っていただいて、「ここに毎月任せたい」と思えたら。
                 そのときに、ご案内させてください。
               </p>

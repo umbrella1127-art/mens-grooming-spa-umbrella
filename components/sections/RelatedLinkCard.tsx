@@ -21,7 +21,7 @@ export default function RelatedLinkCard({
   return (
     <Link
       href={href}
-      className="group mx-auto flex max-w-2xl items-center gap-5 overflow-hidden rounded-sm border border-beige bg-paper transition-colors hover:border-brown"
+      className="group mx-auto flex max-w-2xl items-center gap-5 overflow-hidden rounded-md border border-beige bg-white transition-colors hover:border-accent"
     >
       {imageUrl && (
         <div className="relative h-24 w-24 shrink-0 overflow-hidden sm:h-28 sm:w-32">
@@ -39,11 +39,11 @@ export default function RelatedLinkCard({
           {eyebrow && (
             <p className="mb-1 text-xs tracking-wider text-brown">{eyebrow}</p>
           )}
-          <p className="mb-1 font-serif-jp text-base text-ink">{title}</p>
+          <p className="mb-1 font-bold text-ink">{title}</p>
           <p className="text-xs text-charcoal-light">{description}</p>
         </div>
         <ArrowRight
-          className="h-4 w-4 shrink-0 text-greige transition-transform group-hover:translate-x-1 group-hover:text-brown"
+          className="h-4 w-4 shrink-0 text-accent transition-transform group-hover:translate-x-1 "
           strokeWidth={1.75}
           aria-hidden="true"
         />

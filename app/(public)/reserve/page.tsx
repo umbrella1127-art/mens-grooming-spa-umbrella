@@ -1,12 +1,13 @@
-import LineCtaLink from "@/components/analytics/LineCtaLink";
 import CtaSection from "@/components/sections/CtaSection";
-import FlowSteps from "@/components/sections/FlowSteps";
 import PageHero from "@/components/sections/PageHero";
 import Container from "@/components/ui/Container";
 import FadeIn from "@/components/ui/FadeIn";
 import SectionHeading from "@/components/ui/SectionHeading";
 import { getSettings } from "@/lib/cms";
 import { buildMetadata } from "@/lib/seo";
+import LineSteps from "@/components/lp/LineSteps";
+import { Mark } from "@/components/ui/Emphasis";
+import { heavy } from "@/lib/heavy-font";
 
 export const revalidate = 3600;
 
@@ -19,23 +20,17 @@ export async function generateMetadata() {
   });
 }
 
-const RESERVE_FLOW = [
+const NOTES = [
   {
-    title: "公式LINEを友だち追加",
-    body: "下のボタンからLINEを開いて、友だち追加してください。",
+    title: "完全予約制です",
+    body: "一人ひとりの時間をしっかり確保するため、予約枠を限定しています。",
   },
   {
-    title: "希望を送る",
-    body: "希望メニュー（決まっていなければ「相談したい」でOK）と、ご希望の日時候補をお送りください。",
+    title: "メニューが決まっていなくても大丈夫です",
+    body: "「どれを選べばいいか分からない」とお送りください。",
   },
-  {
-    title: "空き状況のご連絡",
-    body: "空き状況を確認して、LINEでご連絡します。この時点で予約確定です。",
-  },
-  {
-    title: "ご来店",
-    body: "当日は手ぶらでどうぞ。無料駐車場19台をご利用いただけます。",
-  },
+  { title: "日程変更・キャンセルもLINEで", body: "変更があるときは、LINEからご連絡ください。" },
+  { title: "当日は手ぶらでどうぞ", body: "無料駐車場19台をご利用いただけます。" },
 ];
 
 export default async function ReservePage() {
@@ -51,25 +46,20 @@ export default async function ReservePage() {
         }
       />
 
-      <section className="py-16 md:py-24">
+      <section className="py-14 md:py-24">
         <Container>
-          <SectionHeading en="How to">ご予約の流れ</SectionHeading>
-          <FadeIn>
-            <div className="mx-auto max-w-2xl">
-              <FlowSteps steps={RESERVE_FLOW} />
-            </div>
-            <div className="mt-12 text-center">
-              <LineCtaLink
-                href={settings.line_url}
-                ctaType="line_inline"
-                section="reserve_flow"
-                className="inline-block rounded-sm bg-ink px-10 py-4 text-sm tracking-wider text-paper transition-opacity hover:opacity-85"
-              >
-                {settings.cta_primary_label}
-              </LineCtaLink>
-              <p className="mt-4 text-xs text-greige">{settings.cta_sub_label}</p>
-            </div>
-          </FadeIn>
+          <h2 className="mb-8 text-center text-2xl text-ink md:text-3xl">
+            予約は、LINEで
+            <span className={`${heavy.className} mx-1 text-5xl text-accent`}>1</span>分。
+          </h2>
+          <div className="mx-auto max-w-[520px]">
+            <LineSteps settings={settings} section="reserve_flow" menu="reserve" />
+            <p className="mt-7 text-center text-sm text-charcoal-light">
+              <Mark>お店からの返事で、予約確定です。</Mark>
+              <br />
+              {settings.cta_sub_label}
+            </p>
+          </div>
         </Container>
       </section>
 
@@ -77,10 +67,13 @@ export default async function ReservePage() {
         <Container>
           <SectionHeading en="Note">ご予約にあたって</SectionHeading>
           <FadeIn>
-            <ul className="mx-auto max-w-2xl space-y-3 text-sm leading-loose text-charcoal-light">
-              <li>・当店は完全予約制です。一人ひとりの時間をしっかり確保するため、予約枠を限定しています。</li>
-              <li>・メニューが決まっていなくても大丈夫です。「どれを選べばいいか分からない」とお送りください。</li>
-              <li>・日程変更・キャンセルもLINEからご連絡ください。</li>
+            <ul className="mx-auto max-w-2xl">
+              {NOTES.map((n) => (
+                <li key={n.title} className="border-b border-beige py-4">
+                  <p className="font-bold text-ink">{n.title}</p>
+                  <p className="text-sm leading-loose text-charcoal-light">{n.body}</p>
+                </li>
+              ))}
             </ul>
           </FadeIn>
         </Container>

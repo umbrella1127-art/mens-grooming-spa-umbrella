@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import LineCtaLink from "@/components/analytics/LineCtaLink";
 import CampaignBanner from "@/components/sections/CampaignBanner";
+import CampaignPriceCard from "@/components/sections/CampaignPriceCard";
 import CtaSection from "@/components/sections/CtaSection";
 import FaqList from "@/components/sections/FaqList";
 import YearEndHoursCard from "@/components/sections/YearEndHoursCard";
@@ -283,34 +284,16 @@ export default async function TopPage() {
           <FadeIn>
             <div className="mx-auto grid max-w-xl gap-4 lg:max-w-none lg:grid-cols-3">
               {FIRST_GROOMING_COURSES.map((c) => (
-                <div
+                <CampaignPriceCard
                   key={c.key}
-                  className={`relative rounded-md bg-white p-5 ${
-                    c.recommended ? "border-2 border-accent" : "border border-beige"
-                  }`}
-                >
-                  {c.recommended && (
-                    <span className="absolute -top-3.5 left-4">
-                      <Label>迷ったら、これ</Label>
-                    </span>
-                  )}
-                  <h3 className="font-sans-jp! text-xl font-bold! tracking-normal! text-ink">
-                    {c.nameJa}
-                  </h3>
-                  <p className="text-xs tracking-wider text-brown">
-                    {c.nameEn}・{c.duration}
-                  </p>
-                  <p className="mt-3 text-sm leading-relaxed text-charcoal">{c.content}</p>
-                  <p className="mt-3 border-t border-beige pt-3 text-xs text-charcoal-light">
-                    通常価格 <span className="line-through">{c.originalPrice}</span>　キャンペーン価格
-                  </p>
-                  <p className={`${big} text-[34px] leading-tight text-accent`}>
-                    {c.campaignPrice}
-                    <span className="ml-1 font-sans-jp text-xs font-normal text-charcoal-light">
-                      （税込）
-                    </span>
-                  </p>
-                </div>
+                  nameEn={c.nameEn}
+                  nameJa={c.nameJa}
+                  duration={c.duration}
+                  content={c.content}
+                  originalPrice={c.originalPrice}
+                  campaignPrice={c.campaignPrice}
+                  recommended={c.recommended}
+                />
               ))}
             </div>
             <div className="mt-8 text-center">
