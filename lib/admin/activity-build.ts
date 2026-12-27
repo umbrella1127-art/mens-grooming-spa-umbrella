@@ -3,7 +3,7 @@
 // 出どころ: agent_runs（Threads・サイト・クラウドの定期実行）/ analysis_runs + agent_tasks（HPB）/
 //           run_reflections（振り返り）/ pipeline_issues（異常）/ experiments（サイト改善）
 
-export type SlotState = "running" | "ok" | "partial" | "error" | "stalled" | "waiting" | "planned" | "missing" | "untracked";
+export type SlotState = "running" | "reply" | "ok" | "partial" | "error" | "stalled" | "waiting" | "planned" | "missing" | "untracked";
 
 /**
  * 定期実行の時間割。実体は scripts/threads/schedule/register-tasks.ps1・scripts/site/register-task.ps1（Windows）、
@@ -48,9 +48,7 @@ const SCHEDULE: ScheduleDef[] = [
   { time: "07:00", routine: "threads:care", label: "点検（異常・改善案の仕分け）", team: "Threads", agent: "threads-caretaker", on: every },
   { time: "07:30", routine: "threads:library", label: "週次の知識整理", team: "Threads", agent: "threads-librarian", on: dows(0) },
   { time: "08:00", routine: "threads:post1", label: "Threads 1本目を投稿", team: "Threads", on: every },
-  { time: "09:00", routine: "数字の共有リマインド", label: "数字の共有リマインド", team: "企画", on: dows(1, 2) },
-  { time: "09:00", routine: "コンテンツ企画（週3）", label: "コンテンツ企画（週3）", team: "企画", on: dows(1, 3, 5) },
-  { time: "09:15", routine: "site:weekly", label: "GA4の週次分析（流入元・ページ別）", team: "サイト", agent: "ga4-analyst", on: dows(0) },
+  { time: "06:00", routine: "site:weekly", label: "週次の数字の取り込みと分析（GA4・検索・Googleマップ）", team: "サイト", agent: "ga4-analyst", on: dows(0) },
   { time: "09:30", routine: "threads:watch", label: "未投稿の見張り", team: "Threads", on: every },
   { time: "10:00", routine: "hpb:monthly", label: "HPB月次分析（締め翌日）", team: "HPB", agent: "hpb-orchestrator", on: isClosingFriday },
   { time: "10:00", routine: "hpb:midcheck", label: "HPB中間チェック", team: "HPB", on: (x) => x.day === 15, untracked: true },
@@ -59,6 +57,7 @@ const SCHEDULE: ScheduleDef[] = [
   { time: "12:30", routine: "threads:post2", label: "Threads 2本目を投稿", team: "Threads", on: every },
   { time: "14:00", routine: "threads:watch", label: "未投稿の見張り", team: "Threads", on: every },
   { time: "19:00", routine: "threads:post3", label: "Threads 3本目を投稿", team: "Threads", on: every },
+  { time: "19:00", routine: "gbp:posts", label: "来週の投稿をまとめて確認して予約（GBP・HPBブログ・サイトのブログ）", team: "企画", agent: "gbp-writer", on: dows(0) },
   { time: "20:30", routine: "threads:watch", label: "未投稿の見張り", team: "Threads", on: every },
   { time: "19:10", routine: "threads:owner-remind", label: "井上さんへの記録リマインド", team: "Threads", on: dows(0, 6) },
   { time: "23:10", routine: "threads:owner-remind", label: "井上さんへの記録リマインド", team: "Threads", on: dows(2, 5) },
@@ -96,6 +95,7 @@ export interface NowItem {
   who: string;
   since: string;
   stalled: boolean;
+  awaitingReply: boolean;
 }
 
 export interface TreeNode {
@@ -147,6 +147,10 @@ function slotEpoch(dayIso: string, hhmm: string) {
 }
 
 const STALL_MS = 3 * 3_600_000;
+// 人の返事を待っている実行の目印。scripts/gbp/gbp_post.py・scripts/monitor/watchdog.py の WAITING_MARK と同じ言葉にする
+const WAITING_MARK = "お返事待ち";
+// 次の回（週1）を過ぎても待ったままなら、止まっている扱いに戻す
+const REPLY_LIMIT_MS = 8 * 24 * 3_600_000;
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 export interface RawActivity {
@@ -189,6 +193,8 @@ export function buildActivity(raw: RawActivity, nowMs: number): ActivityData {
     summary: r.summary ?? `${r.month}`,
   }));
   const allRuns = [...runs, ...hpbRuns];
+  const awaitingReply = (r: Run) =>
+    r.status === "running" && r.summary === WAITING_MARK && nowMs - runTime(r) <= REPLY_LIMIT_MS;
 
   // ---- 今日の時間割（予定と実際の実行を突き合わせる）
   const todaysRuns = allRuns
@@ -208,7 +214,11 @@ export function buildActivity(raw: RawActivity, nowMs: number): ActivityData {
 
     let state: SlotState;
     if (run) {
-      state = run.status === "running" && nowMs - runTime(run) > STALL_MS ? "stalled" : run.status;
+      state = awaitingReply(run)
+        ? "reply"
+        : run.status === "running" && nowMs - runTime(run) > STALL_MS
+          ? "stalled"
+          : run.status;
     } else if (s.untracked) {
       state = "untracked";
     } else if (nowMs < at) {
@@ -240,7 +250,8 @@ export function buildActivity(raw: RawActivity, nowMs: number): ActivityData {
         label: ROUTINE_LABEL[r.routine] ?? r.routine,
         who: r.routine.startsWith("hpb:") ? "HPB 統括" : r.routine.split(":")[0],
         since: r.startedAt ?? "",
-        stalled: nowMs - runTime(r) > STALL_MS,
+        stalled: !awaitingReply(r) && nowMs - runTime(r) > STALL_MS,
+        awaitingReply: awaitingReply(r),
       })),
     ...tasks
       .filter((t) => t.status === "running" && t.started_at)
@@ -250,6 +261,7 @@ export function buildActivity(raw: RawActivity, nowMs: number): ActivityData {
         who: roster.get(t.agent)?.name ?? t.agent,
         since: t.started_at as string,
         stalled: nowMs - new Date(t.started_at as string).getTime() > STALL_MS,
+        awaitingReply: false,
       })),
   ];
 

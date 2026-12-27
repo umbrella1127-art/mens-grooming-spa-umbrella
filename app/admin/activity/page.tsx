@@ -10,6 +10,7 @@ export const dynamic = "force-dynamic";
 
 const STATE: Record<SlotState, { label: string; tone: Tone }> = {
   running: { label: "実行中", tone: "info" },
+  reply: { label: "お返事待ち", tone: "warn" },
   ok: { label: "完了", tone: "ok" },
   partial: { label: "一部のみ", tone: "warn" },
   error: { label: "失敗", tone: "bad" },
@@ -109,7 +110,9 @@ export default async function ActivityPage() {
                   {d.now.map((n) => (
                     <li key={n.key} className="text-[12.5px]">
                       <div className="flex flex-wrap items-center gap-2">
-                        <Badge tone={n.stalled ? "bad" : "info"}>{n.stalled ? "止まっている可能性" : "実行中"}</Badge>
+                        <Badge tone={STATE[n.stalled ? "stalled" : n.awaitingReply ? "reply" : "running"].tone}>
+                          {STATE[n.stalled ? "stalled" : n.awaitingReply ? "reply" : "running"].label}
+                        </Badge>
                         <span className="text-ink">{n.label}</span>
                       </div>
                       <p className="text-[11px] text-greige">
