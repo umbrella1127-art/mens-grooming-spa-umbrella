@@ -55,8 +55,18 @@ user-invocable: false
 ```
 python scripts/improve/improve.py draft --proposal <改善案id> --summary "<何を直したか1行>" \
   --metric <指標> --target <対象> \
+  --plain-title "<何を直すか。やさしい言葉で1文>" \
+  --plain-why "<いま困っていること>" \
+  --plain-after "<直すとどうなるか>" \
   --change <リポジトリ内のパス>=scripts/improve/_work/<改善案id>/<ファイル名>
 ```
+- **`--plain-*` は井上さんが画面で読む説明（必須）。井上さんはこれだけを読んで、OKかやめておくかを決める。**
+  `--summary` は担当どうしの言葉でよいが、`--plain-*` は `.claude/skills/plain-report/SKILL.md` の書き方で書く
+  - 英語・ファイル名・コマンド・表や列の名前・担当の内部の名前（threads-care など）・記号を書かない（入っているとスクリプトが拒否する）
+  - 「何の担当の・どんな作業が・どう困っていて・直すとどう楽になるか」を、お店の人に話すつもりで書く
+  - 例 ×「tdb.py --context の未解決の異常を10件で切らず全件出す」
+    → ○ title「点検のとき、まだ直っていない異常を全部見えるようにする」／why「いまは新しい10件しか表示されず、それより古い異常が見えませんでした。」／after「古い問題が放っておかれにくくなります。」
+  - OKのあとに人の作業が要る・慎重に見てほしい点があるときだけ `--plain-todo "<気をつけること>"` を足す
 - 結果の gate（auto / approval / forbidden）と理由をそのまま報告に書く
 - forbidden で却下されたら、それ以上いじらない（人が判断する）
 - 「1日に作れる変更は2件まで」と出たら、今日はそこで止める

@@ -4,7 +4,11 @@
   下書き（修繕担当が呼ぶ）:
     python scripts/improve/improve.py draft --proposal 12 --summary "反応0が続く日の手順を足す" \
       --metric run_error_rate --target threads:validate \
+      --plain-title "反応が0の日が続いたときの進め方を、手順書に書き足す" \
+      --plain-why "反応が0の日が続いたとき、担当がどうするか決まっていませんでした。" \
+      --plain-after "決まった進め方で動くので、止まったり迷ったりしなくなります。" \
       --change .claude/skills/threads-validate/SKILL.md=scripts/improve/_work/12/SKILL.md
+      → --plain-* は井上さんが画面で読む、やさしい言葉の説明（必須）。ファイル名・英語・記号・担当の内部の名前を書かない
       → 差分を出し gate.py で auto / approval / forbidden に仕分け、auto-improve/<id> ブランチにコミットする
         auto は main に反映（fast-forward。ただし AUTO_APPLY=False の間は承認待ち）、
         approval は承認待ち（Discord・/admin/activity）、forbidden は却下
@@ -146,6 +150,31 @@ def resolve_proposal(con, pid, status, note):
 
 # ---------- 下書き ----------
 
+PLAIN_LABEL = {"title": "--plain-title", "why": "--plain-why", "after": "--plain-after", "todo": "--plain-todo"}
+PLAIN_ALLOWED_WORDS = ("Threads", "Discord", "Claude", "Google", "LINE", "OK")
+
+
+def plain_problems(plain):
+    """井上さんが読む説明に、専門の言葉が混ざっていないかを確かめる（英語は読めない・2027-01-01 指示）。"""
+    import re
+    out = []
+    for key, text in plain.items():
+        name = PLAIN_LABEL[key]
+        if len(text) < 8:
+            out.append(f"{name}: 短すぎます（何を・なぜ・どうなるかを文で書く）")
+        if len(text) > (60 if key == "title" else 200):
+            out.append(f"{name}: 長すぎます（{'60' if key == 'title' else '200'}字まで）")
+        rest = text
+        for w in PLAIN_ALLOWED_WORDS:
+            rest = rest.replace(w, "")
+        words = re.findall(r"[A-Za-z_][A-Za-z0-9_.\-/]{2,}", rest)
+        if words:
+            out.append(f"{name}: 英語・ファイル名・内部の名前が入っています {words}（やさしい日本語に言い換える）")
+        if re.search(r"[`#=<>{}\\]|--", text):
+            out.append(name + ": 記号（バッククォート・#・=・<>・{}・--）を使わないでください")
+    return out
+
+
 def cmd_draft(a):
     con = connect()
     p = con.execute("SELECT id, kind, status, proposal FROM improvement_proposals WHERE id=%s", (a.proposal,)).fetchone()
@@ -189,15 +218,22 @@ def cmd_draft(a):
         diff_parts.append("\n".join(difflib.unified_diff(
             (old or "").splitlines(), new.splitlines(), f"a/{path}", f"b/{path}", lineterm="")))
 
+    plain = {"title": a.plain_title.strip(), "why": a.plain_why.strip(), "after": a.plain_after.strip()}
+    if a.plain_todo and a.plain_todo.strip():
+        plain["todo"] = a.plain_todo.strip()
+    bad = plain_problems(plain)
+    if bad:
+        sys.exit("やさしい説明（--plain-*）を直してください:\n  " + "\n  ".join(bad))
+
     gate, reasons = gatelib.classify(changes)
     diff = "\n".join(diff_parts)
     if not diff.strip():
         sys.exit("変更がありません")
     files = [c[0] for c in changes]
     row = con.execute(
-        "INSERT INTO improvement_changes (proposal_id, summary, files, diff, base_blobs, new_blobs, gate, gate_reasons, "
-        "watch_metric, watch_target, created_by) VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s) RETURNING id",
-        (p["id"], a.summary, files, diff[:20000], Json(base_blobs), Json(new_blobs), gate, reasons,
+        "INSERT INTO improvement_changes (proposal_id, summary, plain, files, diff, base_blobs, new_blobs, gate, gate_reasons, "
+        "watch_metric, watch_target, created_by) VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s) RETURNING id",
+        (p["id"], a.summary, Json(plain), files, diff[:20000], Json(base_blobs), Json(new_blobs), gate, reasons,
          a.metric, a.target, a.by)).fetchone()
     cid = row["id"]
     print(f"変更 #{cid}: gate={gate}")
@@ -209,7 +245,7 @@ def cmd_draft(a):
                     ("安全ゲートで禁止: " + " / ".join(reasons), cid))
         resolve_proposal(con, p["id"], "rejected", f"自律改善では直せない場所（変更 #{cid}）。人が判断する")
         con.commit()
-        notify(f"🛑 仕組みの自動修正案「{a.summary}」は、勝手に変えてはいけない部分を含むため、見送りました\n" + "\n".join(reasons))
+        notify(f"🛑 仕組みの手直しの案「{plain['title']}」は、自動では直してはいけない場所だったので、見送りました。何もしなくて大丈夫です。")
         return
 
     branch = f"auto-improve/{cid}"
@@ -228,8 +264,10 @@ def cmd_draft(a):
         con.execute("UPDATE improvement_changes SET status='awaiting_approval' WHERE id=%s", (cid,))
         resolve_proposal(con, p["id"], "accepted", f"変更 #{cid} を作成（承認待ち）")
         con.commit()
-        notify(f"🔧 仕組みの自動修正案「{a.summary}」ができました。OKを出すと反映されます\n" + "\n".join(reasons)
-               + f"\n直す場所: {len(files)}か所\n管理画面の「稼働状況」で変更内容を見て、OKを出すか、やめておくかを選んでください。{admin_url()}")
+        notify(f"🔧 仕組みの手直しの案ができました。\n「{plain['title']}」\n"
+               f"いま困っていること: {plain['why']}\n直すとどうなる: {plain['after']}\n"
+               + (f"気をつけること: {plain['todo']}\n" if plain.get("todo") else "")
+               + f"管理画面の「稼働状況」で、OKか、やめておくかを選んでください。{admin_url()}")
 
 
 # ---------- 反映・効果確認・差し戻し ----------
@@ -381,6 +419,10 @@ def main():
     d.add_argument("--metric", required=True, choices=("run_error_rate", "issue_count", "rules_ng_rate"))
     d.add_argument("--target", required=True)
     d.add_argument("--change", action="append", required=True)
+    d.add_argument("--plain-title", required=True, help="何を直すか（やさしい言葉で1文・60字まで）")
+    d.add_argument("--plain-why", required=True, help="いま困っていること（やさしい言葉で）")
+    d.add_argument("--plain-after", required=True, help="直すとどうなるか（やさしい言葉で）")
+    d.add_argument("--plain-todo", help="OKの前に井上さんが知っておくこと・あとで人の作業が要ること（あるときだけ）")
     d.add_argument("--by", default="auto-improver")
     d.set_defaults(func=cmd_draft)
     sub.add_parser("tick").set_defaults(func=cmd_tick)
