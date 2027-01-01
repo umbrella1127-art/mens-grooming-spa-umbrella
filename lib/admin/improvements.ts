@@ -14,14 +14,14 @@ export type ChangeStatus =
 
 export const CHANGE_STATUS_LABEL: Record<ChangeStatus, string> = {
   drafted: "下書き",
-  awaiting_approval: "承認待ち",
-  approved: "承認済み（次の定期実行で反映）",
-  applied: "反映済み（効果を確認中）",
-  kept: "効果あり・そのまま",
+  awaiting_approval: "OK待ち",
+  approved: "OK済み（次の朝までに直します）",
+  applied: "直しました（7日間ようすを見ています）",
+  kept: "効果あり・そのまま残す",
   reverted: "効果なし・元に戻した",
-  rejected: "却下",
-  stale: "対象が変わったため保留",
-  failed: "反映できなかった",
+  rejected: "見送り",
+  stale: "直す場所が先に変わったため保留",
+  failed: "直せなかった",
 };
 
 export const METRIC_LABEL: Record<string, string> = {
@@ -30,9 +30,20 @@ export const METRIC_LABEL: Record<string, string> = {
   rules_ng_rate: "ルール要確認の割合",
 };
 
+/** やさしい言葉の説明（井上さんが読むのはここ）。古い行には無いことがある。 */
+export interface ImprovementPlain {
+  title: string;
+  why?: string;
+  after?: string;
+  todo?: string;
+}
+
 export interface ImprovementChange {
   id: number;
   summary: string;
+  plain: ImprovementPlain | null;
+  /** 手順書（文章）だけの手直しか、プログラムの手直しか */
+  docsOnly: boolean;
   files: string[];
   diff: string;
   gate: "auto" | "approval" | "forbidden";
@@ -45,24 +56,34 @@ export interface ImprovementChange {
   createdAt: string;
 }
 
-export async function getImprovements(limit = 20): Promise<{ available: boolean; changes: ImprovementChange[] }> {
+const COLUMNS =
+  "id, summary, plain, files, diff, gate, gate_reasons, status, watch_metric, watch_target, verify_after, note, created_at, improvement_proposals(proposal)";
+
+/** OK待ちは全部、それ以外は新しい順に recent 件まで。 */
+export async function getImprovements(recent = 15): Promise<{ available: boolean; changes: ImprovementChange[] }> {
   const supabase = await getServerClient();
-  const { data, error } = await supabase
-    .from("improvement_changes")
-    .select(
-      "id, summary, files, diff, gate, gate_reasons, status, watch_metric, watch_target, verify_after, note, created_at, improvement_proposals(proposal)",
-    )
-    .order("id", { ascending: false })
-    .limit(limit);
-  if (error) return { available: false, changes: [] };
+  const [waiting, others] = await Promise.all([
+    supabase.from("improvement_changes").select(COLUMNS).eq("status", "awaiting_approval").order("id", { ascending: false }),
+    supabase
+      .from("improvement_changes")
+      .select(COLUMNS)
+      .neq("status", "awaiting_approval")
+      .order("id", { ascending: false })
+      .limit(recent),
+  ]);
+  if (waiting.error || others.error) return { available: false, changes: [] };
   return {
     available: true,
-    changes: (data ?? []).map((c) => {
+    changes: [...(waiting.data ?? []), ...(others.data ?? [])].map((c) => {
       const p = c.improvement_proposals as { proposal?: string } | { proposal?: string }[] | null;
+      const plain = c.plain as ImprovementPlain | null;
+      const files: string[] = c.files ?? [];
       return {
         id: c.id,
         summary: c.summary,
-        files: c.files ?? [],
+        plain: plain && typeof plain.title === "string" && plain.title ? plain : null,
+        docsOnly: files.length > 0 && files.every((f) => f.endsWith(".md")),
+        files,
         diff: c.diff,
         gate: c.gate,
         gateReasons: c.gate_reasons ?? [],

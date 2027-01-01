@@ -1,4 +1,6 @@
-// 自律改善（スライドS09）の承認と経過。承認待ちは差分を見て「承認」「却下」、反映後は7日後の効果確認の結果を出す。
+// 自律改善（スライドS09）の承認と経過。
+// 井上さんが読むのは「何を直すか・いま困っていること・直すとどうなるか」だけ（2027-01-01 指示：専門用語だと判断できない）。
+// ファイル名・差分・安全ゲートの判定は「くわしい中身」に畳み、読まなくても決められるようにする。
 import { decideImprovement } from "@/app/admin/actions/improvements";
 import { Badge, Card, Empty } from "@/components/admin/board";
 import type { Tone } from "@/lib/admin/board";
@@ -41,72 +43,126 @@ function DiffView({ diff }: { diff: string }) {
   );
 }
 
-function ChangeItem({ c }: { c: ImprovementChange }) {
-  const waiting = c.status === "awaiting_approval";
+/** 技術的な中身。読まなくても決められるので、いつも閉じておく。 */
+function Details({ c }: { c: ImprovementChange }) {
   return (
-    <li className="space-y-2 border-b border-beige/60 py-4 last:border-b-0">
-      <div className="flex flex-wrap items-center gap-2">
-        <span className="text-[11px] tabular-nums text-greige">#{c.id}</span>
-        <Badge tone={TONE[c.status]}>{CHANGE_STATUS_LABEL[c.status]}</Badge>
-        <Badge>{GATE_LABEL[c.gate]}</Badge>
-        <span className="text-[13px] text-ink">{c.summary}</span>
+    <details>
+      <summary className="cursor-pointer text-[11.5px] text-greige">くわしい中身を見る（読まなくても大丈夫です）</summary>
+      <div className="mt-2 space-y-2">
+        <dl className="grid gap-x-4 gap-y-1 text-[12px] text-charcoal-light sm:grid-cols-[auto_1fr]">
+          <dt className="text-greige">番号</dt>
+          <dd>
+            {c.id}（{GATE_LABEL[c.gate]}）
+          </dd>
+          {c.plain && (
+            <>
+              <dt className="text-greige">担当の言葉での説明</dt>
+              <dd>{c.summary}</dd>
+            </>
+          )}
+          {c.proposal && (
+            <>
+              <dt className="text-greige">もとの改善案</dt>
+              <dd>{c.proposal}</dd>
+            </>
+          )}
+          <dt className="text-greige">直すファイル</dt>
+          <dd className="break-all">{c.files.join("、")}</dd>
+          <dt className="text-greige">効果の測り方</dt>
+          <dd>{c.watch}</dd>
+        </dl>
+        <ul className="text-[11.5px] text-charcoal-light">
+          {c.gateReasons.map((r) => (
+            <li key={r}>{r}</li>
+          ))}
+        </ul>
+        {c.diff.trim() && <DiffView diff={c.diff} />}
       </div>
-      <dl className="grid gap-x-4 gap-y-1 text-[12px] text-charcoal-light sm:grid-cols-[auto_1fr]">
-        {c.proposal && (
-          <>
-            <dt className="text-greige">もとの改善案</dt>
-            <dd>{c.proposal}</dd>
-          </>
-        )}
-        <dt className="text-greige">対象</dt>
-        <dd className="break-all">{c.files.join("、")}</dd>
-        <dt className="text-greige">効果の測り方</dt>
-        <dd>
-          {c.watch}
-          {c.status === "applied" && c.verifyAfter && ` ／ ${c.verifyAfter} に確認`}
-        </dd>
-        {c.note && (
-          <>
-            <dt className="text-greige">メモ</dt>
-            <dd>{c.note}</dd>
-          </>
-        )}
-      </dl>
-      <details open={waiting}>
-        <summary className="cursor-pointer text-[11.5px] text-greige">差分と安全ゲートの判定を見る</summary>
-        <div className="mt-2 space-y-2">
-          <ul className="text-[11.5px] text-charcoal-light">
-            {c.gateReasons.map((r) => (
-              <li key={r}>{r}</li>
-            ))}
-          </ul>
-          <DiffView diff={c.diff} />
-        </div>
-      </details>
-      {waiting && (
-        <form action={decideImprovement} className="flex flex-wrap items-center gap-2 pt-1">
-          <input type="hidden" name="id" value={c.id} />
-          <input
-            id={`improve-note-${c.id}`}
-            name="note"
-            maxLength={200}
-            placeholder="却下の理由（承認なら空でよい）"
-            aria-label="承認・却下のメモ"
-            className="min-w-0 flex-1 rounded-sm border border-beige px-2 py-1.5 text-[12px]"
-          />
-          <button type="submit" name="decision" value="approved" className="rounded-sm bg-ink px-4 py-1.5 text-[12px] text-white">
-            承認して反映
-          </button>
-          <button
-            type="submit"
-            name="decision"
-            value="rejected"
-            className="rounded-sm border border-beige px-4 py-1.5 text-[12px] text-charcoal-light hover:bg-paper-dark"
-          >
-            却下
-          </button>
-        </form>
+    </details>
+  );
+}
+
+function Explain({ c }: { c: ImprovementChange }) {
+  if (!c.plain) {
+    return <p className="text-[12px] text-charcoal-light">（やさしい説明がまだ付いていない案です）</p>;
+  }
+  return (
+    <dl className="grid gap-x-4 gap-y-1.5 text-[13px] leading-relaxed text-charcoal sm:grid-cols-[7.5em_1fr]">
+      {c.plain.why && (
+        <>
+          <dt className="text-[12px] text-greige">いま困っていること</dt>
+          <dd>{c.plain.why}</dd>
+        </>
       )}
+      {c.plain.after && (
+        <>
+          <dt className="text-[12px] text-greige">直すとどうなる</dt>
+          <dd>{c.plain.after}</dd>
+        </>
+      )}
+      {c.plain.todo && (
+        <>
+          <dt className="text-[12px] font-medium text-[#7a3020]">気をつけること</dt>
+          <dd className="font-medium text-[#7a3020]">{c.plain.todo}</dd>
+        </>
+      )}
+    </dl>
+  );
+}
+
+function WaitingItem({ c }: { c: ImprovementChange }) {
+  return (
+    <li className="space-y-3 border-b border-beige/60 py-5 last:border-b-0">
+      <div className="space-y-1.5">
+        <Badge>{c.docsOnly ? "担当への指示書を少し書き足す" : "プログラムを少し直す"}</Badge>
+        <h3 className="text-[15px] font-medium leading-snug text-ink">{c.plain?.title ?? c.summary}</h3>
+      </div>
+      <Explain c={c} />
+      <form action={decideImprovement} className="flex flex-wrap items-center gap-2">
+        <input type="hidden" name="id" value={c.id} />
+        <button type="submit" name="decision" value="approved" className="rounded-sm bg-ink px-5 py-2 text-[13px] text-white">
+          OK（直してよい）
+        </button>
+        <button
+          type="submit"
+          name="decision"
+          value="rejected"
+          className="rounded-sm border border-beige px-5 py-2 text-[13px] text-charcoal-light hover:bg-paper-dark"
+        >
+          やめておく
+        </button>
+        <input
+          id={`improve-note-${c.id}`}
+          name="note"
+          maxLength={200}
+          placeholder="ひとことメモ（書かなくても大丈夫）"
+          aria-label="ひとことメモ"
+          className="min-w-0 flex-1 rounded-sm border border-beige px-2 py-2 text-[12px]"
+        />
+      </form>
+      <Details c={c} />
+    </li>
+  );
+}
+
+function PastItem({ c }: { c: ImprovementChange }) {
+  return (
+    <li className="space-y-1.5 border-b border-beige/60 py-3 last:border-b-0">
+      <div className="flex flex-wrap items-center gap-2">
+        <Badge tone={TONE[c.status]}>{CHANGE_STATUS_LABEL[c.status]}</Badge>
+        <span className="text-[13px] text-ink">{c.plain?.title ?? c.summary}</span>
+      </div>
+      {c.status === "applied" && c.verifyAfter && (
+        <p className="text-[12px] text-charcoal-light">{c.verifyAfter} に、良くなったかを自動で確かめます。</p>
+      )}
+      {c.status === "rejected" && c.gate === "forbidden" ? (
+        <p className="text-[12px] text-charcoal-light">
+          自動では直してはいけない場所だったので、自動で見送りました。何もしなくて大丈夫です。
+        </p>
+      ) : (
+        c.note && <p className="text-[12px] text-charcoal-light">メモ: {c.note}</p>
+      )}
+      <Details c={c} />
     </li>
   );
 }
@@ -116,25 +172,50 @@ export default function ImprovementChanges({
 }: {
   data: { available: boolean; changes: ImprovementChange[] };
 }) {
-  const waiting = data.changes.filter((c) => c.status === "awaiting_approval").length;
+  const waiting = data.changes.filter((c) => c.status === "awaiting_approval");
+  const past = data.changes.filter((c) => c.status !== "awaiting_approval");
   return (
     <div id="improve">
-      <Card eyebrow="SELF-IMPROVE" title="仕組みの修正（自律改善）" aside={waiting ? `承認待ち ${waiting}件` : undefined}>
-        <p className="mb-2 text-[11.5px] leading-relaxed text-greige">
-          修繕担当が、振り返りで出た「仕組みの改善案」から直し案を作ります。今はすべてあなたの承認で反映します
-          （承認すると、次の定期実行＝毎朝5:00か見張りのあとに反映）。反映の7日後に効果を確かめ、
-          良くなっていなければ自動で元に戻します。公開サイト・DB・絶対ルールは、安全ゲートが最初から受け付けません。
-        </p>
+      <Card eyebrow="裏方の手直し" title="仕組みの手直し" aside={waiting.length ? `OK待ち ${waiting.length}件` : undefined}>
+        <div className="mb-3 space-y-1.5 rounded-sm bg-paper-dark px-4 py-3 text-[13px] leading-relaxed text-charcoal">
+          <p>
+            毎日の自動作業（裏方）を、少しずつ良くするための手直しの案です。
+            <strong className="font-medium text-ink">ホームページやお客様に見えるところは、何も変わりません。</strong>
+          </p>
+          <p>
+            「OK」を押すと、次の朝までに直します。7日後に自動で確かめて、
+            <strong className="font-medium text-ink">良くなっていなければ自動で元に戻します。</strong>
+          </p>
+          <p>よく分からない案は、OKにしておいて大丈夫です。赤い字で「気をつけること」がある案だけ、そこを読んでから決めてください。</p>
+        </div>
         {!data.available ? (
-          <Empty>自律改善の表が見つかりません。supabase/migrations/0036_auto_improve.sql を実行してください。</Empty>
+          <Empty>手直しの記録が読めませんでした。Claudeに「仕組みの手直しの画面が出ない」と伝えてください。</Empty>
         ) : data.changes.length === 0 ? (
-          <Empty>まだ直し案はありません。改善案がたまると、毎朝5:00に修繕担当が作ります。</Empty>
+          <Empty>いま、手直しの案はありません。</Empty>
         ) : (
-          <ul>
-            {data.changes.map((c) => (
-              <ChangeItem key={c.id} c={c} />
-            ))}
-          </ul>
+          <>
+            {waiting.length === 0 ? (
+              <Empty>いま、OK待ちの案はありません。</Empty>
+            ) : (
+              <ul>
+                {waiting.map((c) => (
+                  <WaitingItem key={c.id} c={c} />
+                ))}
+              </ul>
+            )}
+            {past.length > 0 && (
+              <details className="mt-4 border-t border-beige pt-3">
+                <summary className="cursor-pointer text-[12.5px] text-charcoal-light">
+                  これまでに決めた分を見る（{past.length}件）
+                </summary>
+                <ul>
+                  {past.map((c) => (
+                    <PastItem key={c.id} c={c} />
+                  ))}
+                </ul>
+              </details>
+            )}
+          </>
         )}
       </Card>
     </div>

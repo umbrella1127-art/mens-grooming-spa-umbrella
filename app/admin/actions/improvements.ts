@@ -11,10 +11,11 @@ export async function decideImprovement(formData: FormData) {
   const supabase = await requireAdmin();
   const id = Number(formData.get("id"));
   const decision = String(formData.get("decision") ?? "");
-  const note = String(formData.get("note") ?? "").trim();
   if (!Number.isInteger(id)) throw new Error("変更IDが不正です");
   if (!["approved", "rejected"].includes(decision)) throw new Error("指定が不正です");
-  if (decision === "rejected" && !note) throw new Error("却下するときは理由をひとこと書いてください");
+  // 理由は書かなくてもよい（書かないと進めない作りは、井上さんの手を止めるため）
+  const note =
+    String(formData.get("note") ?? "").trim() || (decision === "rejected" ? "井上さんが「やめておく」を選んだ" : "");
 
   const { data, error } = await supabase
     .from("improvement_changes")
